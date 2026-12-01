@@ -15,8 +15,10 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ParsedChatType;
 import net.dv8tion.jda.api.entities.Role;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.object.ObjectContents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -118,8 +120,7 @@ public class CommandManagerModule {
                             .text(commandName)
                             .color(NamedTextColor.GRAY),
                         Component.translatable("command.context.here")
-                    )
-                    .color(NamedTextColor.RED));
+                    ));
 
             CommandContext context = new CommandContext(
                 bot,
@@ -150,16 +151,13 @@ public class CommandManagerModule {
                                 playerTrustLevelComponent,
                                 cmdTrustLevelComponent,
                                 Component.text(commandName)
-                            )
-                            .color(NamedTextColor.RED));
+                            ));
                     }
                 } else {
                     final int playerTrustLevel = source.sender().trustLevel.level();
                     if (!source.sender().alreadyValidated) {
                         if (args.length == 0)
-                            throw new CommandError(Component
-                                .text("Please provide a hash")
-                                .color(NamedTextColor.RED));
+                            throw new CommandError(Component.text("Please provide a hash"));
                         else {
                             if (args[0].equals(bot.validation.trustedHash))
                                 source.sender().trustLevel = CommandTrustLevels.TRUSTED;
@@ -170,40 +168,33 @@ public class CommandManagerModule {
                         }
 
                         if (playerTrustLevel < cmdTrustLevel)
-                            throw new CommandError(Component
-                                .text("Invalid Hash")
-                                .color(NamedTextColor.RED));
+                            throw new CommandError(Component.text("Invalid Hash"));
                     }
                 }
-            }
-
-            if (command
+            } if (command
                 .getTrustLevel()
                 .level() != 0 && source.chatType() != ChatType.PLAYER && source.parsedChatType() == ParsedChatType.COMMANDSPY && source.discordEvent() == null)
-                throw new CommandError(Component
-                    .translatable(
-                        "The command (%s) can only be ran via player chat!",
-                        Component
-                            .text(command
-                                .getAliases()
-                                .getFirst())
-                            .color(convertColorString(bot.config.colors.commands.primary))
-                    )
-                    .color(NamedTextColor.RED));
+                throw new CommandError(Component.translatable(
+                    "The command (%s) can only be ran via player chat!",
+                    Component
+                        .text(command
+                            .getAliases()
+                            .getFirst())
+                        .color(convertColorString(bot.config.colors.commands.primary))
+                ));
 
             commandOutput = command.execute(context);
         } catch (CommandError error) {
-            source.sendFeedback(
+            source.sendError(
                 bot,
                 error.message()
             );
         } catch (Exception error) {
-            source.sendFeedback(
+            source.sendError(
                 bot,
-                Component
-                    .translatable("command.failed")
-                    .color(NamedTextColor.DARK_RED)
+                Component.translatable("command.failed")
             );
+
             LOGGER.error(
                 "{}",
                 CommandManagerModule.class,

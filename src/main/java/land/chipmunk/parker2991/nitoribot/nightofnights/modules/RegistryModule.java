@@ -31,12 +31,11 @@ public class RegistryModule implements Listener {
     public final List<ChatTranslationsData> chatTypes = new ArrayList<>();
     public final Map<String, DimensionData> dimensions = new HashMap<>();
     private static final Gson GSON = new Gson();
-    public final List<BlockRegistries> blocks = new ArrayList<>();
+    public final List<BlockRegistries> blocks = Main.blocks;
     private static final Logger LOGGER = LoggerFactory.getLogger(RegistryModule.class);
 
     public RegistryModule (NitoriBot bot) {
         bot.listenerManager.addListener(this);
-       // parseBlockRegistries();
     }
 
     @Override

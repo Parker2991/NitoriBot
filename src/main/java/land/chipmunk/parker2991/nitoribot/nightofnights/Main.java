@@ -2,9 +2,9 @@ package land.chipmunk.parker2991.nitoribot.nightofnights;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.GetBotBuildInfo;
-import land.chipmunk.parker2991.nitoribot.nightofnights.boot.GetRepoInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.LoadConfig;
 import land.chipmunk.parker2991.nitoribot.nightofnights.console.CreateConsole;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.blocks.BlockRegistries;
@@ -25,8 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+
 public class Main {
     private static final Gson GSON = new Gson();
     public static final ExecutorService executorService = Executors.newSingleThreadExecutor();
@@ -87,15 +86,16 @@ public class Main {
                 .getKey()
                 .toString();
             for (BlockRegistries block : registries) {
-                final Pattern pattern = Pattern.compile("\\{protocol_id=(\\d+(?:\\.\\d+)?)\\}");
-                final Matcher matcher = pattern.matcher(entry
-                    .getValue()
-                    .toString());
-                if (matcher.find()) {
-                    if (block.block.equals(key)) {
-                        block.blockId = (int) Float.parseFloat(matcher.group(1));
-                        blockRegistries.add(block);
-                    }
+                if (block.block.equals(key)) {
+                    final JsonObject json = JsonParser
+                        .parseString(entry
+                            .getValue()
+                            .toString())
+                        .getAsJsonObject();
+                    block.blockId = (int) Float.parseFloat(json
+                        .get("protocol_id")
+                        .getAsString());
+                    blockRegistries.add(block);
                 }
             }
         }
@@ -105,16 +105,17 @@ public class Main {
                 .getKey()
                 .toString();
             for (BlockRegistries block : blockRegistries) {
-                final Pattern pattern = Pattern.compile("\\{protocol_id=(\\d+(?:\\.\\d+)?)\\}");
-                final Matcher matcher = pattern.matcher(entry
-                    .getValue()
-                    .toString());
+                final JsonObject json = JsonParser
+                    .parseString(entry
+                        .getValue()
+                        .toString())
+                    .getAsJsonObject();
 
-                if (matcher.find()) {
-                    if (block.block.equals(key)) {
-                        block.itemId = (int) Float.parseFloat(matcher.group(1));
-                        blocks.add(block);
-                    }
+                if (block.block.equals(key)) {
+                    block.itemId = (int) Float.parseFloat(json
+                        .get("protocol_id")
+                        .getAsString());
+                    blocks.add(block);
                 }
             }
         }
@@ -122,14 +123,18 @@ public class Main {
 
     void main () {
         try {
+            System.setProperty(
+                "io.netty.eventLoopThreads",
+                "4"
+            );
+
             botBuildInfo = new GetBotBuildInfo().getBuildInfo();
-            System.out.println("Starting NitoriBot " + ComponentUtil.componentToAnsi(GsonComponentSerializer
-                .gson()
-                .deserialize(botBuildInfo.buildstring.codename.toString())));
             config = new LoadConfig().loadConfig();
             Config.Options[] bots = config.bots;
             console = new CreateConsole();
-            repoCommitInfo = new GetRepoInfo().getRepoInfo();
+            System.out.println("Starting NitoriBot " + ComponentUtil.componentToAnsi(GsonComponentSerializer
+                .gson()
+                .deserialize(botBuildInfo.buildstring.codename.toString())));
 
             if (config.discord.enabled) {
                 JDABuilder builder = JDABuilder.createDefault(config.discord.token);

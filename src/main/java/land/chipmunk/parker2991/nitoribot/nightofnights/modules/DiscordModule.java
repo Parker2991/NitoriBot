@@ -7,6 +7,8 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import net.dv8tion.jda.api.JDA;
+import net.dv8tion.jda.api.entities.channel.Channel;
+import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import net.kyori.adventure.text.Component;
@@ -28,6 +30,7 @@ public class DiscordModule extends ListenerAdapter implements Listener {
     private NitoriBot bot;
     private static final Logger LOGGER = LoggerFactory.getLogger(DiscordModule.class);
     private final List<String> discordQueue = new ArrayList<>();
+    public TextChannel channel = null;
     public JDA client = Main.discordClient;
 
     private Component chatTypes (
@@ -138,7 +141,6 @@ public class DiscordModule extends ListenerAdapter implements Listener {
             if (!bot.config.discord.enabled) return;
             bot.scheduler.scheduleAtFixedRate(
                 () -> {
-
                     if (discordQueue.isEmpty())
                         return;
                     try {
@@ -147,8 +149,7 @@ public class DiscordModule extends ListenerAdapter implements Listener {
                             discordQueue
                         );
 
-                        client
-                            .getTextChannelById(bot.options.discordChannelId)
+                        channel
                             .sendMessage("```ansi\n" + message.substring(
                                 0,
                                 Math.min(
@@ -191,6 +192,7 @@ public class DiscordModule extends ListenerAdapter implements Listener {
 
     public DiscordModule (NitoriBot bot) throws InterruptedException {
         this.bot = bot;
+        this.channel = client.getTextChannelById(bot.options.discordChannelId);
         bot.listenerManager.addListener(this);
     }
 }

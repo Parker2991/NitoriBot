@@ -1,4 +1,4 @@
-package land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers;
+package land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;

@@ -2,7 +2,7 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.MessagingEntrypointImpl;
-import land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.KaboomChatParser;
+import land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom.KaboomChatParser;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatTranslationsData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ParseChatData;

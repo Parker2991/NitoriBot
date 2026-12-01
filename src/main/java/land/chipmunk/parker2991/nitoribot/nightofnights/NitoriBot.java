@@ -11,6 +11,7 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.BotBuil
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.RepoCommitInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.ListenerManager;
 import land.chipmunk.parker2991.nitoribot.nightofnights.modules.*;
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.UsernameGenUtil.generateUsername;
 import net.dv8tion.jda.api.JDA;
 import net.lenni0451.lambdaevents.AHandler;
 import net.lenni0451.lambdaevents.EventHandler;
@@ -19,10 +20,12 @@ import net.lenni0451.lambdaevents.LambdaManager;
 import net.lenni0451.lambdaevents.generator.LambdaMetaFactoryGenerator;
 import net.lenni0451.lambdaevents.generator.ReflectionGenerator;
 import org.geysermc.mcprotocollib.auth.GameProfile;
+import org.geysermc.mcprotocollib.network.BuiltinFlags;
 import org.geysermc.mcprotocollib.network.event.session.SessionAdapter;
 import org.geysermc.mcprotocollib.network.factory.ClientNetworkSessionFactory;
 import org.geysermc.mcprotocollib.network.netty.DefaultPacketHandlerExecutor;
 import org.geysermc.mcprotocollib.network.session.ClientNetworkSession;
+import org.geysermc.mcprotocollib.protocol.MinecraftConstants;
 import org.geysermc.mcprotocollib.protocol.MinecraftProtocol;
 
 import java.io.IOException;
@@ -89,10 +92,10 @@ public class NitoriBot extends SessionAdapter implements MCProtocolLibMessagingE
         } catch (Exception ignore) {}
 
     }
-    //public final ChatAttestation chatAttestation = new ChatAttestation();
 
     public void connect () throws IOException {
-        final MinecraftProtocol protocol = new MinecraftProtocol(options.username);
+        final MinecraftProtocol protocol = new MinecraftProtocol(generateUsername());
+        DefaultPacketHandlerExecutor.USE_EVENT_LOOP_FOR_PACKETS = false;
 
         if (options.useProxy)
             session = ClientNetworkSessionFactory

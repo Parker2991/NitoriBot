@@ -42,10 +42,7 @@ public class RTPCommand implements CommandInfo {
             -1_000_000,
             1_000_000
         );
-        final double posY = between(
-            -1_000_000,
-            1_000_000
-        );
+        final double posY = 175;
         final double posZ = between(
             -1_000_000,
             1_000_000
@@ -80,8 +77,3 @@ public class RTPCommand implements CommandInfo {
         return component;
     }
 }
-/*
-const x = between(-1_000_000, 1_000_000);
-    const y = 100;
-    const z = between(-1_000_000, 1_000_000);
- */

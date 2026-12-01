@@ -12,6 +12,8 @@ import static land.chipmunk.parker2991.nitoribot.nightofnights.util.FormatTimeUt
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.object.ObjectContents;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import oshi.hardware.CentralProcessor;
 import oshi.hardware.HardwareAbstractionLayer;
@@ -127,7 +129,8 @@ public class InfoCommand implements CommandInfo {
                     infoComponent.add(Component
                         .empty()
                         .append(Component.translatable(
-                            "%s - %s",
+                            "%s %s - %s",
+                            Component.object(ObjectContents.playerHead(contributors.name)).color(NamedTextColor.WHITE),
                             Component
                                 .text(contributors.name)
                                 .color(convertColorString(bot.config.colors.commands.primary)),
@@ -267,15 +270,9 @@ public class InfoCommand implements CommandInfo {
             );
 
             case "version" -> {
-                RepoCommitInfo repoCommitInfo = bot.repoCommitInfo;
-
-                ZonedDateTime dateTime = ZonedDateTime.parse(repoCommitInfo.created);
-
-                DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("MMMM dd, yyyy hh:mm:ss a");
-
                 component = Component
                     .translatable(
-                        "%s-%s\n%s: %s\n%s: %s\n%s: %s\n%s: %s\n%s: %s\n%s: %s",
+                        "%s-%s\n%s: %s\n%s: %s\n%s: %s\n%s: %s",
                         gson.deserialize(info.buildstring.botName.toString()),
                         //                        Component.text(info.buildstring.version).color(convertColorString(bot.config.colors.commands.secondary)),
                         gson.deserialize(info.buildstring.codename.toString()),
@@ -285,18 +282,6 @@ public class InfoCommand implements CommandInfo {
                         Component
                             .text(info.buildstring.build)
                             .color(convertColorString(bot.config.colors.integer)),
-                        Component
-                            .text("Commit")
-                            .color(convertColorString(bot.config.colors.commands.primary)),
-                        Component
-                            .text(repoCommitInfo.sha)
-                            .color(convertColorString(bot.config.colors.commands.secondary)),
-                        Component
-                            .text("Version release Date")
-                            .color(convertColorString(bot.config.colors.commands.primary)),
-                        Component
-                            .text(dateTime.format(dateTimeFormatter))
-                            .color(convertColorString(bot.config.colors.commands.secondary)),
                         Component
                             .text("Initial Bot Release")
                             .color(convertColorString(bot.config.colors.commands.primary)),

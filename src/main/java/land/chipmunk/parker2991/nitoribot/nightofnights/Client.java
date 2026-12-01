@@ -126,7 +126,6 @@ public @NullMarked class Client extends NitoriBot {
     public void disconnected (
         DisconnectedEvent event
     ) {
-        listenerManager.clearListener();
         loggedIn = false;
 
         Component host = Component
@@ -158,5 +157,6 @@ public @NullMarked class Client extends NitoriBot {
             options.reconnectDelay,
             TimeUnit.MILLISECONDS
         );
+
     }
 }

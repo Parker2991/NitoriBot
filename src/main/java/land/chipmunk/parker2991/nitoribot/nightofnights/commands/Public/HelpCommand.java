@@ -79,9 +79,11 @@ public class HelpCommand implements CommandInfo {
         return Component
             .empty()
             .append(Public)
-            .append(Component.text("\n"))
+            .appendNewline()
             .append(Trusted)
-            .append(Component.text("\n"))
+            .appendNewline()
+            .append(Admin)
+            .appendNewline()
             .append(Owner);
     }
 

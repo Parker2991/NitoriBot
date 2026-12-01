@@ -5,6 +5,8 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.*;
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
+
+import net.dv8tion.jda.api.entities.Activity;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
@@ -51,15 +53,14 @@ public class ServerEvalCommand implements CommandInfo {
             .executionEngine("local")
             .build();
 
-        var ee = new ArrayList<>();
-
-        final int idx = ee.indexOf(bot);
+        final int idx = bot.bots.indexOf(bot);
 
         if (bot.evalStorage.isEmpty()) {
             bot.evalStorage.put(
                 "servereval",
                 jShell
             );
+
             var shell = bot.evalStorage.get("servereval");
 
             shell.eval("import land.chipmunk.parker2991.nitoribot.nightofnights.Main; ");
@@ -70,6 +71,7 @@ public class ServerEvalCommand implements CommandInfo {
         }
 
         var shell = bot.evalStorage.get("servereval");
+        bot.discord.client.getPresence().setActivity(Activity.customStatus("meow"));
 
         if (args.equalsIgnoreCase("reset")) {
             bot.evalStorage.clear();

@@ -26,7 +26,7 @@
         "color": "blue"
       }
     ],
-    "build": "5316",
+    "build": "5317",
     "versionReleaseDate": "N\\A",
     "initialBotRelease": "November 22, 2022"
   },
@@ -45,11 +45,11 @@
       "reason": "rewriting the discord logging for v4.x and giving tht version a username gen"
     },
     {
-      "name": "aaa/ImFloriz",
+      "name": "aaa",
       "reason": "v6.0.3 vanish support"
     },
     {
-      "name": "Ploat/ImGloriz/NamespaceDev",
+      "name": "Ploat",
       "reason": "v7.0.3 command core runTracked function"
     },
     {
@@ -74,7 +74,7 @@
     },
     {
       "name": "hcesaropz",
-      "reason": "v9.0.0 logger / v9.0.0 chunk parsing"
+      "reason": "v9.0.0 logger / v9.0.0 chunk parsing / v9.0.0 servereval"
     }
   ]
 }

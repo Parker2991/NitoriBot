@@ -10,6 +10,7 @@ import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUti
 
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 
 public record CommandSource(
     PlayerProfileData sender,
@@ -51,6 +52,21 @@ public record CommandSource(
 
             }
         }
+    }
 
+    public void sendError (
+        NitoriBot bot,
+        Component message
+    ) {
+        final Component component = Component
+            .empty()
+            .append(Component.space())
+            .append(message)
+            .color(NamedTextColor.RED);
+
+        this.sendFeedback(
+            bot,
+            component
+        );
     }
 }
