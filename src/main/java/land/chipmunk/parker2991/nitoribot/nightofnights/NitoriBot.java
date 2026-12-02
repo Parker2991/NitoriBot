@@ -90,7 +90,12 @@ public class NitoriBot extends SessionAdapter implements MCProtocolLibMessagingE
 
             client.connect();
         } catch (Exception ignore) {}
+    }
 
+    public void stop () {
+        session.removeListener(this);
+        listenerManager.clearListener();
+        session.disconnect("Killing Bot Process");
     }
 
     public void connect () throws IOException {

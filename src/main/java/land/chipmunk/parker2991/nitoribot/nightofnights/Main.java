@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.GetBotBuildInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.LoadConfig;
 import land.chipmunk.parker2991.nitoribot.nightofnights.console.CreateConsole;
@@ -12,6 +13,8 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.BotBuil
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.RepoCommitInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.discord.MessageLogger;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
+import land.chipmunk.parker2991.nitoribot.nightofnights.console.FileLogging;
+import static land.chipmunk.parker2991.nitoribot.nightofnights.console.FileLogging.compress;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.requests.GatewayIntent;
@@ -30,11 +33,11 @@ public class Main {
     private static final Gson GSON = new Gson();
     public static final ExecutorService executorService = Executors.newSingleThreadExecutor();
     public static final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-    public static final List<NitoriBot> Bots = new ArrayList<>();
+    public static final List<NitoriBot> Bots = new ObjectArrayList<>();
     public static RepoCommitInfo repoCommitInfo = null;
     public static BotBuildInfo botBuildInfo = null;
     public static CreateConsole console;
-    public Config config;
+    public static Config config;
     private static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     public static final List<BlockRegistries> blocks = new ArrayList<>();
 
@@ -119,6 +122,22 @@ public class Main {
                 }
             }
         }
+    }
+
+    public static void stop () {
+        for (final NitoriBot eachBot : Bots) {
+            eachBot.stop();
+        }
+
+        if (config.discord.enabled) {
+            discordClient.shutdown();
+        }
+
+        executorService.shutdown();
+        scheduler.shutdown();
+
+        compress();
+        System.exit(1);
     }
 
     void main () {

@@ -1,5 +1,6 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.commands.owner;
 
+import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.*;
 
@@ -46,7 +47,7 @@ public class KillCommand implements CommandInfo {
                 .color(convertColorString(bot.config.colors.commands.primary))
         );
 
-        System.exit(1);
+        Main.stop();
         return null;
     }
 }

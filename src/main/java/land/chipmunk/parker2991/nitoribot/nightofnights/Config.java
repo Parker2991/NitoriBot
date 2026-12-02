@@ -10,6 +10,7 @@ public class Config {
     public List<String> prefixes;
     public final Keys keys = new Keys();
     public final Discord discord = new Discord();
+    public String weatherApiToken;
 
     public static class DiscordRoles {
         public String trusted;

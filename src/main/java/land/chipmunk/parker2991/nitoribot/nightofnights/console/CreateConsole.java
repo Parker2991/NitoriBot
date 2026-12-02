@@ -4,6 +4,7 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import org.jline.reader.*;
 
+import java.util.zip.GZIPOutputStream;
 import java.util.List;
 
 public class CreateConsole implements Completer {

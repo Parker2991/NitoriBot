@@ -157,6 +157,5 @@ public @NullMarked class Client extends NitoriBot {
             options.reconnectDelay,
             TimeUnit.MILLISECONDS
         );
-
     }
 }

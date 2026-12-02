@@ -48,6 +48,7 @@ public class CommandManagerModule {
         registerCommand(new RTPCommand());
         registerCommand(new ServerEvalCommand());
         registerCommand(new NetcmdCommand());
+        registerCommand(new WeatherCommand());
     }
 
     public void registerCommand (CommandInfo command) {
