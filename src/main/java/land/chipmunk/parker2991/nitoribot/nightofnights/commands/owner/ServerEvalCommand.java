@@ -39,6 +39,11 @@ public class ServerEvalCommand implements CommandInfo {
     }
 
     @Override
+    public boolean getPlayerChatOnly () {
+        return true;
+    }
+
+    @Override
     public Component execute (CommandContext context) throws CommandError {
         final NitoriBot bot = context.bot();
         final CommandSource source = context.source();

@@ -17,6 +17,11 @@ public class PlayerInfoCommand implements CommandInfo {
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.PUBLIC;
     }
+    @Override
+    public boolean getPlayerChatOnly () {
+        return false;
+    }
+
 
     @Override
     public List<String> getAliases () {

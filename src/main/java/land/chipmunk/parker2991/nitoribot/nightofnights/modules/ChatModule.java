@@ -2,6 +2,7 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.MessagingEntrypointImpl;
+import land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom.ChipmunkModChatParser;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom.KaboomChatParser;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatTranslationsData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
@@ -19,19 +20,23 @@ import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.Clientbound
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundSystemChatPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.ServerboundChatCommandPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.ServerboundChatPacket;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
 import java.util.*;
 
 public class ChatModule implements Listener {
-    public final List<ParseChatData> chatParsers;
+    public final List<ParseChatData> chatParsers = new ArrayList<>();
+    private static final Logger LOGGER = LoggerFactory.getLogger(ChatModule.class);
     private final NitoriBot bot;
 
     public ChatModule (NitoriBot bot) {
         this.bot = bot;
 
-        this.chatParsers = List.of(new KaboomChatParser(bot));
+        chatParsers.add(new KaboomChatParser(bot));
+        chatParsers.add(new ChipmunkModChatParser(bot));
+        //this.chatParsers = List.of(new KaboomChatParser(bot), new ChipmunkModChatParser(bot));
 
         bot.listenerManager.addListener(this);
     }
@@ -76,6 +81,13 @@ public class ChatModule implements Listener {
             ) return;
         }
 
+
+        parseMessage(
+            ChatType.SYSTEM,
+            message,
+            null
+        );
+
         for (Listener listener : bot.listenerManager.listeners) {
             listener.systemChatReceived(message);
             listener.chatMessageReceived(
@@ -83,6 +95,19 @@ public class ChatModule implements Listener {
                 message
             );
         }
+
+        /*
+        parseMessage(
+            ChatType.PLAYER,
+            unsignedContent,
+            new PlayerMessageData(
+                bot.players.getPlayerUUID(packet.getSender()),
+                content,
+                ChatType.PLAYER,
+                Objects.requireNonNull(bot.players.getPlayerUUID(packet.getSender())).displayName
+            )
+        );
+         */
     }
 
     public void disguisedChat (ClientboundDisguisedChatPacket packet) {
@@ -174,7 +199,6 @@ public class ChatModule implements Listener {
     ) {
         try {
             PlayerMessageData parsed = null;
-
             for (ParseChatData parser : chatParsers) {
                 parsed = parser.parse(
                     chatType,
@@ -188,7 +212,7 @@ public class ChatModule implements Listener {
                 return;
 
             for (Listener listener : bot.listenerManager.listeners) {
-                if (data.chatType() == ChatType.DISGUISED) {
+                if (parsed.chatType() == ChatType.DISGUISED) {
                     final PlayerMessageData playerMessageData = new PlayerMessageData(
                         parsed.sender(),
                         parsed.contents(),
@@ -197,10 +221,11 @@ public class ChatModule implements Listener {
                     );
                     listener.parsedMessage(playerMessageData);
                 } else
-                    listener.parsedMessage(data);
+                    listener.parsedMessage(parsed);
             }
 
-        } catch (Exception ignore) {
+        } catch (Exception e) {
+            LOGGER.error("{}", e.getClass(), e);
         }
     }
 

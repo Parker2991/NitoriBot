@@ -49,7 +49,18 @@ public record CommandSource(
                     .queue();
             }
             case CommandMessageSource.CONSOLE -> {
-
+                Component host = Component
+                    .text(String.format(
+                        "[%s:%s] ",
+                        bot.options.host,
+                        bot.options.port
+                    ))
+                    .color(NamedTextColor.BLUE);
+                Component format = Component
+                    .empty()
+                    .append(host)
+                    .append(component);
+                bot.logger.command(componentToAnsi(format));
             }
         }
     }

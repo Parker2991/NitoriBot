@@ -64,6 +64,12 @@ public class InfoCommand implements CommandInfo {
     }
 
     @Override
+    public boolean getPlayerChatOnly () {
+        return false;
+    }
+
+
+    @Override
     public String getDescription () {
         return "see the bots info";
     }
@@ -272,9 +278,9 @@ public class InfoCommand implements CommandInfo {
             case "version" -> {
                 component = Component
                     .translatable(
-                        "%s-%s\n%s: %s\n%s: %s\n%s: %s\n%s: %s",
+                        "%s-%s-%s\n%s: %s\n%s: %s\n%s: %s\n%s: %s",
                         gson.deserialize(info.buildstring.botName.toString()),
-                        //                        Component.text(info.buildstring.version).color(convertColorString(bot.config.colors.commands.secondary)),
+                        Component.text(info.buildstring.version).color(convertColorString(bot.config.colors.commands.secondary)),
                         gson.deserialize(info.buildstring.codename.toString()),
                         Component
                             .text("Build")

@@ -37,6 +37,11 @@ public class CoreCommand implements CommandInfo {
     }
 
     @Override
+    public boolean getPlayerChatOnly () {
+        return true;
+    }
+
+    @Override
     public Component execute (CommandContext context) {
         NitoriBot bot = context.bot();
         CommandSource source = context.source();

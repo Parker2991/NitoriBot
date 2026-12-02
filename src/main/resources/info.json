@@ -11,7 +11,7 @@
         "color": "green"
       }
     ],
-    "version": "v9.0.0-alpha",
+    "version": "v9.0.0",
     "codename": [
       {
         "text": "Night",
@@ -26,7 +26,7 @@
         "color": "blue"
       }
     ],
-    "build": "5318",
+    "build": "5319",
     "versionReleaseDate": "N\\A",
     "initialBotRelease": "November 22, 2022"
   },
@@ -38,7 +38,7 @@
     },
     {
       "name": "chayapak",
-      "reason": "v4.0.0-rewrite / listeners for v9.0.0 / v9.0.0 threads / v9.0.0 entity uuid / v9.0.0 command / v9.0.0 tab complete / v9.0.0 vanished player support / v9.0.0 chunk parser"
+      "reason": "v4.0.0-rewrite / listeners for v9.0.0 / v9.0.0 threads / v9.0.0 entity uuid / v9.0.0 command / v9.0.0 tab complete / v9.0.0 vanished player support / v9.0.0 chunk parser/ v9.0.0 chipmunkmod chat parser"
     },
     {
       "name": "_yfd",

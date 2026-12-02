@@ -14,6 +14,11 @@ public class EchoCommand implements CommandInfo {
     }
 
     @Override
+    public boolean getPlayerChatOnly () {
+        return true;
+    }
+
+    @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.PUBLIC;
     }

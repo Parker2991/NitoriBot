@@ -4,8 +4,10 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.*;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.Public.*;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.admin.NetcmdCommand;
+import land.chipmunk.parker2991.nitoribot.nightofnights.commands.console.ConsoleCommand;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.owner.KillCommand;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.owner.ServerEvalCommand;
+import land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted.CloopCommand;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted.ReconnectCommand;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted.ValidateCommand;
 
@@ -49,6 +51,8 @@ public class CommandManagerModule {
         registerCommand(new ServerEvalCommand());
         registerCommand(new NetcmdCommand());
         registerCommand(new WeatherCommand());
+        registerCommand(new ConsoleCommand());
+        registerCommand(new CloopCommand());
     }
 
     public void registerCommand (CommandInfo command) {
@@ -112,16 +116,15 @@ public class CommandManagerModule {
             CommandInfo command = getCommand(commandName.toLowerCase());
 
             if (command == null)
-                throw new CommandError(Component
-                    .translatable(
-                        "%s%s%s %s",
-                        Component.translatable("command.unknown.command"),
-                        Component.text("\n"),
-                        Component
-                            .text(commandName)
-                            .color(NamedTextColor.GRAY),
-                        Component.translatable("command.context.here")
-                    ));
+                throw new CommandError(Component.translatable(
+                    "%s%s%s %s",
+                    Component.translatable("command.unknown.command"),
+                    Component.text("\n"),
+                    Component
+                        .text(commandName)
+                        .color(NamedTextColor.GRAY),
+                    Component.translatable("command.context.here")
+                ));
 
             CommandContext context = new CommandContext(
                 bot,
@@ -133,7 +136,7 @@ public class CommandManagerModule {
                 .getTrustLevel()
                 .level();
 
-            if (cmdTrustLevel != 0 && cmdTrustLevel < 4) {
+            if (cmdTrustLevel != 0 && cmdTrustLevel < 4 && source.source() != CommandMessageSource.CONSOLE) {
                 if (source
                     .source()
                     .equals(CommandMessageSource.DISCORD)) {
@@ -146,13 +149,12 @@ public class CommandManagerModule {
                         final Component playerTrustLevelComponent = convertTrustLevelIdToComponent(userTrustLevel);
                         final Component cmdTrustLevelComponent = convertTrustLevelIdToComponent(cmdTrustLevel);
 
-                        throw new CommandError(Component
-                            .translatable(
-                                "Your Trust Level (%s) does not meet the required Trust Level (%s) for the command: %s",
-                                playerTrustLevelComponent,
-                                cmdTrustLevelComponent,
-                                Component.text(commandName)
-                            ));
+                        throw new CommandError(Component.translatable(
+                            "Your Trust Level (%s) does not meet the required Trust Level (%s) for the command: %s",
+                            playerTrustLevelComponent,
+                            cmdTrustLevelComponent,
+                            Component.text(commandName)
+                        ));
                     }
                 } else {
                     final int playerTrustLevel = source.sender().trustLevel.level();
@@ -172,17 +174,11 @@ public class CommandManagerModule {
                             throw new CommandError(Component.text("Invalid Hash"));
                     }
                 }
-            } if (command
-                .getTrustLevel()
-                .level() != 0 && source.chatType() != ChatType.PLAYER && source.parsedChatType() == ParsedChatType.COMMANDSPY && source.discordEvent() == null)
-                throw new CommandError(Component.translatable(
-                    "The command (%s) can only be ran via player chat!",
-                    Component
-                        .text(command
-                            .getAliases()
-                            .getFirst())
-                        .color(convertColorString(bot.config.colors.commands.primary))
-                ));
+            }
+
+            if (command.getPlayerChatOnly() == true && source.chatType() != ChatType.PLAYER) return null;
+
+            if (source.source() != CommandMessageSource.CONSOLE && command.getTrustLevel().level() == 4) throw new CommandError(Component.text("This command can only be ran via console!"));
 
             commandOutput = command.execute(context);
         } catch (CommandError error) {

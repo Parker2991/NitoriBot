@@ -26,6 +26,12 @@ public class WeatherCommand implements CommandInfo {
     }
 
     @Override
+    public boolean getPlayerChatOnly () {
+        return false;
+    }
+
+
+    @Override
     public List<String> getAliases () {
         return List.of("weather");
     }

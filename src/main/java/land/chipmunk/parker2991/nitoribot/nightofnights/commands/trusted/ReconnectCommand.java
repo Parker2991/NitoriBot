@@ -14,6 +14,12 @@ public class ReconnectCommand implements CommandInfo {
     }
 
     @Override
+    public boolean getPlayerChatOnly () {
+        return true;
+    }
+
+
+    @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.TRUSTED;
     }

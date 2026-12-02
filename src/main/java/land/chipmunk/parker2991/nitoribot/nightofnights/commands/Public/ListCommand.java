@@ -44,6 +44,12 @@ public class ListCommand implements CommandInfo {
     }
 
     @Override
+    public boolean getPlayerChatOnly () {
+        return false;
+    }
+
+
+    @Override
     public Component execute (CommandContext context) {
         NitoriBot bot = context.bot();
         CommandSource source = context.source();

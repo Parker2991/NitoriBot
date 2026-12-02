@@ -13,5 +13,7 @@ public interface CommandInfo {
 
     List<String> getUsages ();
 
+    boolean getPlayerChatOnly ();
+
     Component execute (CommandContext context) throws CommandError;
 }

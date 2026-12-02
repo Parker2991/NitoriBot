@@ -30,6 +30,10 @@ public interface Listener {
     ) {
     }
 
+    default void botUsernameUpdated (String username) {}
+
+    default void botDisplayUpdated (Component displayName) {}
+
     default void parsedMessage (PlayerMessageData data) {
     }
 

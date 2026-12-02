@@ -19,6 +19,11 @@ public class HelpCommand implements CommandInfo {
     }
 
     @Override
+    public boolean getPlayerChatOnly () {
+        return false;
+    }
+
+    @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.PUBLIC;
     }

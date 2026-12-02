@@ -1,16 +1,19 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.console;
 
-import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
+import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandMessageSource;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
+import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
+import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ParsedChatType;
+import net.kyori.adventure.text.Component;
 import org.jline.reader.*;
 
-import java.util.zip.GZIPOutputStream;
 import java.util.List;
 
 public class CreateConsole implements Completer {
-    private static final List<NitoriBot> servers = Main.Bots;
     public LineReader reader;
-    public final String server = "all";
+    public String server = "all";
 
     @Override
     public void complete (
@@ -21,10 +24,31 @@ public class CreateConsole implements Completer {
 
     }
 
-    private void handleLine (String line) {
-        for (NitoriBot bot : servers) {
-            if (line.equals(bot.config.console.prefix + "kill"))
-                System.exit(0);
+    private void handleLine (
+        NitoriBot bot,
+        String line
+    ) {
+        if (bot.options.serverName != this.server && this.server != "all") return;
+        if (line.startsWith(Main.config.console.prefix)) {
+
+            final CommandSource source = new CommandSource(
+                null,
+                null,
+                CommandMessageSource.CONSOLE,
+                ChatType.PLAYER,
+                ParsedChatType.NORMAL
+            );
+
+            Component output = bot.commandManager.executeString(
+                source,
+                line.substring(bot.config.console.prefix.length())
+            );
+
+            source.sendFeedback(
+                bot,
+                output
+            );
+        } else {
             bot.chat.send(line);
         }
     }
@@ -48,7 +72,12 @@ public class CreateConsole implements Completer {
                             this.server
                         ));
 
-                        handleLine(line);
+                        for (final NitoriBot bot : Main.Bots) {
+                            handleLine(
+                                bot,
+                                line
+                            );
+                        }
                     } catch (Exception _) {
                     }
                 }

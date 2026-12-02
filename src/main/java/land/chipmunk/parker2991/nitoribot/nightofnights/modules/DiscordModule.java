@@ -101,6 +101,11 @@ public class DiscordModule extends ListenerAdapter implements Listener {
             return;
         }
 
+        String globalName = event
+            .getAuthor()
+            .getGlobalName();
+        assert globalName != null;
+
         Component component = Component
             .translatable(
                 "[%s] %s \u203a %s",
@@ -117,9 +122,7 @@ public class DiscordModule extends ListenerAdapter implements Listener {
                         .color(NamedTextColor.DARK_BLUE)
                 ),
                 Component
-                    .text(event
-                        .getAuthor()
-                        .getName())
+                    .text(globalName)
                     .color(NamedTextColor.GRAY),
                 Component
                     .text(event

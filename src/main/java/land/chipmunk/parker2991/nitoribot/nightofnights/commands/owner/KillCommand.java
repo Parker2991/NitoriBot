@@ -36,6 +36,11 @@ public class KillCommand implements CommandInfo {
     }
 
     @Override
+    public boolean getPlayerChatOnly () {
+        return true;
+    }
+
+    @Override
     public Component execute (CommandContext context) throws CommandError {
         NitoriBot bot = context.bot();
         CommandSource source = context.source();

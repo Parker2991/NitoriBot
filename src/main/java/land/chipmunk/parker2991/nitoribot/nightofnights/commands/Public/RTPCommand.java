@@ -16,6 +16,11 @@ public class RTPCommand implements CommandInfo {
     }
 
     @Override
+    public boolean getPlayerChatOnly () {
+        return true;
+    }
+
+    @Override
     public List<String> getAliases () {
         return List.of(
             "rtp",

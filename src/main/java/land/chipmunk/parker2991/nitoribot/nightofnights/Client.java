@@ -16,6 +16,7 @@ import org.geysermc.mcprotocollib.network.factory.ClientNetworkSessionFactory;
 import org.geysermc.mcprotocollib.network.packet.Packet;
 import org.geysermc.mcprotocollib.protocol.MinecraftProtocol;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundLoginPacket;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundPlayerInfoUpdatePacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.ServerboundPlayerLoadedPacket;
 import org.geysermc.mcprotocollib.protocol.packet.login.clientbound.ClientboundLoginFinishedPacket;
 import org.jspecify.annotations.NullMarked;
@@ -57,7 +58,8 @@ public @NullMarked class Client extends NitoriBot {
             this.world = new WorldModule(this),
             this.tabComplete = new TabCompleteModule(this),
             this.extrasMessaging = new ExtrasMessagingModule(this),
-            this.validation = new ValidationModule(this)
+            this.validation = new ValidationModule(this),
+            this.cloop = new CloopModule(this)
         );
     }
 
@@ -100,6 +102,7 @@ public @NullMarked class Client extends NitoriBot {
             switch (packet) {
                 case ClientboundLoginFinishedPacket p -> getProfile(p);
                 case ClientboundLoginPacket p -> getEntityId(p);
+                case ClientboundPlayerInfoUpdatePacket p -> getBotProfileChanges(p);
                 default -> {
                 }
             }

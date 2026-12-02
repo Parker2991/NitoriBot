@@ -25,6 +25,11 @@ public class TestCommand implements CommandInfo {
     public TestCommand () {
 
     }
+    @Override
+    public boolean getPlayerChatOnly () {
+        return false;
+    }
+
 
     @Override
     public CommandTrustLevels getTrustLevel () {
