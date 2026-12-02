@@ -101,10 +101,9 @@ public class DiscordModule extends ListenerAdapter implements Listener {
             return;
         }
 
-        String globalName = event
-            .getAuthor()
-            .getGlobalName();
-        assert globalName != null;
+        String globalName;
+        if (event.getAuthor().getGlobalName() == null) globalName = event.getAuthor().getName();
+        else globalName = event.getAuthor().getGlobalName();
 
         Component component = Component
             .translatable(

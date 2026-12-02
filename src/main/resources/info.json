@@ -11,7 +11,7 @@
         "color": "green"
       }
     ],
-    "version": "v9.0.0",
+    "version": "v9.0.1",
     "codename": [
       {
         "text": "Night",
@@ -26,7 +26,7 @@
         "color": "blue"
       }
     ],
-    "build": "5319",
+    "build": "5320",
     "versionReleaseDate": "N\\A",
     "initialBotRelease": "November 22, 2022"
   },
