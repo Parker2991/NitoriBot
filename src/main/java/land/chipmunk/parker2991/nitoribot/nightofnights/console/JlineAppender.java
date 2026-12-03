@@ -2,17 +2,15 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.console;
 
 import ch.qos.logback.classic.encoder.PatternLayoutEncoder;
 import ch.qos.logback.classic.spi.ILoggingEvent;
-import ch.qos.logback.core.AppenderBase;
+import ch.qos.logback.core.UnsynchronizedAppenderBase;
 import org.jline.reader.LineReader;
 import org.jspecify.annotations.Nullable;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
 import static land.chipmunk.parker2991.nitoribot.nightofnights.console.FileLogging.writeLog;
 
 import java.nio.charset.StandardCharsets;
 
-public final class JlineAppender extends AppenderBase<ILoggingEvent> {
-    private static final Logger LOGGER = LoggerFactory.getLogger(JlineAppender.class);
+public final class JlineAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
     private static LineReader reader;
     private PatternLayoutEncoder encoder;
 
@@ -32,7 +30,7 @@ public final class JlineAppender extends AppenderBase<ILoggingEvent> {
         super.stop();
     }
 
-
+    @SuppressWarnings("unused")
     public void setEncoder (PatternLayoutEncoder encoder) {
         this.encoder = encoder;
     }
