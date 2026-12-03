@@ -6,7 +6,7 @@ import org.cloudburstmc.nbt.NbtMapBuilder;
 import java.nio.ByteBuffer;
 import java.util.UUID;
 
-public class UUIDUtil {
+public final class UUIDUtil {
     private UUIDUtil () {
     }
 

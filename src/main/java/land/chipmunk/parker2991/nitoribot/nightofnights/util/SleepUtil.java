@@ -5,13 +5,16 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
 public final class SleepUtil {
-    public static CompletableFuture<Void> sleep (long ms) {
-        final Executor executor = CompletableFuture.delayedExecutor(
-            ms,
-            TimeUnit.MILLISECONDS
-        );
+    private SleepUtil () {
+    }
 
-        return CompletableFuture.runAsync(() -> {}, executor);
+    public static CompletableFuture<Void> sleep (long ms) {
+        final Executor executor = CompletableFuture.delayedExecutor(ms, TimeUnit.MILLISECONDS);
+
+        return CompletableFuture.runAsync(
+            () -> {
+            }, executor
+        );
     }
 }
 
