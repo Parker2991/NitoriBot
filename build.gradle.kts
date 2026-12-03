@@ -3,7 +3,7 @@ import java.time.format.DateTimeFormatter
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-version = "v9.0.1"
+version = "night-of-nights"
 group = "nitoribot"
 description = "NitoriBot"
 plugins {
