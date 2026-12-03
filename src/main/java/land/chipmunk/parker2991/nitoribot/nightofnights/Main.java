@@ -33,7 +33,7 @@ public class Main {
     private static final Gson GSON = new Gson();
     public static final ExecutorService executorService = Executors.newSingleThreadExecutor();
     public static final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-    public static final List<NitoriBot> Bots = new ObjectArrayList<>();
+    public static final List<NitoriBot> Bots = new ArrayList<>();
     public static RepoCommitInfo repoCommitInfo = null;
     public static BotBuildInfo botBuildInfo = null;
     public static CreateConsole console;
