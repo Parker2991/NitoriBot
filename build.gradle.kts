@@ -24,6 +24,10 @@ repositories {
     maven("https://maven.maxhenkel.de/repository/public/")
     maven("https://central.sonatype.com/repository/maven-snapshots")
     maven("https://code.chipmunk.land/api/packages/kaboomstandardsorganization/maven/")
+    maven {
+        url = uri("https://gitlab.nexusrealms.de/api/v4/projects/35/packages/maven")
+        name = "gitlab-maven"
+    }
 }
 
 dependencies {
