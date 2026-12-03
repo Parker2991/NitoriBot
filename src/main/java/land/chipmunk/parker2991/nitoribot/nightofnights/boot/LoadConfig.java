@@ -13,7 +13,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class LoadConfig {
+public final class LoadConfig {
     private static final Logger LOGGER = LoggerFactory.getLogger(LoadConfig.class);
 
     public Config loadConfig () throws IOException {

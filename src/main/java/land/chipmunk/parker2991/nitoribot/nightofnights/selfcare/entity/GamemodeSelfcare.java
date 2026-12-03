@@ -8,7 +8,7 @@ import org.geysermc.mcprotocollib.protocol.data.game.level.notify.GameEvent;
 import org.geysermc.mcprotocollib.protocol.data.game.level.notify.GameEventValue;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.level.ClientboundGameEventPacket;
 
-public class GamemodeSelfcare implements Listener {
+public final class GamemodeSelfcare implements Listener {
     public int gamemode = 1;
 
     public GamemodeSelfcare (NitoriBot bot) {

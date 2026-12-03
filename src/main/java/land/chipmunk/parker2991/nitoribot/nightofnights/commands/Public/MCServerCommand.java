@@ -12,7 +12,7 @@ import net.kyori.adventure.text.Component;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MCServerCommand implements CommandInfo {
+public final class MCServerCommand implements CommandInfo {
     public MCServerCommand () {
 
     }

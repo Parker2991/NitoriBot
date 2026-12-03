@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class ServerEvalCommand implements CommandInfo {
+public final class ServerEvalCommand implements CommandInfo {
     @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.OWNER;

@@ -12,7 +12,7 @@ import java.util.List;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
-public class PlayerInfoCommand implements CommandInfo {
+public final class PlayerInfoCommand implements CommandInfo {
     @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.PUBLIC;

@@ -11,7 +11,7 @@ import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
 import java.util.zip.GZIPOutputStream;
 
-public class FileLogging {
+public final class FileLogging {
     private static final Logger LOGGER = LoggerFactory.getLogger(FileLogging.class);
     public static final Path logFolderPath = Path.of(
         System.getProperty("user.dir"),

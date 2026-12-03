@@ -11,7 +11,7 @@ import net.kyori.adventure.text.Component;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-public class CoreCommand implements CommandInfo {
+public final class CoreCommand implements CommandInfo {
     @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.PUBLIC;

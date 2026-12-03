@@ -10,7 +10,7 @@ import net.kyori.adventure.text.Component;
 
 import java.util.List;
 
-public class NetmsgCommand implements CommandInfo {
+public final class NetmsgCommand implements CommandInfo {
     @Override
     public boolean getPlayerChatOnly () {
         return true;

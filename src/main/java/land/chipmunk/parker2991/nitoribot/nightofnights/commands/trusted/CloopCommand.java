@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class CloopCommand implements CommandInfo {
+public final class CloopCommand implements CommandInfo {
     @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.TRUSTED;
@@ -77,7 +77,7 @@ public class CloopCommand implements CommandInfo {
             case "list" -> {
                 final List<Component> cloopList = new ArrayList<>();
                 int i = 0;
-                for (CloopData cloop : bot.cloop.list) {
+                for (CloopData cloop : bot.cloop.list()) {
                     cloopList.add(
                         Component.translatable(
                             "%s \u203a %s (%s)",
@@ -94,7 +94,7 @@ public class CloopCommand implements CommandInfo {
                     .append(
                         Component.translatable(
                             "Cloops (%s):",
-                            Component.text(bot.cloop.list.size())
+                            Component.text(bot.cloop.list().size())
                         )
                     ).append(
                         Component.newline()

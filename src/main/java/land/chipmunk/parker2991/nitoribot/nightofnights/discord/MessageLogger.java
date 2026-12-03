@@ -3,15 +3,12 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.discord;
 import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
-import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.ListenerManager;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 
-public class MessageLogger extends ListenerAdapter {
-    private JDA client;
+public final class MessageLogger extends ListenerAdapter {
+    private final JDA client;
 
     @Override
     public void onMessageReceived (MessageReceivedEvent event) {
@@ -28,7 +25,7 @@ public class MessageLogger extends ListenerAdapter {
                 .getChannel()
                 .getId()
                 .equals(bot.options.discordChannelId)) {
-                for (Listener listener : bot.listenerManager.listeners) {
+                for (Listener listener : bot.listenerManager.listeners()) {
                     listener.discordMessageReceived(event);
                 }
             }

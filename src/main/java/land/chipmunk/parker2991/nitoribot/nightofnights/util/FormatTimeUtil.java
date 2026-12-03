@@ -1,6 +1,6 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.util;
 
-public class FormatTimeUtil {
+public final class FormatTimeUtil {
     public static String format (double time) {
         final int hours = (int) Math.floor(time / (60 * 60));
         final int minutes = (int) Math.floor((time % (60 * 60)) / 60);

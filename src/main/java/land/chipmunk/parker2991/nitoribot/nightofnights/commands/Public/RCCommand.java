@@ -11,7 +11,7 @@ import java.util.List;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
-public class RCCommand implements CommandInfo {
+public final class RCCommand implements CommandInfo {
     public RCCommand () {
     }
 

@@ -8,7 +8,7 @@ import net.kyori.adventure.text.Component;
 
 import java.util.List;
 
-public class EchoCommand implements CommandInfo {
+public final class EchoCommand implements CommandInfo {
     public EchoCommand () {
 
     }

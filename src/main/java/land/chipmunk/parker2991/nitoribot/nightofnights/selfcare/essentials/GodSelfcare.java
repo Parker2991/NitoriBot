@@ -6,7 +6,7 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import org.geysermc.mcprotocollib.network.packet.Packet;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundSystemChatPacket;
 
-public class GodSelfcare implements Listener {
+public final class GodSelfcare implements Listener {
     private static final String GOD_MODE_ENABLED_MESSAGE = "God mode enabled.";
     private static final String GOD_MODE_DISABLED_MESSAGE = "God mode disabled.";
     public boolean enabled = false;

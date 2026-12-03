@@ -11,7 +11,7 @@ import org.jline.reader.*;
 
 import java.util.List;
 
-public class CreateConsole implements Completer {
+public final class CreateConsole implements Completer {
     public LineReader reader;
     public String server = "all";
 

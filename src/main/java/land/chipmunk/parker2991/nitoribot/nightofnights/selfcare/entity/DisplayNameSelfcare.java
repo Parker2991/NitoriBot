@@ -5,8 +5,8 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 
-public class DisplayNameSelfcare implements Listener {
-    private NitoriBot bot;
+public final class DisplayNameSelfcare implements Listener {
+    private final NitoriBot bot;
     private static final String DEFAULT_OP_PREFIX = "§4§l[§c§lOP§4§l]";
     private static final String DEFAULT_DEOP_PREFIX = "§8§l[§7§lDeOP§8§l]";
     public boolean displayNameChanged = false;
