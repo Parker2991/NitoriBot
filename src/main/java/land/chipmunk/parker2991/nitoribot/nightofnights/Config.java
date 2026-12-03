@@ -81,6 +81,7 @@ public final class Config {
         public boolean isPrivate;
         public String username;
         public String discordChannelId;
+        public String fluxerChannelId;
         public int reconnectDelay;
         public int selfcareInterval;
         public String mode;

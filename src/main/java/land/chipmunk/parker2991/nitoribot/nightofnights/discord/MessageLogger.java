@@ -2,13 +2,28 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.discord;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandMessageSource;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import net.dv8tion.jda.api.JDA;
+import net.dv8tion.jda.api.entities.Guild;
+import net.dv8tion.jda.api.entities.channel.unions.MessageChannelUnion;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
+import net.kyori.adventure.text.Component;
+
+import java.util.List;
 
 public final class MessageLogger extends ListenerAdapter {
     private final JDA client;
+
+    private Guild getServer (String id) {
+        for (Guild servers : client.getGuilds()) {
+            if (servers.getId().equals(id)) return servers;
+        }
+
+        return null;
+    }
 
     @Override
     public void onMessageReceived (MessageReceivedEvent event) {
@@ -20,12 +35,38 @@ public final class MessageLogger extends ListenerAdapter {
                 .getId()))
             return;
 
-        for (NitoriBot bot : Main.Bots) {
-            if (event
-                .getChannel()
+        final MessageChannelUnion channel = event.getChannel();
+
+        final NitoriBot bot = Main.Bots.getFirst();
+
+        final String message = event.getMessage().getContentRaw();
+
+        if (message.startsWith(Main.config.prefixes.getFirst())) {
+            System.out.println(message);
+            final String args = message.substring(Main.config.prefixes.getFirst().length());
+            final CommandSource source = new CommandSource(
+                null,
+                event,
+                CommandMessageSource.DISCORD,
+                null,
+                null
+            );
+
+            final Component output = bot.commandManager.executeString(
+                source,
+                args
+            );
+
+            source.sendFeedback(bot, output);
+
+            return;
+        }
+
+        for (NitoriBot eachBot : Main.Bots) {
+            if (channel
                 .getId()
-                .equals(bot.options.discordChannelId)) {
-                for (Listener listener : bot.listenerManager.listeners()) {
+                .equals(eachBot.options.discordChannelId)) {
+                for (Listener listener : eachBot.listenerManager.listeners()) {
                     listener.discordMessageReceived(event);
                 }
             }

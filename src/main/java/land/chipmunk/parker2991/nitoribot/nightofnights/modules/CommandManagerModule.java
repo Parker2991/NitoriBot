@@ -16,6 +16,7 @@ import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUti
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ParsedChatType;
 import net.dv8tion.jda.api.entities.Role;
+import net.dv8tion.jda.api.events.GenericEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -140,21 +141,24 @@ public class CommandManagerModule {
                 if (source
                     .source()
                     .equals(CommandMessageSource.DISCORD)) {
-                    final MessageReceivedEvent event = source.discordEvent();
-                    final int userTrustLevel = getDiscordRoleTrustLevelAsInteger(event
-                        .getMember()
-                        .getRoles());
+                    final GenericEvent discordEvent = source.discordEvent();
+                    if (discordEvent instanceof MessageReceivedEvent event) {
+                        final int userTrustLevel = getDiscordRoleTrustLevelAsInteger(event
+                            .getMember()
+                            .getRoles());
 
-                    if (userTrustLevel < cmdTrustLevel) {
-                        final Component playerTrustLevelComponent = convertTrustLevelIdToComponent(userTrustLevel);
-                        final Component cmdTrustLevelComponent = convertTrustLevelIdToComponent(cmdTrustLevel);
+                        if (userTrustLevel < cmdTrustLevel) {
+                            final Component playerTrustLevelComponent = convertTrustLevelIdToComponent(userTrustLevel);
+                            final Component cmdTrustLevelComponent = convertTrustLevelIdToComponent(cmdTrustLevel);
 
-                        throw new CommandError(Component.translatable(
-                            "Your Trust Level (%s) does not meet the required Trust Level (%s) for the command: %s",
-                            playerTrustLevelComponent,
-                            cmdTrustLevelComponent,
-                            Component.text(commandName)
-                        ));
+                            throw new CommandError(Component.translatable(
+                                "Your Trust Level (%s) does not meet the required Trust Level (%s) for the command: %s",
+                                playerTrustLevelComponent,
+                                cmdTrustLevelComponent,
+                                Component.text(commandName)
+                            ));
+                        } else
+                            throw new CommandError(Component.text("this command can only be ran in the bots discord channels!"));
                     }
                 } else {
                     final int playerTrustLevel = source.sender().trustLevel.level();
@@ -176,9 +180,13 @@ public class CommandManagerModule {
                 }
             }
 
-            if (command.getPlayerChatOnly() == true && source.chatType() != ChatType.PLAYER) return null;
+            if (command.getPlayerChatOnly() == true && source.chatType() != ChatType.PLAYER)
+                return null;
 
-            if (source.source() != CommandMessageSource.CONSOLE && command.getTrustLevel().level() == 4) throw new CommandError(Component.text("This command can only be ran via console!"));
+            if (source.source() != CommandMessageSource.CONSOLE && command
+                .getTrustLevel()
+                .level() == 4)
+                throw new CommandError(Component.text("This command can only be ran via console!"));
 
             commandOutput = command.execute(context);
         } catch (CommandError error) {

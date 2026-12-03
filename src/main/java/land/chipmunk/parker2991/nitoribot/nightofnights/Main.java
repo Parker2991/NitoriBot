@@ -7,16 +7,29 @@ import com.google.gson.JsonParser;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.GetBotBuildInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.LoadConfig;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.console.CreateConsole;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.blocks.BlockRegistries;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.BotBuildInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.RepoCommitInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.discord.MessageLogger;
+import land.chipmunk.parker2991.nitoribot.nightofnights.discord.SlashCommandEvent;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
+
 import static land.chipmunk.parker2991.nitoribot.nightofnights.console.FileLogging.compress;
+
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
+import net.dv8tion.jda.api.events.GenericEvent;
+import net.dv8tion.jda.api.events.session.ReadyEvent;
+import net.dv8tion.jda.api.interactions.IntegrationType;
+import net.dv8tion.jda.api.interactions.InteractionContextType;
+import net.dv8tion.jda.api.interactions.commands.ICommandReference;
+import net.dv8tion.jda.api.interactions.commands.OptionType;
+import net.dv8tion.jda.api.interactions.commands.build.CommandData;
+import net.dv8tion.jda.api.interactions.commands.build.Commands;
 import net.dv8tion.jda.api.requests.GatewayIntent;
+import net.dv8tion.jda.api.requests.restaction.CommandListUpdateAction;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,11 +37,13 @@ import org.slf4j.LoggerFactory;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.EventListener;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.*;
+import java.util.stream.Collectors;
 
-public final class Main {
+public final class Main implements EventListener {
     private static final Gson GSON = new Gson();
     public static final ExecutorService executorService = Executors.newSingleThreadExecutor();
     public static final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
@@ -176,6 +191,37 @@ public final class Main {
                 Bots.add(bot);
                 bot.connect();
             }
+
+            final NitoriBot bot = Bots.getFirst();
+
+            /*
+            yeah yeah bitch at me for this hce, but for whatever reason it was acting like not all commands was
+            registered even though they were
+             */
+            List<CommandData> commands = new ArrayList<>();
+
+            for (CommandInfo command : bot.commandManager.commands) {
+                scheduler.schedule(() -> {
+                    commands.add(
+                        Commands.slash(
+                            command.getAliases().getFirst(),
+                            command.getDescription()
+                        ).addOption(OptionType.STRING, "content", "arguments")
+                            .setContexts(InteractionContextType.BOT_DM, InteractionContextType.GUILD,
+                                InteractionContextType.PRIVATE_CHANNEL)
+                            .setIntegrationTypes(
+                                IntegrationType.GUILD_INSTALL,
+                                IntegrationType.USER_INSTALL
+                            )
+
+                    );
+                }, 2500, TimeUnit.MILLISECONDS);
+            }
+
+            scheduler.schedule(() -> {
+                discordClient.updateCommands().addCommands(commands).queue();
+            }, 3000, TimeUnit.MILLISECONDS);
+            discordClient.addEventListener(new SlashCommandEvent(bot));
         } catch (Exception e) {
             LOGGER.error(
                 "{}",
