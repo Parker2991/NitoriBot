@@ -17,8 +17,8 @@ public final class GamemodeSelfcare implements Listener {
 
     @Override
     public void packetReceived (Packet packet) {
-        if (packet instanceof ClientboundGameEventPacket)
-            checkGamemode((ClientboundGameEventPacket) packet);
+        if (packet instanceof ClientboundGameEventPacket p)
+            checkGamemode(p);
     }
 
     private void checkGamemode (ClientboundGameEventPacket packet) {
