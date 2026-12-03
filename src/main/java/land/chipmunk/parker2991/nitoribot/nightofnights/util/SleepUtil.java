@@ -4,8 +4,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
-public class SleepUtil {
-    public static CompletableFuture sleep (long ms) {
+public final class SleepUtil {
+    public static CompletableFuture<Void> sleep (long ms) {
         final Executor executor = CompletableFuture.delayedExecutor(
             ms,
             TimeUnit.MILLISECONDS
