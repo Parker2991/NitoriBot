@@ -24,6 +24,7 @@ import org.geysermc.mcprotocollib.protocol.MinecraftProtocol;
 import org.geysermc.mcprotocollib.protocol.data.game.PlayerListEntry;
 import org.geysermc.mcprotocollib.protocol.data.game.PlayerListEntryAction;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundPlayerInfoUpdatePacket;
+import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
 import java.util.EnumSet;
@@ -38,7 +39,7 @@ public sealed class NitoriBot extends SessionAdapter implements MCProtocolLibMes
     public final ListenerManager listenerManager = new ListenerManager();
     public final ScheduledExecutorService scheduler = Main.scheduler;
     public final BotBuildInfo botBuildInfo = Main.botBuildInfo;
-    public final RepoCommitInfo repoCommitInfo = Main.repoCommitInfo;
+    public final RepoCommitInfo repoCommitInfo = Main.repoCommitInfo; // TODO
     public Config config;
     public Config.Options options;
     public List<NitoriBot> bots;
@@ -133,7 +134,7 @@ public sealed class NitoriBot extends SessionAdapter implements MCProtocolLibMes
                     options.host,
                     options.port
                 )
-                .setProxy(new GetProxiesList().randomProxyIp())
+                .setProxy(GetProxiesList.randomProxyIp())
                 .setProtocol(protocol)
                 .create();
 
@@ -156,7 +157,7 @@ public sealed class NitoriBot extends SessionAdapter implements MCProtocolLibMes
     }
 
     @Override
-    public void onRegistrationAvailable (MCProtocolLibMessenger messenger) {
+    public void onRegistrationAvailable (@NonNull MCProtocolLibMessenger messenger) {
         // stub
     }
 
