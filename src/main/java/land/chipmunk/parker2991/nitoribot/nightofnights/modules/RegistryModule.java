@@ -7,7 +7,7 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatTranslatio
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.blocks.BlockRegistries;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.world.DimensionData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
-import land.chipmunk.parker2991.nitoribot.nightofnights.util.NbtMapToJson;
+import land.chipmunk.parker2991.nitoribot.nightofnights.util.NbtUtil;
 import org.cloudburstmc.nbt.NbtMap;
 import org.geysermc.mcprotocollib.network.packet.Packet;
 import org.geysermc.mcprotocollib.protocol.data.game.RegistryEntry;
@@ -15,17 +15,10 @@ import org.geysermc.mcprotocollib.protocol.packet.configuration.clientbound.Clie
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.Reader;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class RegistryModule implements Listener {
     public final List<ChatTranslationsData> chatTypes = new ArrayList<>();
@@ -75,7 +68,7 @@ public class RegistryModule implements Listener {
                     final Object data = entry.getData();
                     String worldName;
                     try {
-                        var nbtMap = NbtMapToJson.INSTANCE.convert((NbtMap) data);
+                        JsonObject nbtMap = NbtUtil.toJsonObject((NbtMap) data);
 
                         DimensionData parsed = GSON.fromJson(
                             nbtMap.toString(),

@@ -5,29 +5,25 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.world.ChunkPosData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.world.DimensionData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ChunkColumn;
-import land.chipmunk.parker2991.nitoribot.nightofnights.util.NbtMapToJson;
+import land.chipmunk.parker2991.nitoribot.nightofnights.util.NbtUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import org.cloudburstmc.math.vector.Vector3i;
 import org.cloudburstmc.nbt.NbtMap;
 import org.geysermc.mcprotocollib.network.packet.Packet;
-import org.geysermc.mcprotocollib.protocol.data.game.chunk.ChunkSection;
-import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundCommandSuggestionsPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundRespawnPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.level.ClientboundForgetLevelChunkPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.level.ClientboundLevelChunkWithLightPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.level.ClientboundTagQueryPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.level.ServerboundBlockEntityTagQueryPacket;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
 
 public class WorldModule implements Listener {
-    private final @NotNull NitoriBot bot;
+    private final @NonNull NitoriBot bot;
     private final Map<Integer, CompletableFuture<Component>> transactions = new HashMap<>();
     public final Map<ChunkPosData, ChunkColumn> chunks = new HashMap<>();
     public String currentDimension;
@@ -99,17 +95,14 @@ public class WorldModule implements Listener {
         Component nbtOutput = null;
         try {
             if (packet.getTransactionId() == bot.world.transactionId) {
-                NbtMap nbt = packet.getNbt();
-
-                if (packet.getNbt() == null) nbtOutput = null;
                 Object json = packet
                     .getNbt()
                     .get("LastOutput");
                 if (json != null) {
                     nbtOutput = GsonComponentSerializer
                         .gson()
-                        .deserialize(NbtMapToJson.INSTANCE
-                            .convert((NbtMap) packet
+                        .deserialize(NbtUtil
+                            .toJsonObject((NbtMap) packet
                                 .getNbt()
                                 .get("LastOutput"))
                             .get("extra")

@@ -2,7 +2,7 @@ package land.chipmunk.parker2991.nitoribot.nightofnights;
 
 import java.util.List;
 
-public class Config {
+public final class Config {
     public final Colors colors = new Colors();
     public final Core core = new Core();
     public final Console console = new Console();
