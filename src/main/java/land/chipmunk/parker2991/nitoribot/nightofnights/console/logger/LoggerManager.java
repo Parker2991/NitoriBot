@@ -5,7 +5,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.slf4j.*;
 
-public class LoggerManager {
+public final class LoggerManager {
     private static final Logger LOGGER = LoggerFactory.getLogger(LoggerManager.class);
 
     public String convertComponentToAnsi (Component component) {

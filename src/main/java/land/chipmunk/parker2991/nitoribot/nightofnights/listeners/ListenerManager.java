@@ -1,10 +1,11 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.listeners;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public class ListenerManager {
-    public final List<Listener> listeners = new CopyOnWriteArrayList<>();
+public final class ListenerManager {
+    private final List<Listener> listeners = new CopyOnWriteArrayList<>();
 
     public void addListener (Listener listener) {
         listeners.add(listener);
@@ -16,5 +17,9 @@ public class ListenerManager {
 
     public void clearListener () {
         listeners.clear();
+    }
+
+    public List<Listener> listeners () {
+        return Collections.unmodifiableList(listeners);
     }
 }

@@ -42,6 +42,9 @@ public final class ComponentUtil {
         .flattener(getFlattener(false))
         .build();
 
+    private ComponentUtil () {
+    }
+
     public static NamedTextColor convertColorString (String color) {
         return NamedTextColor.NAMES.value(color);
     }

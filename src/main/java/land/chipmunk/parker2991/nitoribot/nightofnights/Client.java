@@ -1,20 +1,15 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights;
 
-import land.chipmunk.code.kaboomstandardsorganization.messaginglib.mcprotocollib.*;
-import land.chipmunk.parker2991.nitoribot.nightofnights.boot.GetProxiesList;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import land.chipmunk.parker2991.nitoribot.nightofnights.modules.*;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.lenni0451.lambdaevents.EventHandler;
 import org.geysermc.mcprotocollib.network.Session;
 import org.geysermc.mcprotocollib.network.event.session.DisconnectedEvent;
 import org.geysermc.mcprotocollib.network.event.session.DisconnectingEvent;
 import org.geysermc.mcprotocollib.network.event.session.PacketErrorEvent;
-import org.geysermc.mcprotocollib.network.factory.ClientNetworkSessionFactory;
 import org.geysermc.mcprotocollib.network.packet.Packet;
-import org.geysermc.mcprotocollib.protocol.MinecraftProtocol;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundLoginPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundPlayerInfoUpdatePacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.ServerboundPlayerLoadedPacket;
@@ -23,14 +18,11 @@ import org.jspecify.annotations.NullMarked;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.IOException;
 import java.util.List;
-import java.util.Timer;
-import java.util.TimerTask;
 import java.util.concurrent.*;
-import java.util.function.Consumer;
 
-public @NullMarked class Client extends NitoriBot {
+@NullMarked
+public final class Client extends NitoriBot {
     private static final Logger LOGGER = LoggerFactory.getLogger(Client.class);
 
     public Client (
@@ -74,7 +66,7 @@ public @NullMarked class Client extends NitoriBot {
         Session session,
         Packet packet
     ) {
-        for (Listener listener : listenerManager.listeners) {
+        for (Listener listener : listenerManager.listeners()) {
             listener.packetSent();
         }
     }
@@ -95,7 +87,7 @@ public @NullMarked class Client extends NitoriBot {
             if (packet instanceof ClientboundLoginPacket)
                 this.session.send(ServerboundPlayerLoadedPacket.INSTANCE);
 
-            for (Listener listener : listenerManager.listeners) {
+            for (Listener listener : listenerManager.listeners()) {
                 listener.packetReceived(packet);
             }
 

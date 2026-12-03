@@ -14,43 +14,32 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.ListenerManager;
 import land.chipmunk.parker2991.nitoribot.nightofnights.modules.*;
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.UsernameGenUtil.generateUsername;
-import net.dv8tion.jda.api.JDA;
-import net.lenni0451.lambdaevents.AHandler;
-import net.lenni0451.lambdaevents.EventHandler;
-import net.lenni0451.lambdaevents.IGenerator;
-import net.lenni0451.lambdaevents.LambdaManager;
-import net.lenni0451.lambdaevents.generator.LambdaMetaFactoryGenerator;
-import net.lenni0451.lambdaevents.generator.ReflectionGenerator;
+
 import org.geysermc.mcprotocollib.auth.GameProfile;
-import org.geysermc.mcprotocollib.network.BuiltinFlags;
 import org.geysermc.mcprotocollib.network.event.session.SessionAdapter;
 import org.geysermc.mcprotocollib.network.factory.ClientNetworkSessionFactory;
 import org.geysermc.mcprotocollib.network.netty.DefaultPacketHandlerExecutor;
 import org.geysermc.mcprotocollib.network.session.ClientNetworkSession;
-import org.geysermc.mcprotocollib.protocol.MinecraftConstants;
 import org.geysermc.mcprotocollib.protocol.MinecraftProtocol;
 import org.geysermc.mcprotocollib.protocol.data.game.PlayerListEntry;
 import org.geysermc.mcprotocollib.protocol.data.game.PlayerListEntryAction;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundPlayerInfoUpdatePacket;
+import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentMap;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 
-public class NitoriBot extends SessionAdapter implements MCProtocolLibMessagingEntrypoint {
+public sealed class NitoriBot extends SessionAdapter implements MCProtocolLibMessagingEntrypoint permits Client {
     public final LoggerManager logger = new LoggerManager();
     public final CreateConsole console = Main.console;
     public final ListenerManager listenerManager = new ListenerManager();
     public final ScheduledExecutorService scheduler = Main.scheduler;
     public final BotBuildInfo botBuildInfo = Main.botBuildInfo;
-    public final RepoCommitInfo repoCommitInfo = Main.repoCommitInfo;
+    public final RepoCommitInfo repoCommitInfo = Main.repoCommitInfo; // TODO
     public Config config;
     public Config.Options options;
     public List<NitoriBot> bots;
@@ -115,14 +104,14 @@ public class NitoriBot extends SessionAdapter implements MCProtocolLibMessagingE
                 switch (action) {
                     case PlayerListEntryAction.UPDATE_LISTED -> {
                         if (entry.getProfileId().equals(profile.getId())) {
-                            for (Listener listener : listenerManager.listeners) {
+                            for (Listener listener : listenerManager.listeners()) {
                                 listener.botUsernameUpdated(entry.getProfile().getName());
                             }
                         }
                     }
                     case PlayerListEntryAction.UPDATE_DISPLAY_NAME -> {
                         if (entry.getProfileId().equals(profile.getId())) {
-                            for (Listener listener : listenerManager.listeners) {
+                            for (Listener listener : listenerManager.listeners()) {
                                 listener.botDisplayUpdated(entry.getDisplayName());
                             }
                         }
@@ -145,7 +134,7 @@ public class NitoriBot extends SessionAdapter implements MCProtocolLibMessagingE
                     options.host,
                     options.port
                 )
-                .setProxy(new GetProxiesList().randomProxyIp())
+                .setProxy(GetProxiesList.randomProxyIp())
                 .setProtocol(protocol)
                 .create();
 
@@ -168,7 +157,7 @@ public class NitoriBot extends SessionAdapter implements MCProtocolLibMessagingE
     }
 
     @Override
-    public void onRegistrationAvailable (MCProtocolLibMessenger messenger) {
+    public void onRegistrationAvailable (@NonNull MCProtocolLibMessenger messenger) {
         // stub
     }
 

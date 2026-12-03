@@ -4,19 +4,20 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.CloopData;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 public class CloopModule {
-    private NitoriBot bot;
+    private final NitoriBot bot;
 
     public CloopModule (NitoriBot bot) {
         this.bot = bot;
     }
 
     private final List<Future<?>> executorList = new ArrayList<>();
-    public final List<CloopData> list = new ArrayList<>();
+    private final List<CloopData> list = new ArrayList<>();
 
     public void add (String command, long interval) {
         Future<?> runnable = bot.scheduler.scheduleAtFixedRate(() -> bot.core.run(command), 0, interval,
@@ -33,6 +34,10 @@ public class CloopModule {
             executorList.get(index).cancel(true);
             list.remove(index);
         }
+    }
+
+    public List<CloopData> list () {
+        return Collections.unmodifiableList(list);
     }
 
     public void clear () {

@@ -10,7 +10,7 @@ import net.kyori.adventure.text.Component;
 
 import java.util.List;
 
-public class KillCommand implements CommandInfo {
+public final class KillCommand implements CommandInfo {
     @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.OWNER;

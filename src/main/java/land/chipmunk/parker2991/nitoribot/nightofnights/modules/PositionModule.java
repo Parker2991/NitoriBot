@@ -85,7 +85,7 @@ public class PositionModule implements Listener {
             packet.getYRot()
         ));
 
-        for (Listener listener : bot.listenerManager.listeners) {
+        for (Listener listener : bot.listenerManager.listeners()) {
             if (!Objects.equals(
                 bot.options.mode,
                 "kaboom"

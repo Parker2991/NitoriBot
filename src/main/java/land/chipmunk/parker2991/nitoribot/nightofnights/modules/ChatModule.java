@@ -88,7 +88,7 @@ public class ChatModule implements Listener {
             null
         );
 
-        for (Listener listener : bot.listenerManager.listeners) {
+        for (Listener listener : bot.listenerManager.listeners()) {
             listener.systemChatReceived(message);
             listener.chatMessageReceived(
                 ChatType.SYSTEM,
@@ -138,7 +138,7 @@ public class ChatModule implements Listener {
 
         );*/
 
-        for (Listener listener : bot.listenerManager.listeners) {
+        for (Listener listener : bot.listenerManager.listeners()) {
             listener.chatMessageReceived(
                 ChatType.DISGUISED,
                 message
@@ -173,7 +173,7 @@ public class ChatModule implements Listener {
 
         //bot.chat.tellraw("@a", Component.text(result.toString()));
 
-        for (Listener listener : bot.listenerManager.listeners) {
+        for (Listener listener : bot.listenerManager.listeners()) {
             listener.chatMessageReceived(
                 ChatType.PLAYER,
                 unsignedContent
@@ -211,7 +211,7 @@ public class ChatModule implements Listener {
             if (parsed == null)
                 return;
 
-            for (Listener listener : bot.listenerManager.listeners) {
+            for (Listener listener : bot.listenerManager.listeners()) {
                 if (parsed.chatType() == ChatType.DISGUISED) {
                     final PlayerMessageData playerMessageData = new PlayerMessageData(
                         parsed.sender(),

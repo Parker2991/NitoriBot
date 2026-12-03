@@ -8,7 +8,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.geysermc.mcprotocollib.network.packet.Packet;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundSystemChatPacket;
 
-public class MuteSelfcare implements Listener {
+public final class MuteSelfcare implements Listener {
     public boolean muted = false;
     private static final String MUTE_STRING = "You have been muted";
     private static final String UNMUTE_STRING = "You have been unmuted.";

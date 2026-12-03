@@ -19,7 +19,7 @@ the fact it uses an HTML style with strings instead of components is very weird
 it also makes the JSON so fucking big especially with gradients
 this does remind me of how i did component.push shit in the JS build of my bot aka v8.0.0-Reignite
  */
-public class TestCommand implements CommandInfo {
+public final class TestCommand implements CommandInfo {
     private static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
 
     public TestCommand () {

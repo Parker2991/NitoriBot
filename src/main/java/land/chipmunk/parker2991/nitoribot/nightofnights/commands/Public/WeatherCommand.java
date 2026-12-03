@@ -19,7 +19,7 @@ import java.util.List;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.HttpsClientUtil.getRequest;
 
-public class WeatherCommand implements CommandInfo {
+public final class WeatherCommand implements CommandInfo {
     @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.PUBLIC;

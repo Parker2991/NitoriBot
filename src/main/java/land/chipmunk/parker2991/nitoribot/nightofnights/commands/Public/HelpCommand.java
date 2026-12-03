@@ -13,7 +13,7 @@ import java.util.List;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
-public class HelpCommand implements CommandInfo {
+public final class HelpCommand implements CommandInfo {
     public HelpCommand () {
 
     }

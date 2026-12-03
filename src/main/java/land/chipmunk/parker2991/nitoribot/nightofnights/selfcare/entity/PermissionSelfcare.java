@@ -7,7 +7,7 @@ import org.geysermc.mcprotocollib.protocol.data.game.entity.EntityEvent;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.entity.ClientboundEntityEventPacket;
 
 
-public class PermissionSelfcare implements Listener {
+public final class PermissionSelfcare implements Listener {
     private final NitoriBot bot;
     public int permLevel;
 

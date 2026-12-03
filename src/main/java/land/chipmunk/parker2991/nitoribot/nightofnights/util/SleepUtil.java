@@ -4,14 +4,17 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
-public class SleepUtil {
-    public static CompletableFuture sleep (long ms) {
-        final Executor executor = CompletableFuture.delayedExecutor(
-            ms,
-            TimeUnit.MILLISECONDS
-        );
+public final class SleepUtil {
+    private SleepUtil () {
+    }
 
-        return CompletableFuture.runAsync(() -> {}, executor);
+    public static CompletableFuture<Void> sleep (long ms) {
+        final Executor executor = CompletableFuture.delayedExecutor(ms, TimeUnit.MILLISECONDS);
+
+        return CompletableFuture.runAsync(
+            () -> {
+            }, executor
+        );
     }
 }
 

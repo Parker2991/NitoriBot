@@ -35,7 +35,7 @@ import java.util.jar.Manifest;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
-public class InfoCommand implements CommandInfo {
+public final class InfoCommand implements CommandInfo {
     private final Enumeration<URL> resources = InfoCommand.class
         .getClassLoader()
         .getResources("META-INF/MANIFEST.MF");

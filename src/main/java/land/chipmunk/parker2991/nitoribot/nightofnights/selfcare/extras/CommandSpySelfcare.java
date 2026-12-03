@@ -6,7 +6,7 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import org.geysermc.mcprotocollib.network.packet.Packet;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundSystemChatPacket;
 
-public class CommandSpySelfcare implements Listener {
+public final class CommandSpySelfcare implements Listener {
     public boolean enabled = false;
     private static final String COMMAND_SPY_ENABLED = "Successfully enabled CommandSpy";
     private static final String COMMAND_SPY_DISABLED = "Successfully disabled CommandSpy";

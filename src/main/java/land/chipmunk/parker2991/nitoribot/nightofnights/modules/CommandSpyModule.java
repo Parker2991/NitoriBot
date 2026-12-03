@@ -48,7 +48,7 @@ public class CommandSpyModule implements Listener {
                 .content()
                 .contains(SLASH + command) && sender != null
         )) {
-            for (Listener listener : bot.listenerManager.listeners) {
+            for (Listener listener : bot.listenerManager.listeners()) {
                 listener.commandSpyReceived(
                     sender,
                     command

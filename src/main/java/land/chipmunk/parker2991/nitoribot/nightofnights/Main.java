@@ -13,7 +13,6 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.BotBuil
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.RepoCommitInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.discord.MessageLogger;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
-import land.chipmunk.parker2991.nitoribot.nightofnights.console.FileLogging;
 import static land.chipmunk.parker2991.nitoribot.nightofnights.console.FileLogging.compress;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
@@ -29,7 +28,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.*;
 
-public class Main {
+public final class Main {
     private static final Gson GSON = new Gson();
     public static final ExecutorService executorService = Executors.newSingleThreadExecutor();
     public static final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();

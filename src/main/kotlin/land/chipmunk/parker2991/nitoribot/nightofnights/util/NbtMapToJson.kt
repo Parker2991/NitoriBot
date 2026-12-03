@@ -4,6 +4,7 @@ import org.cloudburstmc.nbt.NbtList
 import org.cloudburstmc.nbt.NbtMap
 import com.google.gson.*
 
+@Deprecated(replaceWith = ReplaceWith("NbtUtil"), message = "ported to Java")
 object NbtMapToJson {
 
     fun convert(map: NbtMap): JsonObject {

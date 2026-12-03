@@ -3,8 +3,8 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.selfcare.extras;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 
-public class UsernameSelfcare implements Listener {
-    private NitoriBot bot;
+public final class UsernameSelfcare implements Listener {
+    private final NitoriBot bot;
     public boolean usernameChanged = false;
 
     @Override

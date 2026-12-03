@@ -9,7 +9,7 @@ import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUti
 
 import java.util.List;
 
-public class RTPCommand implements CommandInfo {
+public final class RTPCommand implements CommandInfo {
     @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.PUBLIC;
