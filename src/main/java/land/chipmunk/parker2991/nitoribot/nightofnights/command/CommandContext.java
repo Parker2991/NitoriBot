@@ -7,4 +7,8 @@ public record CommandContext(
     String[] args,
     CommandSource source
 ) {
+    @Override
+    public String[] args() {
+        return args.clone();
+    }
 }
