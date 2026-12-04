@@ -63,6 +63,7 @@ tasks.jar {
     manifest {
         attributes["Main-Class"] = "land.chipmunk.parker2991.nitoribot.nightofnights.Main"
         attributes("Build-Time" to dateTimeFormatter.format(dateTimeInfo))
+        attributes("Enable-Native-Access" to "ALL-UNNAMED")
     }
 
     archiveClassifier.set("all")
