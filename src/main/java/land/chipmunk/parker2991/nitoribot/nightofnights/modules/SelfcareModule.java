@@ -5,7 +5,6 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import land.chipmunk.parker2991.nitoribot.nightofnights.selfcare.entity.DisplayNameSelfcare;
 import land.chipmunk.parker2991.nitoribot.nightofnights.selfcare.entity.GamemodeSelfcare;
 import land.chipmunk.parker2991.nitoribot.nightofnights.selfcare.entity.PermissionSelfcare;
-import land.chipmunk.parker2991.nitoribot.nightofnights.selfcare.essentials.GodSelfcare;
 import land.chipmunk.parker2991.nitoribot.nightofnights.selfcare.essentials.MuteSelfcare;
 import land.chipmunk.parker2991.nitoribot.nightofnights.selfcare.extras.CommandSpySelfcare;
 import land.chipmunk.parker2991.nitoribot.nightofnights.selfcare.extras.UsernameSelfcare;
@@ -18,7 +17,7 @@ import org.geysermc.mcprotocollib.protocol.packet.login.clientbound.ClientboundL
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-public class SelfcareModule implements Listener {
+public final class SelfcareModule implements Listener {
     private final NitoriBot bot;
     public ScheduledFuture<?> timer;
     private PermissionSelfcare permission;
@@ -27,8 +26,6 @@ public class SelfcareModule implements Listener {
     private CommandSpySelfcare commandSpy;
     private UsernameSelfcare username;
     private DisplayNameSelfcare displayName;
-    private GodSelfcare god;
-    public int entityId;
 
     public SelfcareModule (NitoriBot bot) {
         this.bot = bot;
@@ -43,14 +40,13 @@ public class SelfcareModule implements Listener {
         this.commandSpy = new CommandSpySelfcare(bot);
         this.username = new UsernameSelfcare(bot);
         this.displayName = new DisplayNameSelfcare(bot);
-        //this.god = new GodSelfcare(bot);
     }
 
     @Override
     public void packetReceived (Packet packet) {
         switch (packet) {
             case ClientboundLoginFinishedPacket p -> login(p);
-            case ClientboundDisconnectPacket p -> disconnect(p);
+            case ClientboundDisconnectPacket p -> disconnect();
             default -> {
             }
         }
@@ -71,7 +67,6 @@ public class SelfcareModule implements Listener {
                 else if (username.usernameChanged) bot.chat.command("username " + bot.profile.getName());
                 else if (displayName.rankChanged) bot.chat.command("prefix off");
                 else if (displayName.displayNameChanged) bot.core.run(String.format("essentials:nick %s off", bot.profile.getIdAsString()));
-               // else if (!god.enabled) bot.core.run(String.format("essentials:god %s on", bot.profile.getName()));
             },
             0,
             bot.options.selfcareInterval,
@@ -79,7 +74,7 @@ public class SelfcareModule implements Listener {
         );
     }
 
-    public void disconnect (ClientboundDisconnectPacket event) {
+    public void disconnect () {
         timer.cancel(true);
     }
 }

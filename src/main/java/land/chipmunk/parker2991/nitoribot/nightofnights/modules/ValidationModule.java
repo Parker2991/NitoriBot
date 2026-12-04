@@ -11,8 +11,7 @@ import java.util.TimerTask;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-public class ValidationModule {
-    private NitoriBot bot;
+public final class ValidationModule {
     public String trustedHash;
     public String adminHash;
     public String ownerHash;
@@ -39,8 +38,6 @@ public class ValidationModule {
     }
 
     public ValidationModule (NitoriBot bot) {
-        this.bot = bot;
-
         bot.scheduler.scheduleAtFixedRate(() -> {
             trustedHash = generateHash(bot.config.keys.trusted);
             adminHash = generateHash(bot.config.keys.admin);

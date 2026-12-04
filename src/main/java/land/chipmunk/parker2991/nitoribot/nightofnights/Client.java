@@ -45,7 +45,7 @@ public final class Client extends NitoriBot {
             new ChatCommandHandlerModule(this),
             this.commandManager = new CommandManagerModule(this),
             new TextDisplayModule(this),
-            this.mcServer = new MCServerModule(this),
+            this.mcServer = new MCServerModule(),
             new CommandSpyModule(this),
             this.world = new WorldModule(this),
             this.tabComplete = new TabCompleteModule(this),

@@ -7,8 +7,6 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import net.dv8tion.jda.api.JDA;
-import net.dv8tion.jda.api.entities.Guild;
-import net.dv8tion.jda.api.entities.channel.Channel;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
@@ -21,17 +19,15 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Timer;
-import java.util.TimerTask;
 import java.util.concurrent.TimeUnit;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.componentToAnsi;
 
-public class DiscordModule extends ListenerAdapter implements Listener {
-    private NitoriBot bot;
+public final class DiscordModule extends ListenerAdapter implements Listener {
+    private final NitoriBot bot;
     private static final Logger LOGGER = LoggerFactory.getLogger(DiscordModule.class);
     private final List<String> discordQueue = new ArrayList<>();
-    public TextChannel channel = null;
+    public TextChannel channel;
     public JDA client = Main.discordClient;
 
     private Component chatTypes (

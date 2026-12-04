@@ -8,9 +8,8 @@ import net.kyori.adventure.text.Component;
 
 import java.util.List;
 
-public class ReconnectCommand implements CommandInfo {
+public final class ReconnectCommand implements CommandInfo {
     public ReconnectCommand () {
-
     }
 
     @Override

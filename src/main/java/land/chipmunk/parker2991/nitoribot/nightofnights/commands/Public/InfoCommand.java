@@ -5,7 +5,6 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandError;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.BotBuildInfo;
-import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.RepoCommitInfo;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.FormatTimeUtil.format;
 
@@ -22,11 +21,8 @@ import oshi.spi.SystemInfoProvider;
 
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
-import java.lang.management.MemoryUsage;
 import java.net.InetAddress;
 import java.net.URL;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
@@ -271,7 +267,7 @@ public final class InfoCommand implements CommandInfo {
                     .text("Chat Parsers")
                     .color(convertColorString(bot.config.colors.commands.primary)),
                 Component
-                    .text(bot.chat.chatParsers.size())
+                    .text(bot.chat.chatParsers().size())
                     .color(convertColorString(bot.config.colors.integer))
             );
 

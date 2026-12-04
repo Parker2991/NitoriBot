@@ -8,7 +8,7 @@ import org.geysermc.mcprotocollib.network.packet.Packet;
 import org.geysermc.mcprotocollib.protocol.data.game.entity.metadata.EntityMetadata;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.entity.ClientboundSetEntityDataPacket;
 
-public class TextDisplayModule implements Listener {
+public final class TextDisplayModule implements Listener {
     private static final int TEXT_DISPLAY_ENTITY_ID = 32;
 
     public TextDisplayModule (NitoriBot bot) {

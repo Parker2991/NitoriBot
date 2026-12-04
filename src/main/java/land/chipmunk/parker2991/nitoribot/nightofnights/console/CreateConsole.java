@@ -21,14 +21,13 @@ public final class CreateConsole implements Completer {
         ParsedLine line,
         List<Candidate> candidates
     ) {
-
     }
 
     private void handleLine (
         NitoriBot bot,
         String line
     ) {
-        if (bot.options.serverName != this.server && this.server != "all") return;
+        if (!bot.options.serverName.equals(this.server) && !this.server.equals("all")) return;
         if (line.startsWith(Main.config.console.prefix)) {
 
             final CommandSource source = new CommandSource(

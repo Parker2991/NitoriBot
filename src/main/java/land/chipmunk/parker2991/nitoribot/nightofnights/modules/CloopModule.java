@@ -4,12 +4,13 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.CloopData;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
-public class CloopModule {
+public final class CloopModule {
     private final NitoriBot bot;
 
     public CloopModule (NitoriBot bot) {
@@ -36,8 +37,8 @@ public class CloopModule {
         }
     }
 
-    public List<CloopData> list () {
-        return Collections.unmodifiableList(list);
+    public Collection<CloopData> list () {
+        return Collections.unmodifiableCollection(list);
     }
 
     public void clear () {

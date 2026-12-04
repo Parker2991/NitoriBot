@@ -11,7 +11,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.util.List;
 
-public class ValidateCommand implements CommandInfo {
+public final class ValidateCommand implements CommandInfo {
     @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.TRUSTED;

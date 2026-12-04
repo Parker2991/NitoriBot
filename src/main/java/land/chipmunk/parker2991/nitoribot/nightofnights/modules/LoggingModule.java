@@ -9,9 +9,8 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class LoggingModule implements Listener {
+public final class LoggingModule implements Listener {
     private final NitoriBot bot;
-    private static final Logger LOGGER = LoggerFactory.getLogger(LoggingModule.class);
 
     public LoggingModule (NitoriBot bot) {
         this.bot = bot;

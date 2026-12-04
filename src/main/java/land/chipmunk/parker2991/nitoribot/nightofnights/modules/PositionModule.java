@@ -12,7 +12,7 @@ import java.util.Objects;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-public class PositionModule implements Listener {
+public final class PositionModule implements Listener {
     private final NitoriBot bot;
 
     public ScheduledFuture<?> timer;

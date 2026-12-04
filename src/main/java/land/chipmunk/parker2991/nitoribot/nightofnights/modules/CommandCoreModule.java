@@ -3,11 +3,8 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.CommandCoreAreaData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.blocks.BlockRegistries;
-import land.chipmunk.parker2991.nitoribot.nightofnights.data.world.ChunkPosData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
-import land.chipmunk.parker2991.nitoribot.nightofnights.util.ChunkColumn;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
-import land.chipmunk.parker2991.nitoribot.nightofnights.util.SleepUtil;
 import net.kyori.adventure.text.BlockNBTComponent;
 import net.kyori.adventure.text.Component;
 import org.cloudburstmc.math.vector.Vector3d;
@@ -35,10 +32,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
 
-public class CommandCoreModule implements Listener {
+public final class CommandCoreModule implements Listener {
     private final NitoriBot bot;
     public Vector3i position;
     public Vector3i itemPosition;

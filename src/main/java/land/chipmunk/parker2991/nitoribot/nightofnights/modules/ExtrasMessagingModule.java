@@ -5,7 +5,8 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ExtrasMessagingModule {
+// TODO
+public final class ExtrasMessagingModule {
     private NitoriBot bot;
     public final List<String> channels = new ArrayList<>();
 

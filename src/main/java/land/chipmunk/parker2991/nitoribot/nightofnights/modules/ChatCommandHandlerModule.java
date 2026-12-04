@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public class ChatCommandHandlerModule implements Listener {
+public final class ChatCommandHandlerModule implements Listener {
     private @NotNull final NitoriBot bot;
     private @NotNull final Config config;
 

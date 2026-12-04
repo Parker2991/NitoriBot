@@ -26,8 +26,8 @@ import org.slf4j.LoggerFactory;
 import java.time.Instant;
 import java.util.*;
 
-public class ChatModule implements Listener {
-    public final List<ParseChatData> chatParsers = new ArrayList<>();
+public final class ChatModule implements Listener {
+    private final List<ParseChatData> chatParsers = new ArrayList<>();
     private static final Logger LOGGER = LoggerFactory.getLogger(ChatModule.class);
     private final NitoriBot bot;
 
@@ -36,9 +36,12 @@ public class ChatModule implements Listener {
 
         chatParsers.add(new KaboomChatParser(bot));
         chatParsers.add(new ChipmunkModChatParser(bot));
-        //this.chatParsers = List.of(new KaboomChatParser(bot), new ChipmunkModChatParser(bot));
 
         bot.listenerManager.addListener(this);
+    }
+
+    public List<ParseChatData> chatParsers() {
+        return Collections.unmodifiableList(chatParsers);
     }
 
     @Override

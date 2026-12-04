@@ -1,6 +1,5 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
-import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.PingServerData;
 import org.geysermc.mcprotocollib.auth.SessionService;
 import org.geysermc.mcprotocollib.network.ClientSession;
@@ -17,18 +16,9 @@ import org.geysermc.mcprotocollib.protocol.packet.common.serverbound.Serverbound
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicReference;
 
-public class MCServerModule {
-    //public final SessionService sessionService = new SessionService();
-    //public final MinecraftProtocol protocol = new MinecraftProtocol();
-    private final NitoriBot bot;
+public final class MCServerModule {
     private final List<SkinPart> skinParts = new ArrayList<>();
-    //public ClientSession client;
-
-    public MCServerModule (NitoriBot bot) {
-        this.bot = bot;
-    }
 
     public List<PingServerData> pingServer (String[] host) {
         List<PingServerData> list = new ArrayList<>();

@@ -16,8 +16,8 @@ import net.kyori.adventure.text.event.HoverEventSource;
 import java.util.List;
 import java.util.UUID;
 
-public class ChipmunkModChatParser implements ParseChatData {
-    private NitoriBot bot;
+public final class ChipmunkModChatParser implements ParseChatData {
+    private final NitoriBot bot;
 
     public ChipmunkModChatParser (NitoriBot bot) {
        this.bot = bot;

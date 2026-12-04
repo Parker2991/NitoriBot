@@ -9,7 +9,7 @@ import net.kyori.adventure.text.Component;
 
 import java.util.List;
 
-public class ConsoleCommand implements CommandInfo {
+public final class ConsoleCommand implements CommandInfo {
     @Override
     public CommandTrustLevels getTrustLevel () {
         return CommandTrustLevels.CONSOLE;

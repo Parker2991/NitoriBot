@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Unmodifiable;
 
 import java.util.List;
 
-public class CommandSpyModule implements Listener {
+public final class CommandSpyModule implements Listener {
     private static final String SLASH = "/";
     private final NitoriBot bot;
 
@@ -21,8 +21,7 @@ public class CommandSpyModule implements Listener {
 
     @Override
     public void systemChatReceived (Component data) {
-        @Unmodifiable
-        List<Component> children = data.children();
+        @Unmodifiable List<Component> children = data.children();
 
         if (!(children.get(1) instanceof final TextComponent commandComponent))
             return;

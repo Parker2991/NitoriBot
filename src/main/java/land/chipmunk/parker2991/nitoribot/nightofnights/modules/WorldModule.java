@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-public class WorldModule implements Listener {
+public final class WorldModule implements Listener {
     private final @NonNull NitoriBot bot;
     private final Map<Integer, CompletableFuture<Component>> transactions = new HashMap<>();
     public final Map<ChunkPosData, ChunkColumn> chunks = new HashMap<>();

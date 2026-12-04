@@ -21,10 +21,9 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
 
-public class PlayerListModule implements Listener {
+public final class PlayerListModule implements Listener {
     private final NitoriBot bot;
     public final List<PlayerProfileData> list = new ArrayList<>();
-
 
     public PlayerListModule (NitoriBot bot) {
         this.bot = bot;

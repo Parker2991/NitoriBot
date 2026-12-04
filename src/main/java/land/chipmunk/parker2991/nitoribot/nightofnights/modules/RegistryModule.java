@@ -20,7 +20,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class RegistryModule implements Listener {
+public final class RegistryModule implements Listener {
     public final List<ChatTranslationsData> chatTypes = new ArrayList<>();
     public final Map<String, DimensionData> dimensions = new HashMap<>();
     private static final Gson GSON = new Gson();

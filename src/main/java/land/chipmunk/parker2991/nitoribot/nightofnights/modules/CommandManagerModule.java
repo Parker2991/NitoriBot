@@ -14,21 +14,18 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted.Validat
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
-import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ParsedChatType;
 import net.dv8tion.jda.api.entities.Role;
 import net.dv8tion.jda.api.events.GenericEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.object.ObjectContents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.util.*;
 
-public class CommandManagerModule {
+public final class CommandManagerModule {
     public final List<CommandInfo> commands = new ArrayList<>();
     private final NitoriBot bot;
     private static final Logger LOGGER = LoggerFactory.getLogger(CommandManagerModule.class);
