@@ -1,5 +1,6 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
+import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.*;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.Public.*;
@@ -14,8 +15,11 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted.Validat
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
+import land.chipmunk.parker2991.nitoribot.nightofnights.discord.SlashCommandEvent;
+import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.dv8tion.jda.api.entities.Role;
 import net.dv8tion.jda.api.events.GenericEvent;
+import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -129,6 +133,43 @@ public final class CommandManagerModule {
                 args,
                 source
             );
+
+            if (Main.devModeEnabled) {
+                String user = null;
+
+                if (source.source().equals(CommandMessageSource.CONSOLE)) user = "CONSOLE";
+
+                else if (source.discordEvent() != null) {
+                    final GenericEvent discordEvent = source.discordEvent();
+                    if (discordEvent instanceof MessageReceivedEvent event) {
+                        user = event
+                            .getMember()
+                            .getUser()
+                            .getAsTag();
+                    } else if (discordEvent instanceof SlashCommandInteractionEvent event) {
+                        user = event
+                            .getUser()
+                            .getAsTag();
+                    }
+                } else {
+                    user = source.sender().profile.getName();
+                }
+
+                final Component component = Component
+                    .empty()
+
+                    .append(Component.translatable(
+                        "Username: %s | Server %s | Source: %s | Command: %s | Arguments: %s",
+                        Component.text(user),
+                        Component.text(bot.options.host + ":" + bot.options.port),
+                        Component.text(source.source().toString()),
+                        Component.text(commandName),
+                        Component.text(String.join(" ", args))
+                    ));
+                String message = ComponentUtil.componentToAnsi(component);
+
+                LOGGER.info(message);
+            }
 
             final int cmdTrustLevel = command
                 .getTrustLevel()

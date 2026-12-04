@@ -1,5 +1,6 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
+import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import org.cloudburstmc.math.vector.Vector3d;
@@ -7,12 +8,15 @@ import org.geysermc.mcprotocollib.network.packet.Packet;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.entity.player.ClientboundPlayerPositionPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.level.ServerboundAcceptTeleportationPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.ServerboundMovePlayerPosPacket;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Objects;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 public final class PositionModule implements Listener {
+    private static final Logger LOGGER = LoggerFactory.getLogger(PositionModule.class);
     private final NitoriBot bot;
 
     public ScheduledFuture<?> timer;
@@ -41,7 +45,8 @@ public final class PositionModule implements Listener {
         z = (int) Math.round(getPosition.getZ());
 
         positionData = Vector3d.from(packet.getPosition());
-        // positionData = new PositionData( packet.getPosition());
+
+        if (Main.devModeEnabled) LOGGER.info(positionData.toString());
 
         if (bot.options.mode.equals("totalfreedom")) {
             if (i < 5)

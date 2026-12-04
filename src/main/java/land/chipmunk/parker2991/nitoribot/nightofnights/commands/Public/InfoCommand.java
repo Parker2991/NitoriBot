@@ -1,5 +1,6 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.commands.Public;
 
+import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandContext;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandError;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
@@ -32,15 +33,8 @@ import java.util.jar.Manifest;
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
 public final class InfoCommand implements CommandInfo {
-    private final Enumeration<URL> resources = InfoCommand.class
-        .getClassLoader()
-        .getResources("META-INF/MANIFEST.MF");
-    private final Manifest manifest = new Manifest(resources
-        .nextElement()
-        .openStream());
-    private final Attributes attributes = manifest.getMainAttributes();
-    private final String buildTime = attributes.getValue("Build-Time");
-    private final String classPath = attributes.getValue("Main-Class");
+    private final String buildTime = Main.getAttribute("Build-Time");
+    private final String classPath = Main.getAttribute("Main-Class");
 
     public InfoCommand () throws IOException {
 

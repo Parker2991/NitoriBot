@@ -7,6 +7,7 @@ import com.google.gson.JsonParser;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.GetBotBuildInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.LoadConfig;
+import land.chipmunk.parker2991.nitoribot.nightofnights.boot.LoadRegistries;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.console.CreateConsole;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.blocks.BlockRegistries;
@@ -36,107 +37,26 @@ import org.slf4j.LoggerFactory;
 
 import java.io.InputStreamReader;
 import java.io.Reader;
-import java.util.ArrayList;
-import java.util.EventListener;
-import java.util.List;
-import java.util.Map;
+import java.net.URL;
+import java.util.*;
 import java.util.concurrent.*;
+import java.util.jar.Attributes;
+import java.util.jar.Manifest;
 import java.util.stream.Collectors;
 
 public final class Main implements EventListener {
-    private static final Gson GSON = new Gson();
     public static final ExecutorService executorService = Executors.newSingleThreadExecutor();
     public static final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
     public static final List<NitoriBot> Bots = new ArrayList<>();
+    public static boolean devModeEnabled = false;
     public static RepoCommitInfo repoCommitInfo = null;
     public static BotBuildInfo botBuildInfo = null;
     public static CreateConsole console;
     public static Config config;
     private static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
-    public static final List<BlockRegistries> blocks = new ArrayList<>();
+    public static final List<BlockRegistries> blocks = new LoadRegistries().load();
 
     public static JDA discordClient;
-
-    static {
-        final List<BlockRegistries> registries = new ArrayList<>();
-        final List<BlockRegistries> blockRegistries = new ArrayList<>();
-        final Reader blockRegistryReader = new InputStreamReader(Main.class.getResourceAsStream("/blocks" + ".json"));
-        final Reader registriesReader = new InputStreamReader(Main.class.getResourceAsStream("/registries" + ".json"));
-        final Map<?, ?> map = GSON.fromJson(
-            blockRegistryReader,
-            Map.class
-        );
-
-        for (Map.Entry<?, ?> entry : map.entrySet()) {
-            String json = GSON.toJson(entry.getValue());
-            final BlockRegistries parsed = GSON.fromJson(
-                json,
-                BlockRegistries.class
-            );
-            parsed.block = entry
-                .getKey()
-                .toString();
-            registries.add(parsed);
-        }
-        final JsonElement parseRegistries = JsonParser.parseReader(registriesReader);
-        final JsonElement itemArray = parseRegistries
-            .getAsJsonObject()
-            .get("minecraft:item")
-            .getAsJsonObject()
-            .get("entries");
-        final JsonElement blockArray = parseRegistries
-            .getAsJsonObject()
-            .get("minecraft:block")
-            .getAsJsonObject()
-            .get("entries");
-        final Map<?, ?> blockEntrySet = GSON.fromJson(
-            blockArray,
-            Map.class
-        );
-        final Map<?, ?> itemEntrySet = GSON.fromJson(
-            itemArray,
-            Map.class
-        );
-
-        for (Map.Entry<?, ?> entry : blockEntrySet.entrySet()) {
-            String key = entry
-                .getKey()
-                .toString();
-            for (BlockRegistries block : registries) {
-                if (block.block.equals(key)) {
-                    final JsonObject json = JsonParser
-                        .parseString(entry
-                            .getValue()
-                            .toString())
-                        .getAsJsonObject();
-                    block.blockId = (int) Float.parseFloat(json
-                        .get("protocol_id")
-                        .getAsString());
-                    blockRegistries.add(block);
-                }
-            }
-        }
-
-        for (Map.Entry<?, ?> entry : itemEntrySet.entrySet()) {
-            final String key = entry
-                .getKey()
-                .toString();
-            for (BlockRegistries block : blockRegistries) {
-                final JsonObject json = JsonParser
-                    .parseString(entry
-                        .getValue()
-                        .toString())
-                    .getAsJsonObject();
-
-                if (block.block.equals(key)) {
-                    block.itemId = (int) Float.parseFloat(json
-                        .get("protocol_id")
-                        .getAsString());
-                    blocks.add(block);
-                }
-            }
-        }
-    }
 
     public static void stop () {
         for (final NitoriBot eachBot : Bots) {
@@ -154,6 +74,19 @@ public final class Main implements EventListener {
         System.exit(1);
     }
 
+    public static String getAttribute (String attribute) {
+        String attributeText = null;
+        try {
+            final Enumeration<URL> resources = Main.class.getClassLoader().getResources("META-INF/MANIFEST.MF");
+            final Manifest manifest = new Manifest(resources.nextElement().openStream());
+            final Attributes attributes = manifest.getMainAttributes();
+            attributeText = attributes.getValue(attribute);
+        } catch (Exception e) {
+            LOGGER.error("{}", e.getClass(), e);
+        }
+        return attributeText;
+    }
+
     void main () {
         try {
             System.setProperty(
@@ -161,13 +94,33 @@ public final class Main implements EventListener {
                 "4"
             );
 
+            if (getAttribute("Dev-Mode") != null) devModeEnabled = true;
+
             botBuildInfo = new GetBotBuildInfo().getBuildInfo();
             config = new LoadConfig().loadConfig();
             Config.Options[] bots = config.bots;
             console = new CreateConsole();
-            System.out.println("Starting NitoriBot " + ComponentUtil.componentToAnsi(GsonComponentSerializer
+
+            final String codename = ComponentUtil.componentToAnsi(GsonComponentSerializer
                 .gson()
-                .deserialize(botBuildInfo.buildstring.codename.toString())));
+                .deserialize(botBuildInfo.buildstring.codename.toString()));
+
+            if (devModeEnabled) {
+                botBuildInfo.buildstring.version = botBuildInfo.buildstring.version + "-Dev";
+                final String devMessage = String.format(
+                    "Starting NitoriBot %s-%s-%s",
+                    botBuildInfo.buildstring.version,
+                    codename,
+                    botBuildInfo.buildstring.build
+                );
+
+                LOGGER.info(devMessage);
+
+                LOGGER.warn("Developer mode is enabled! there will be a LOT of verbose output in the console");
+                Thread.sleep(4000);
+            } else {
+                System.out.println("Starting NitoriBot");
+            }
 
             if (config.discord.enabled) {
                 JDABuilder builder = JDABuilder.createDefault(config.discord.token);
@@ -180,6 +133,8 @@ public final class Main implements EventListener {
                 discordClient = builder.build();
                 discordClient.addEventListener(new MessageLogger(discordClient));
                 discordClient.awaitReady();
+
+                if (devModeEnabled) LOGGER.info("Logged into discord with the user " + discordClient.getSelfUser().getAsTag());
             }
 
             for (Config.Options options : bots) {
@@ -189,6 +144,13 @@ public final class Main implements EventListener {
                     config
                 );
                 Bots.add(bot);
+
+                if (devModeEnabled) LOGGER.info(
+                    "added {}:{} to the list of bots",
+                    bot.options.host,
+                    bot.options.port
+                );
+
                 bot.connect();
             }
 

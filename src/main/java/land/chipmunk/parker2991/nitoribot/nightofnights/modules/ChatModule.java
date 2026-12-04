@@ -1,5 +1,6 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
+import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom.ChipmunkModChatParser;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom.KaboomChatParser;
@@ -88,24 +89,13 @@ public final class ChatModule implements Listener {
 
         for (Listener listener : bot.listenerManager.listeners()) {
             listener.systemChatReceived(message);
+
+            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null) listener.chatMessageReceived(ChatType.SYSTEM, Component.text(message.toString()));
             listener.chatMessageReceived(
                 ChatType.SYSTEM,
                 message
             );
         }
-
-        /*
-        parseMessage(
-            ChatType.PLAYER,
-            unsignedContent,
-            new PlayerMessageData(
-                bot.players.getPlayerUUID(packet.getSender()),
-                content,
-                ChatType.PLAYER,
-                Objects.requireNonNull(bot.players.getPlayerUUID(packet.getSender())).displayName
-            )
-        );
-         */
     }
 
     public void disguisedChat (ClientboundDisguisedChatPacket packet) {
@@ -137,6 +127,9 @@ public final class ChatModule implements Listener {
         );*/
 
         for (Listener listener : bot.listenerManager.listeners()) {
+            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null) listener.chatMessageReceived(ChatType.DISGUISED,
+                Component.text(message.toString()));
+
             listener.chatMessageReceived(
                 ChatType.DISGUISED,
                 message
@@ -163,6 +156,8 @@ public final class ChatModule implements Listener {
         final Component content = Component.text(packet.getContent());
 
         for (Listener listener : bot.listenerManager.listeners()) {
+            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null) listener.chatMessageReceived(ChatType.PLAYER, Component.text(unsignedContent.toString()));
+
             listener.chatMessageReceived(
                 ChatType.PLAYER,
                 unsignedContent
@@ -264,17 +259,5 @@ public final class ChatModule implements Listener {
                     .trim()
             ));
         }
-       // final String minimessage = MiniMessage.miniMessage().serialize(message);
-        //bot.core.run("bcmm " + minimessage);
-        /*bot.core.run(String.format(
-            "%s %s %s",
-            "minecraft:tellraw",
-            selector,
-            GsonComponentSerializer
-                .gson()
-                .serialize(message)
-                .trim()
-        ));*/
     }
-
 }

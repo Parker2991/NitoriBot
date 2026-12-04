@@ -1,5 +1,6 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.console;
 
+import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -32,7 +33,7 @@ public final class FileLogging {
             "latest.log"
         );
         try {
-            LOGGER.info("compressing log file");
+            if (Main.devModeEnabled) LOGGER.debug("compressing log file");
             if (!Files.exists(newFilePath)) Files.move(
                 path,
                 newFilePath
@@ -83,7 +84,7 @@ public final class FileLogging {
             );
         }
 
-        LOGGER.info("Finished compressing log");
+        if (Main.devModeEnabled) LOGGER.debug("Finished compressing log");
     }
 
     public static void writeLog (String message) {
