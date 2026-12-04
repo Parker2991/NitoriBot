@@ -9,7 +9,7 @@ import org.geysermc.mcprotocollib.protocol.data.game.entity.player.GameMode;
 
 import java.util.UUID;
 
-public class PlayerProfileData {
+public final class PlayerProfileData {
     public UUID uuid;
     public String entityUUID;
     public GameProfile profile;

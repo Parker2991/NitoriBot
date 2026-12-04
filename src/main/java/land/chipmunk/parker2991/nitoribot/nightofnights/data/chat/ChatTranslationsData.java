@@ -3,7 +3,7 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.data.chat;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ChatTranslationsData {
+public final class ChatTranslationsData {
     public static class Narration {
         public String translation_key;
         public List<String> parameters = new ArrayList<>();

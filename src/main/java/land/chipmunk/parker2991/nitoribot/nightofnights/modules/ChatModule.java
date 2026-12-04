@@ -1,7 +1,6 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
-import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.MessagingEntrypointImpl;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom.ChipmunkModChatParser;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom.KaboomChatParser;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatTranslationsData;
@@ -46,13 +45,9 @@ public final class ChatModule implements Listener {
 
     @Override
     public void packetReceived (Packet packet) {
-        MessagingEntrypointImpl messagingEntrypoint = new MessagingEntrypointImpl();
         switch (packet) {
             case ClientboundSystemChatPacket p -> systemChat(p);
-            case ClientboundPlayerChatPacket p -> playerChat(
-                messagingEntrypoint,
-                p
-            );
+            case ClientboundPlayerChatPacket p -> playerChat(p);
             case ClientboundDisguisedChatPacket p -> disguisedChat(p);
             default -> {
             }
@@ -162,19 +157,10 @@ public final class ChatModule implements Listener {
     }
 
     public void playerChat (
-        MessagingEntrypointImpl messagingEntrypoint,
         ClientboundPlayerChatPacket packet
     ) {
         final Component unsignedContent = packet.getUnsignedContent();
         final Component content = Component.text(packet.getContent());
-
-        /*SigningResult result = ChatAttestation.getSigningStatus(
-            packet.getContent(),
-            packet.getSender(),
-            ComponentUtil.componentToString(packet.getName())
-        );*/
-
-        //bot.chat.tellraw("@a", Component.text(result.toString()));
 
         for (Listener listener : bot.listenerManager.listeners()) {
             listener.chatMessageReceived(

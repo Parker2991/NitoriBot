@@ -1,9 +1,9 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.data.https;
 
-public class WeatherData {
+public final class WeatherData {
     public final Location location = new Location();
     public final Current current = new Current();
-    public final class Location {
+    public static final class Location {
         public String name;
         public String region;
         public String country;
@@ -12,11 +12,11 @@ public class WeatherData {
         public String tz_id;
     }
 
-    public final class Condition {
+    public static final class Condition {
         public String text;
     }
 
-    public final class Current {
+    public static final class Current {
         public String temp_c;
         public String temp_f;
         public final Condition condition = new Condition();

@@ -1,22 +1,21 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation;
 
-import static land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.crypto.Payload.withAdditionalData;
-import static land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.Constants.LOGGER;
-
-import java.io.ByteArrayInputStream;
-import java.io.DataInputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.Base64;
-import java.util.Collection;
-
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.crypto.Payload;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.crypto.SigningManager;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.enums.SigningStatus;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.SigningResult;
 
+import java.io.ByteArrayInputStream;
+import java.io.DataInputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.Collection;
 
-public class Signing {
+import static land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.crypto.Payload.withAdditionalData;
+import static land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.Constants.LOGGER;
+
+
+public final class Signing {
     public static SigningResult getSigningStatus (
         String nick,
         String msg,
@@ -55,9 +54,9 @@ public class Signing {
         );
 
         return switch (response) {
-            case SigningManager.Response.InvalidSignature __ -> SigningResult.of(SigningStatus.INVALID_SIGNATURE);
-            case SigningManager.Response.NoSuchKey __ -> SigningResult.of(SigningStatus.NO_SUCH_KEY);
-            case SigningManager.Response.ReusedSignature __ -> SigningResult.of(SigningStatus.REUSED_SIGNATURE);
+            case SigningManager.Response.InvalidSignature _ -> SigningResult.of(SigningStatus.INVALID_SIGNATURE);
+            case SigningManager.Response.NoSuchKey _ -> SigningResult.of(SigningStatus.NO_SUCH_KEY);
+            case SigningManager.Response.ReusedSignature _ -> SigningResult.of(SigningStatus.REUSED_SIGNATURE);
             case SigningManager.Response.SignatureValid valid -> {
                 final boolean authenticated = valid
                     .key()

@@ -136,7 +136,7 @@ public final class DiscordModule extends ListenerAdapter implements Listener {
 
     @Override
     public void packetReceived (Packet packet) {
-        if (packet instanceof final ClientboundLoginFinishedPacket p) {
+        if (packet instanceof ClientboundLoginFinishedPacket) {
             if (!bot.config.discord.enabled) return;
             bot.scheduler.scheduleAtFixedRate(
                 () -> {
