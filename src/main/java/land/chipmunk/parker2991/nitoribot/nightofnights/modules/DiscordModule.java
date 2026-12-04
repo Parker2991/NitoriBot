@@ -189,7 +189,7 @@ public final class DiscordModule extends ListenerAdapter implements Listener {
         }
     }
 
-    public DiscordModule (NitoriBot bot) throws InterruptedException {
+    public DiscordModule (NitoriBot bot) {
         this.bot = bot;
         this.channel = client.getTextChannelById(bot.options.discordChannelId);
         bot.listenerManager.addListener(this);

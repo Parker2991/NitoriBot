@@ -1,14 +1,15 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.commands.Public;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
-import land.chipmunk.parker2991.nitoribot.nightofnights.command.*;
-
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
-
-import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandContext;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
 import net.kyori.adventure.text.Component;
 
 import java.util.List;
+
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
 public final class NetmsgCommand implements CommandInfo {
     @Override
@@ -40,7 +41,7 @@ public final class NetmsgCommand implements CommandInfo {
     }
 
     @Override
-    public Component execute (CommandContext context) throws CommandError {
+    public Component execute (CommandContext context) {
         final NitoriBot bot = context.bot();
         final String message = String
             .join(
@@ -62,7 +63,7 @@ public final class NetmsgCommand implements CommandInfo {
         final CommandSource source = context.source();
 
         for (NitoriBot eachBot : bot.bots) {
-            Component component = null;
+            Component component;
             if (eachBot.options.isPrivate)
                 component = Component
                     .translatable(

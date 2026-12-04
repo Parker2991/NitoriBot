@@ -7,7 +7,7 @@ import java.util.List;
 
 // TODO
 public final class ExtrasMessagingModule {
-    private NitoriBot bot;
+    private final NitoriBot bot;
     public final List<String> channels = new ArrayList<>();
 
     public ExtrasMessagingModule (NitoriBot bot) {

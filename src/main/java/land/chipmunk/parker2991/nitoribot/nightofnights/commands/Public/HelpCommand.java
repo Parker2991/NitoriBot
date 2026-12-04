@@ -5,6 +5,7 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandContext;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
+import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 
@@ -207,15 +208,12 @@ public final class HelpCommand implements CommandInfo {
                 .color(convertColorString(bot.config.colors.help.owner))
         );
 
-        Component component = Component
-            .empty()
+        return Component.empty()
             .append(helpLayout)
             .append(Component.join(
                 JoinConfiguration.separator(Component.space()),
                 getCommands(bot)
             ))
-            .color(convertColorString(bot.config.colors.commands.tertiary));
-
-        return component;
+            .color(ComponentUtil.convertColorString(bot.config.colors.commands.tertiary));
     }
 }

@@ -1,13 +1,16 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.commands.Public;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
-import land.chipmunk.parker2991.nitoribot.nightofnights.command.*;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandContext;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
 import net.kyori.adventure.text.Component;
+
+import java.util.List;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.BetweenUtil.between;
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
-
-import java.util.List;
 
 public final class RTPCommand implements CommandInfo {
     @Override
@@ -40,7 +43,7 @@ public final class RTPCommand implements CommandInfo {
     }
 
     @Override
-    public Component execute (CommandContext context) throws CommandError {
+    public Component execute (CommandContext context) {
         final NitoriBot bot = context.bot();
         final CommandSource source = context.source();
         final double posX = between(

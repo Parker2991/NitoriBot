@@ -2,7 +2,6 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.commands.console;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandContext;
-import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandError;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
 import net.kyori.adventure.text.Component;
@@ -42,17 +41,15 @@ public final class ConsoleCommand implements CommandInfo {
     }
 
     @Override
-    public Component execute (CommandContext context) throws CommandError {
+    public Component execute (CommandContext context) {
         final NitoriBot bot = context.bot();
         final String[] args = context.args();
         Component component = null;
-        switch (args[0].toLowerCase()) {
-            case "server" -> {
-                for (final NitoriBot eachBot : bot.bots) {
-                    if (eachBot.options.serverName.toLowerCase().equals(args[1])) {
-                        eachBot.console.server = eachBot.options.serverName;
-                        component = Component.text("Set the console server to " + eachBot.console.server);
-                    }
+        if (args[0].equalsIgnoreCase("server")) {
+            for (final NitoriBot eachBot : bot.bots) {
+                if (eachBot.options.serverName.toLowerCase().equals(args[1])) {
+                    eachBot.console.server = eachBot.options.serverName;
+                    component = Component.text("Set the console server to " + eachBot.console.server);
                 }
             }
         }

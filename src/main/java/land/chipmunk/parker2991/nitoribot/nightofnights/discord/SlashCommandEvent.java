@@ -4,17 +4,19 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandMessageSource;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.componentToAnsi;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import net.dv8tion.jda.api.interactions.commands.OptionMapping;
 import net.kyori.adventure.text.Component;
+import org.jspecify.annotations.NonNull;
 
-public class SlashCommandEvent extends ListenerAdapter {
-    private NitoriBot bot;
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.componentToAnsi;
+
+public final class SlashCommandEvent extends ListenerAdapter {
+    private final NitoriBot bot;
 
     @Override
-    public void onSlashCommandInteraction (SlashCommandInteractionEvent event) {
+    public void onSlashCommandInteraction (@NonNull SlashCommandInteractionEvent event) {
         for (CommandInfo commands : bot.commandManager.commands) {
             if (event
                 .getName()

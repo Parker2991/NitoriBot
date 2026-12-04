@@ -2,7 +2,6 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandContext;
-import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandError;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.CloopData;
@@ -39,7 +38,7 @@ public final class CloopCommand implements CommandInfo {
     }
 
     @Override
-    public Component execute (CommandContext context) throws CommandError {
+    public Component execute (CommandContext context) {
         final NitoriBot bot = context.bot();
         final String[] args = context.args();
         Component component = null;

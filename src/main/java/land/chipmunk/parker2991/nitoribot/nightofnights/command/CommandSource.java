@@ -2,21 +2,16 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.command;
 
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
+import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ParsedChatType;
-import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
-
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.componentToAnsi;
-
-import land.chipmunk.parker2991.nitoribot.nightofnights.discord.SlashCommandEvent;
-import net.dv8tion.jda.api.events.Event;
 import net.dv8tion.jda.api.events.GenericEvent;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
-import java.util.List;
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.componentToAnsi;
 
 public record CommandSource(
     PlayerProfileData sender,

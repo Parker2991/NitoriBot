@@ -7,6 +7,4 @@ public record BlockData(
     int id,
     List<Integer> stateIds
 ) {
-    public void stateIds (List<Integer> stateIds) {
-    }
 }
