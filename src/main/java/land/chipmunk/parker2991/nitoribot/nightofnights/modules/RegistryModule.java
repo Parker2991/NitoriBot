@@ -39,7 +39,7 @@ public final class RegistryModule implements Listener {
 
     public BlockRegistries getBlockByStateId (int id) {
         for (BlockRegistries entry : blocks) {
-            for (BlockRegistries.STATES states : entry.states) {
+            for (BlockRegistries.States states : entry.states) {
                 if (id == states.id) return entry;
             }
         }
