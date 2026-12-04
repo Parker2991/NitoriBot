@@ -44,10 +44,7 @@ public final class SlashCommandEvent extends ListenerAdapter {
                     command
                 );
 
-                final String message = "```ansi\n" + componentToAnsi(output) + "\n```";
-                event
-                    .reply(message)
-                    .queue();
+                source.sendFeedback(bot, output);
             }
         }
     }

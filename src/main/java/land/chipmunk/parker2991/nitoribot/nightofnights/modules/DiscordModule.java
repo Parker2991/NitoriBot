@@ -91,10 +91,12 @@ public final class DiscordModule extends ListenerAdapter implements Listener {
                 null
             );
 
-            bot.commandManager.executeString(
+            final Component output = bot.commandManager.executeString(
                 source,
                 command
             );
+
+            source.sendFeedback(bot, output);
             return;
         }
 

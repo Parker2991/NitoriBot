@@ -198,29 +198,54 @@ public final class Main implements EventListener {
             yeah yeah bitch at me for this hce, but for whatever reason it was acting like not all commands was
             registered even though they were
              */
-            List<CommandData> commands = new ArrayList<>();
 
-            for (CommandInfo command : bot.commandManager.commands) {
-                scheduler.schedule(() -> {
-                    commands.add(
-                        Commands.slash(
-                            command.getAliases().getFirst(),
-                            command.getDescription()
-                        ).addOption(OptionType.STRING, "content", "arguments")
-                            .setContexts(InteractionContextType.BOT_DM, InteractionContextType.GUILD,
-                                InteractionContextType.PRIVATE_CHANNEL)
-                            .setIntegrationTypes(
-                                IntegrationType.GUILD_INSTALL,
-                                IntegrationType.USER_INSTALL
-                            )
+            if (discordClient.retrieveCommands().complete().isEmpty()) {
+                LOGGER.warn("No Slash command are registered! registering them now...");
+                List<CommandData> commands = new ArrayList<>();
 
+                for (CommandInfo command : bot.commandManager.commands) {
+                    scheduler.schedule(
+                        () -> {
+                            commands.add(Commands
+                                .slash(
+                                    command
+                                        .getAliases()
+                                        .getFirst(),
+                                    command.getDescription()
+                                )
+                                .addOption(
+                                    OptionType.STRING,
+                                    "content",
+                                    "arguments"
+                                )
+                                .setContexts(
+                                    InteractionContextType.BOT_DM,
+                                    InteractionContextType.GUILD,
+                                    InteractionContextType.PRIVATE_CHANNEL
+                                )
+                                .setIntegrationTypes(
+                                    IntegrationType.GUILD_INSTALL,
+                                    IntegrationType.USER_INSTALL
+                                )
+
+                            );
+                        },
+                        2500,
+                        TimeUnit.MILLISECONDS
                     );
-                }, 2500, TimeUnit.MILLISECONDS);
-            }
+                }
 
-            scheduler.schedule(() -> {
-                discordClient.updateCommands().addCommands(commands).queue();
-            }, 3000, TimeUnit.MILLISECONDS);
+                scheduler.schedule(
+                    () -> {
+                        discordClient
+                            .updateCommands()
+                            .addCommands(commands)
+                            .queue();
+                    },
+                    3000,
+                    TimeUnit.MILLISECONDS
+                );
+            }
             discordClient.addEventListener(new SlashCommandEvent(bot));
         } catch (Exception e) {
             LOGGER.error(

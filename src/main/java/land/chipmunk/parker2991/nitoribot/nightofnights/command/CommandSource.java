@@ -5,11 +5,15 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ParsedChatType;
+import net.dv8tion.jda.api.EmbedBuilder;
+import net.dv8tion.jda.api.entities.MessageEmbed;
 import net.dv8tion.jda.api.events.GenericEvent;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+
+import java.awt.*;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.componentToAnsi;
 
@@ -43,15 +47,18 @@ public record CommandSource(
                     );
             }
             case CommandMessageSource.DISCORD -> {
+                final String message = "```ansi\n" + componentToAnsi(component) + "\n```";
+                final MessageEmbed embed = new EmbedBuilder()
+                    .setColor(Color.BLUE)
+                    .addField("Output", message, false).build();
+
                 if (discordEvent instanceof MessageReceivedEvent event) {
-                    final String message = "```ansi\n" + componentToAnsi(component) + "\n```";
                     event
                         .getMessage()
-                        .reply(message)
+                        .replyEmbeds(embed)
                         .queue();
                 } else if (discordEvent instanceof SlashCommandInteractionEvent event) {
-                    final String message = "```ansi\n" + componentToAnsi(component) + "\n```";
-                    event.reply(message).queue();
+                    event.replyEmbeds(embed).queue();
                 }
             }
             case CommandMessageSource.CONSOLE -> {
