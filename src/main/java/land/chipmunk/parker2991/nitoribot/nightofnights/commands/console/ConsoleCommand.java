@@ -47,7 +47,9 @@ public final class ConsoleCommand implements CommandInfo {
         Component component = null;
         if (args[0].equalsIgnoreCase("server")) {
             for (final NitoriBot eachBot : bot.bots) {
-                if (eachBot.options.serverName.toLowerCase().equals(args[1])) {
+                if (eachBot.options.serverName
+                    .toLowerCase()
+                    .equals(args[1])) {
                     eachBot.console.server = eachBot.options.serverName;
                     component = Component.text("Set the console server to " + eachBot.console.server);
                 }

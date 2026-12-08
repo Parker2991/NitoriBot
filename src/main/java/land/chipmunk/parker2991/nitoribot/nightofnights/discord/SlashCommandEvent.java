@@ -44,7 +44,10 @@ public final class SlashCommandEvent extends ListenerAdapter {
                     command
                 );
 
-                source.sendFeedback(bot, output);
+                source.sendFeedback(
+                    bot,
+                    output
+                );
             }
         }
     }

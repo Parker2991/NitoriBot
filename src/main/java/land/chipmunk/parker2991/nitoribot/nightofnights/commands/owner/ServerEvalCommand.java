@@ -77,12 +77,15 @@ public final class ServerEvalCommand implements CommandInfo {
         }
 
         var shell = bot.evalStorage.get("servereval");
-        bot.discord.client.getPresence().setActivity(Activity.customStatus("meow"));
+        bot.discord.client
+            .getPresence()
+            .setActivity(Activity.customStatus("meow"));
 
         if (args.equalsIgnoreCase("reset")) {
             bot.evalStorage.clear();
-            component =
-                Component.text("Resetting the eval").color(convertColorString(bot.config.colors.commands.primary));
+            component = Component
+                .text("Resetting the eval")
+                .color(convertColorString(bot.config.colors.commands.primary));
         } else {
 
             List<SnippetEvent> events = shell.eval(args);
@@ -100,25 +103,30 @@ public final class ServerEvalCommand implements CommandInfo {
 
                                 try {
                                     if (eval.getCause() != null) {
-                                        component = Component.text(
-                                            exception.getCause().getLocalizedMessage()
-                                        ).color(NamedTextColor.RED);
+                                        component = Component
+                                            .text(exception
+                                                .getCause()
+                                                .getLocalizedMessage())
+                                            .color(NamedTextColor.RED);
                                     } else {
-                                        component = Component.text(
-                                            exception.getMessage()
-                                        ).color(NamedTextColor.RED);
+                                        component = Component
+                                            .text(exception.getMessage())
+                                            .color(NamedTextColor.RED);
                                     }
                                 } catch (Exception e) {
-                                    component =
-                                        Component.text(eval.toString()).color(convertColorString(bot.config.colors.commands.primary));
+                                    component = Component
+                                        .text(eval.toString())
+                                        .color(convertColorString(bot.config.colors.commands.primary));
                                 }
                             }
                         } else if (value == null) {
-                            component =
-                                Component.text("Ran successfully").color(convertColorString(bot.config.colors.commands.primary));
+                            component = Component
+                                .text("Ran successfully")
+                                .color(convertColorString(bot.config.colors.commands.primary));
                         } else {
-                            component =
-                                Component.text(value).color(convertColorString(bot.config.colors.commands.primary));
+                            component = Component
+                                .text(value)
+                                .color(convertColorString(bot.config.colors.commands.primary));
 
                         }
                         bot.evalStorage.put(
@@ -143,18 +151,28 @@ public final class ServerEvalCommand implements CommandInfo {
                             });
                     }
                     case OVERWRITTEN -> {
-                        component = Component.translatable(
-                            "Value %s overridden",
-                            Component.text(event.snippet().source())
-                        ).color(convertColorString(bot.config.colors.commands.primary));
+                        component = Component
+                            .translatable(
+                                "Value %s overridden",
+                                Component.text(event
+                                    .snippet()
+                                    .source())
+                            )
+                            .color(convertColorString(bot.config.colors.commands.primary));
                     }
                     case DROPPED -> {
-                        component =
-                            Component.text("Explicitly dropped").color(convertColorString(bot.config.colors.commands.primary));
+                        component = Component
+                            .text("Explicitly dropped")
+                            .color(convertColorString(bot.config.colors.commands.primary));
                     }
                     default -> {
-                        component =
-                            Component.translatable("Status %s", Component.text(event.status().toString())).color(convertColorString(bot.config.colors.commands.primary));
+                        component = Component
+                            .translatable("Status %s",
+                                Component.text(event
+                                    .status()
+                                    .toString())
+                            )
+                            .color(convertColorString(bot.config.colors.commands.primary));
                     }
                 }
             }

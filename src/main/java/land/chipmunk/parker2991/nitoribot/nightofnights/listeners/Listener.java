@@ -1,5 +1,7 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.listeners;
 
+import fluxer4j.gateway.data.MessageGatewayData;
+import fluxer4j.gateway.data.UserPartialResponse;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.PlayerMessageData;
@@ -30,11 +32,16 @@ public interface Listener {
     ) {
     }
 
-    default void botUsernameUpdated (String username) {}
+    default void botUsernameUpdated (String username) {
+    }
 
-    default void botDisplayUpdated (Component displayName) {}
+    default void botDisplayUpdated (Component displayName) {
+    }
 
     default void parsedMessage (PlayerMessageData data) {
+    }
+
+    default void fluxerMessageReceived (MessageGatewayData event) {
     }
 
     default void botMoved () {

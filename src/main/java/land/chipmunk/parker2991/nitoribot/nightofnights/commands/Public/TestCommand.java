@@ -3,7 +3,6 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.commands.Public;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandContext;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
-
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ObjectComponent;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -25,6 +24,7 @@ public final class TestCommand implements CommandInfo {
     public TestCommand () {
 
     }
+
     @Override
     public boolean getPlayerChatOnly () {
         return false;
@@ -58,14 +58,12 @@ public final class TestCommand implements CommandInfo {
 
         var source = context.source();
 
-        Component component = Component.text(
-            bot.registry.getBlockRegistry(
-                String.join(
-                    " ",
-                    args
-                )
-            ).toString()
-        );
+        Component component = Component.text(bot.registry
+            .getBlockRegistry(String.join(
+                " ",
+                args
+            ))
+            .toString());
         return component;
 
         //        bot.world.getBlock(Vector3i.from(Integer.parseInt(args[0]), Integer.parseInt(args[1]), Integer.parseInt(args[2])));

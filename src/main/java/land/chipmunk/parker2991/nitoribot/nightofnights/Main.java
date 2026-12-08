@@ -1,10 +1,7 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import fluxer4j.Fluxer4JBot;
+import fluxer4j.FluxerConfig;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.GetBotBuildInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.LoadConfig;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.LoadRegistries;
@@ -15,34 +12,33 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.BotBuil
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.RepoCommitInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.discord.MessageLogger;
 import land.chipmunk.parker2991.nitoribot.nightofnights.discord.SlashCommandEvent;
+import land.chipmunk.parker2991.nitoribot.nightofnights.fluxer.Messages;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
-
-import static land.chipmunk.parker2991.nitoribot.nightofnights.console.FileLogging.compress;
-
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
-import net.dv8tion.jda.api.events.GenericEvent;
-import net.dv8tion.jda.api.events.session.ReadyEvent;
 import net.dv8tion.jda.api.interactions.IntegrationType;
 import net.dv8tion.jda.api.interactions.InteractionContextType;
-import net.dv8tion.jda.api.interactions.commands.ICommandReference;
 import net.dv8tion.jda.api.interactions.commands.OptionType;
 import net.dv8tion.jda.api.interactions.commands.build.CommandData;
 import net.dv8tion.jda.api.interactions.commands.build.Commands;
 import net.dv8tion.jda.api.requests.GatewayIntent;
-import net.dv8tion.jda.api.requests.restaction.CommandListUpdateAction;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.InputStreamReader;
-import java.io.Reader;
 import java.net.URL;
-import java.util.*;
-import java.util.concurrent.*;
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.EventListener;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.jar.Attributes;
 import java.util.jar.Manifest;
-import java.util.stream.Collectors;
+
+import static land.chipmunk.parker2991.nitoribot.nightofnights.console.FileLogging.compress;
 
 public final class Main implements EventListener {
     public static final ExecutorService executorService = Executors.newSingleThreadExecutor();
@@ -55,8 +51,8 @@ public final class Main implements EventListener {
     public static Config config;
     private static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     public static final List<BlockRegistries> blocks = new LoadRegistries().load();
-
     public static JDA discordClient;
+    public static Fluxer4JBot fluxerClient;
 
     public static void stop () {
         for (final NitoriBot eachBot : Bots) {
@@ -77,12 +73,20 @@ public final class Main implements EventListener {
     public static String getAttribute (String attribute) {
         String attributeText = null;
         try {
-            final Enumeration<URL> resources = Main.class.getClassLoader().getResources("META-INF/MANIFEST.MF");
-            final Manifest manifest = new Manifest(resources.nextElement().openStream());
+            final Enumeration<URL> resources = Main.class
+                .getClassLoader()
+                .getResources("META-INF/MANIFEST.MF");
+            final Manifest manifest = new Manifest(resources
+                .nextElement()
+                .openStream());
             final Attributes attributes = manifest.getMainAttributes();
             attributeText = attributes.getValue(attribute);
         } catch (Exception e) {
-            LOGGER.error("{}", e.getClass(), e);
+            LOGGER.error(
+                "{}",
+                e.getClass(),
+                e
+            );
         }
         return attributeText;
     }
@@ -94,7 +98,8 @@ public final class Main implements EventListener {
                 "4"
             );
 
-            if (getAttribute("Dev-Mode") != null) devModeEnabled = true;
+            if (getAttribute("Dev-Mode") != null)
+                devModeEnabled = true;
 
             botBuildInfo = new GetBotBuildInfo().getBuildInfo();
             config = new LoadConfig().loadConfig();
@@ -134,7 +139,34 @@ public final class Main implements EventListener {
                 discordClient.addEventListener(new MessageLogger(discordClient));
                 discordClient.awaitReady();
 
-                if (devModeEnabled) LOGGER.info("Logged into discord with the user " + discordClient.getSelfUser().getAsTag());
+                if (devModeEnabled)
+                    LOGGER.info("Logged into discord with the user " + discordClient
+                        .getSelfUser()
+                        .getAsTag());
+            }
+
+            if (config.fluxer.enabled) {
+
+                FluxerConfig fluxerConfig = FluxerConfig
+                    .builder()
+                    .fluxerApiBaseUrl("https://fluxer.optmstc.dev/api/v1")
+                    .fluxerGatewayUrl("wss://fluxer.optmstc.dev/gateway?v=1&encoding=json")
+                    .reconnectAttemptDelay(config.fluxer.reconnectDelay)
+                    .enableRateLimiting(config.fluxer.rateLimitEnabled)
+                    .build();
+
+                fluxerClient = Fluxer4JBot
+                    .builder("Bot " + config.fluxer.token)
+                    .config(fluxerConfig)
+                    .commandPrefix(config.fluxer.prefix)
+                    .build();
+
+                fluxerClient.onMessageCreate(Messages::listener);
+                fluxerClient
+                    .start()
+                    .join();
+
+
             }
 
             for (Config.Options options : bots) {
@@ -145,11 +177,12 @@ public final class Main implements EventListener {
                 );
                 Bots.add(bot);
 
-                if (devModeEnabled) LOGGER.info(
-                    "added {}:{} to the list of bots",
-                    bot.options.host,
-                    bot.options.port
-                );
+                if (devModeEnabled)
+                    LOGGER.info(
+                        "added {}:{} to the list of bots",
+                        bot.options.host,
+                        bot.options.port
+                    );
 
                 bot.connect();
             }
@@ -161,54 +194,60 @@ public final class Main implements EventListener {
             registered even though they were
              */
 
-            if (discordClient.retrieveCommands().complete().isEmpty()) {
-                LOGGER.warn("No Slash command are registered! registering them now...");
-                List<CommandData> commands = new ArrayList<>();
+            if (discordClient != null) {
 
-                for (CommandInfo command : bot.commandManager.commands) {
+                if (discordClient
+                    .retrieveCommands()
+                    .complete()
+                    .isEmpty()) {
+                    LOGGER.warn("No Slash command are registered! registering them now...");
+                    List<CommandData> commands = new ArrayList<>();
+
+                    for (CommandInfo command : bot.commandManager.commands) {
+                        scheduler.schedule(
+                            () -> {
+                                commands.add(Commands
+                                    .slash(
+                                        command
+                                            .getAliases()
+                                            .getFirst(),
+                                        command.getDescription()
+                                    )
+                                    .addOption(
+                                        OptionType.STRING,
+                                        "content",
+                                        "arguments"
+                                    )
+                                    .setContexts(
+                                        InteractionContextType.BOT_DM,
+                                        InteractionContextType.GUILD,
+                                        InteractionContextType.PRIVATE_CHANNEL
+                                    )
+                                    .setIntegrationTypes(
+                                        IntegrationType.GUILD_INSTALL,
+                                        IntegrationType.USER_INSTALL
+                                    )
+
+                                );
+                            },
+                            2500,
+                            TimeUnit.MILLISECONDS
+                        );
+                    }
+
                     scheduler.schedule(
                         () -> {
-                            commands.add(Commands
-                                .slash(
-                                    command
-                                        .getAliases()
-                                        .getFirst(),
-                                    command.getDescription()
-                                )
-                                .addOption(
-                                    OptionType.STRING,
-                                    "content",
-                                    "arguments"
-                                )
-                                .setContexts(
-                                    InteractionContextType.BOT_DM,
-                                    InteractionContextType.GUILD,
-                                    InteractionContextType.PRIVATE_CHANNEL
-                                )
-                                .setIntegrationTypes(
-                                    IntegrationType.GUILD_INSTALL,
-                                    IntegrationType.USER_INSTALL
-                                )
-
-                            );
+                            discordClient
+                                .updateCommands()
+                                .addCommands(commands)
+                                .queue();
                         },
-                        2500,
+                        3000,
                         TimeUnit.MILLISECONDS
                     );
                 }
-
-                scheduler.schedule(
-                    () -> {
-                        discordClient
-                            .updateCommands()
-                            .addCommands(commands)
-                            .queue();
-                    },
-                    3000,
-                    TimeUnit.MILLISECONDS
-                );
+                discordClient.addEventListener(new SlashCommandEvent(bot));
             }
-            discordClient.addEventListener(new SlashCommandEvent(bot));
         } catch (Exception e) {
             LOGGER.error(
                 "{}",

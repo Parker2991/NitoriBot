@@ -10,7 +10,18 @@ public final class Config {
     public List<String> prefixes;
     public final Keys keys = new Keys();
     public final Discord discord = new Discord();
+    public final Fluxer fluxer = new Fluxer();
     public String weatherApiToken;
+
+    public static class Fluxer {
+        public String token;
+        public boolean enabled;
+        public char prefix;
+        public int reconnectDelay;
+        public boolean rateLimitEnabled;
+        public String invite;
+        public final DiscordRoles roles = new DiscordRoles(); // role configuration here is the exact same as discord
+    }
 
     public static class DiscordRoles {
         public String trusted;
@@ -81,7 +92,7 @@ public final class Config {
         public boolean isPrivate;
         public String username;
         public String discordChannelId;
-        public String fluxerChannelId;
+        public long fluxerChannelId;
         public int reconnectDelay;
         public int selfcareInterval;
         public String mode;

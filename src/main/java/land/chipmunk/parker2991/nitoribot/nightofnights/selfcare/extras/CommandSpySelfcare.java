@@ -15,8 +15,10 @@ public final class CommandSpySelfcare implements Listener {
     public void packetReceived (Packet packet) {
         if (packet instanceof final ClientboundSystemChatPacket p) {
             String content = ComponentUtil.componentToString(p.getContent());
-            if (content.equals(COMMAND_SPY_ENABLED)) enabled = true;
-            else if (content.equals(COMMAND_SPY_DISABLED)) enabled = false;
+            if (content.equals(COMMAND_SPY_ENABLED))
+                enabled = true;
+            else if (content.equals(COMMAND_SPY_DISABLED))
+                enabled = false;
         }
     }
 

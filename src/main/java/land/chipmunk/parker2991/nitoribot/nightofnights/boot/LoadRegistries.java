@@ -14,6 +14,7 @@ import java.util.Map;
 
 public class LoadRegistries {
     private static final Gson GSON = new Gson();
+
     public List<BlockRegistries> load () {
         final List<BlockRegistries> registries = new ArrayList<>();
         final List<BlockRegistries> blockRegistries = new ArrayList<>();

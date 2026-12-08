@@ -52,6 +52,7 @@ dependencies {
     implementation("land.chipmunk.code.kaboomstandardsorganization.messaginglib:mcprotocollib:3.1.2")
     implementation("com.google.guava:guava:33.6.0-jre")
     implementation("net.dv8tion:JDA:6.7.0")
+    implementation("fluxer4j:fluxer4j:1.0.4")
 }
 
 tasks.jar {

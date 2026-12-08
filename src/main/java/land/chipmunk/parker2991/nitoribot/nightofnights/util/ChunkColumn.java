@@ -16,18 +16,31 @@ public final class ChunkColumn {
     private final ChunkSection[] chunks;
     private final int minY;
 
-    public ChunkColumn(ChunkPosData chunkPos, byte[] data, int worldHeight, int minY) {
+    public ChunkColumn (
+        ChunkPosData chunkPos,
+        byte[] data,
+        int worldHeight,
+        int minY
+    ) {
         this.pos = chunkPos;
         this.minY = minY;
         ByteBuf in = Unpooled.wrappedBuffer(data);
         int numSections = worldHeight / 16;
         this.chunks = new ChunkSection[numSections];
         for (int i = 0; i < numSections && in.isReadable(); ++i) {
-            this.chunks()[i] = MinecraftTypes.readChunkSection(in, BLOCK_STATE_REGISTRY_SIZE, BIOME_REGISTRY_SIZE);
+            this.chunks()[i] = MinecraftTypes.readChunkSection(
+                in,
+                BLOCK_STATE_REGISTRY_SIZE,
+                BIOME_REGISTRY_SIZE
+            );
         }
     }
 
-    public int getBlock(int x, int y, int z) {
+    public int getBlock (
+        int x,
+        int y,
+        int z
+    ) {
         if (this.chunks() == null) {
             return 0;
         }
@@ -39,14 +52,21 @@ public final class ChunkColumn {
         if (section == null) {
             return 0;
         }
-        return section.getBlock(x, y & 0xF, z);
+        return section.getBlock(
+            x,
+            y & 0xF,
+            z
+        );
     }
 
-    public ChunkPosData pos() {
+    public ChunkPosData pos () {
         return pos;
     }
 
-    public ChunkSection[] chunks() {
-        return Arrays.copyOf(chunks, chunks.length);
+    public ChunkSection[] chunks () {
+        return Arrays.copyOf(
+            chunks,
+            chunks.length
+        );
     }
 }

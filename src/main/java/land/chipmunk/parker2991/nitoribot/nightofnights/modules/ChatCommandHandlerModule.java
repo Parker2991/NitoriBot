@@ -52,8 +52,13 @@ public final class ChatCommandHandlerModule implements Listener {
                 command
             );
 
-            if (cmdOutput == null) return;
-            else source.sendFeedback(bot, cmdOutput);
+            if (cmdOutput == null)
+                return;
+            else
+                source.sendFeedback(
+                    bot,
+                    cmdOutput
+                );
         }
     }
 
@@ -83,8 +88,13 @@ public final class ChatCommandHandlerModule implements Listener {
                 command
             );
 
-            if (cmdOutput == null) return;
-            else source.sendFeedback(bot, cmdOutput);
+            if (cmdOutput == null)
+                return;
+            else
+                source.sendFeedback(
+                    bot,
+                    cmdOutput
+                );
         }
     }
 }

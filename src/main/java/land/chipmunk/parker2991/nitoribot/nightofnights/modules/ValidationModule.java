@@ -38,10 +38,15 @@ public final class ValidationModule {
     }
 
     public ValidationModule (NitoriBot bot) {
-        bot.scheduler.scheduleAtFixedRate(() -> {
-            trustedHash = generateHash(bot.config.keys.trusted);
-            adminHash = generateHash(bot.config.keys.admin);
-            ownerHash = generateHash(bot.config.keys.owner);
-        }, 0, 100, TimeUnit.MILLISECONDS);
+        bot.scheduler.scheduleAtFixedRate(
+            () -> {
+                trustedHash = generateHash(bot.config.keys.trusted);
+                adminHash = generateHash(bot.config.keys.admin);
+                ownerHash = generateHash(bot.config.keys.owner);
+            },
+            0,
+            100,
+            TimeUnit.MILLISECONDS
+        );
     }
 }

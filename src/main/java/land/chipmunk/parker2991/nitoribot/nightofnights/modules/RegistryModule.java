@@ -40,7 +40,8 @@ public final class RegistryModule implements Listener {
     public BlockRegistries getBlockByStateId (int id) {
         for (BlockRegistries entry : blocks) {
             for (BlockRegistries.States states : entry.states) {
-                if (id == states.id) return entry;
+                if (id == states.id)
+                    return entry;
             }
         }
 
@@ -64,7 +65,9 @@ public final class RegistryModule implements Listener {
                     chatTypes.add(parsed);
                 }
                 case "minecraft:dimension_type" -> {
-                    final String id = entry.getId().toString();
+                    final String id = entry
+                        .getId()
+                        .toString();
                     final Object data = entry.getData();
                     String worldName;
                     try {
@@ -75,12 +78,21 @@ public final class RegistryModule implements Listener {
                             DimensionData.class
                         );
 
-                        if (id.equals("minecraft:overworld_caves")) worldName = "minecraft:world_flatlands";
-                        else worldName = id;
+                        if (id.equals("minecraft:overworld_caves"))
+                            worldName = "minecraft:world_flatlands";
+                        else
+                            worldName = id;
 
-                        dimensions.put(worldName, parsed);
+                        dimensions.put(
+                            worldName,
+                            parsed
+                        );
                     } catch (Exception e) {
-                        LOGGER.error("{}", RegistryModule.class, e);
+                        LOGGER.error(
+                            "{}",
+                            RegistryModule.class,
+                            e
+                        );
                     }
                 }
                 default -> {

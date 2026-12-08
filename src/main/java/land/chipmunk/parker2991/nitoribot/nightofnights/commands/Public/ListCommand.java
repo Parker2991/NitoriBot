@@ -75,7 +75,9 @@ public final class ListCommand implements CommandInfo {
             playersComponent.add(Component
                 .translatable(
                     "%s %s › %s",
-                    Component.object(ObjectContents.playerHead(player.profile.getName())).color(NamedTextColor.WHITE),
+                    Component
+                        .object(ObjectContents.playerHead(player.profile.getName()))
+                        .color(NamedTextColor.WHITE),
                     player.displayName.color(NamedTextColor.WHITE),
                     Component
                         .text(player.uuid.toString())

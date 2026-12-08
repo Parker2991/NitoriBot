@@ -17,8 +17,10 @@ public final class GodSelfcare implements Listener {
             String content = ComponentUtil.componentToString(p.getContent());
 
             System.out.println(content.equals(GOD_MODE_ENABLED_MESSAGE));
-            if (content.equals(GOD_MODE_DISABLED_MESSAGE)) enabled = false;
-            else if (content.equals(GOD_MODE_ENABLED_MESSAGE)) enabled = true;
+            if (content.equals(GOD_MODE_DISABLED_MESSAGE))
+                enabled = false;
+            else if (content.equals(GOD_MODE_ENABLED_MESSAGE))
+                enabled = true;
         }
     }
 

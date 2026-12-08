@@ -13,6 +13,7 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.RepoCom
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.ListenerManager;
 import land.chipmunk.parker2991.nitoribot.nightofnights.modules.*;
+
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.UsernameGenUtil.generateUsername;
 
 import org.geysermc.mcprotocollib.auth.GameProfile;
@@ -62,9 +63,16 @@ public sealed class NitoriBot extends SessionAdapter implements MCProtocolLibMes
     public ExtrasMessagingModule extrasMessaging;
     public List<?> modules;
     public DiscordModule discord;
+    public FluxerModule fluxer;
     public final Map<Object, JShell> evalStorage = new HashMap<>();
 
-    public void addServer (String host, int port, String discordChannelId, String username, boolean useProxy) {
+    public void addServer (
+        String host,
+        int port,
+        String discordChannelId,
+        String username,
+        boolean useProxy
+    ) {
         // this function is here for shits and giggles
         Config.Options botOptions = new Config.Options();
         botOptions.host = host;
@@ -84,10 +92,11 @@ public sealed class NitoriBot extends SessionAdapter implements MCProtocolLibMes
                 config
             );
 
-           // Main.Bots.add(client);
+            // Main.Bots.add(client);
 
             client.connect();
-        } catch (Exception ignore) {}
+        } catch (Exception ignore) {
+        }
     }
 
     public void stop () {
@@ -96,21 +105,27 @@ public sealed class NitoriBot extends SessionAdapter implements MCProtocolLibMes
         session.disconnect("Killing Bot Process");
     }
 
-    public void getBotProfileChanges(ClientboundPlayerInfoUpdatePacket packet) {
+    public void getBotProfileChanges (ClientboundPlayerInfoUpdatePacket packet) {
         EnumSet<PlayerListEntryAction> actions = packet.getActions();
 
         for (PlayerListEntryAction action : actions) {
             for (PlayerListEntry entry : packet.getEntries()) {
                 switch (action) {
                     case PlayerListEntryAction.UPDATE_LISTED -> {
-                        if (entry.getProfileId().equals(profile.getId())) {
+                        if (entry
+                            .getProfileId()
+                            .equals(profile.getId())) {
                             for (Listener listener : listenerManager.listeners()) {
-                                listener.botUsernameUpdated(entry.getProfile().getName());
+                                listener.botUsernameUpdated(entry
+                                    .getProfile()
+                                    .getName());
                             }
                         }
                     }
                     case PlayerListEntryAction.UPDATE_DISPLAY_NAME -> {
-                        if (entry.getProfileId().equals(profile.getId())) {
+                        if (entry
+                            .getProfileId()
+                            .equals(profile.getId())) {
                             for (Listener listener : listenerManager.listeners()) {
                                 listener.botDisplayUpdated(entry.getDisplayName());
                             }
@@ -122,8 +137,10 @@ public sealed class NitoriBot extends SessionAdapter implements MCProtocolLibMes
     }
 
     public void connect () throws IOException {
-        if (options.username == null) username = generateUsername();
-        else username = options.username;
+        if (options.username == null)
+            username = generateUsername();
+        else
+            username = options.username;
         final MinecraftProtocol protocol = new MinecraftProtocol(username);
         DefaultPacketHandlerExecutor.USE_EVENT_LOOP_FOR_PACKETS = false;
 

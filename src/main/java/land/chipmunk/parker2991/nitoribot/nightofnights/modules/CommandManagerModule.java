@@ -137,7 +137,10 @@ public final class CommandManagerModule {
             if (Main.devModeEnabled) {
                 String user = null;
 
-                if (source.source().equals(CommandMessageSource.CONSOLE)) user = "CONSOLE";
+                if (source
+                    .source()
+                    .equals(CommandMessageSource.CONSOLE))
+                    user = "CONSOLE";
 
                 else if (source.discordEvent() != null) {
                     final GenericEvent discordEvent = source.discordEvent();
@@ -162,9 +165,14 @@ public final class CommandManagerModule {
                         "Username: %s | Server %s | Source: %s | Command: %s | Arguments: %s",
                         Component.text(user),
                         Component.text(bot.options.host + ":" + bot.options.port),
-                        Component.text(source.source().toString()),
+                        Component.text(source
+                            .source()
+                            .toString()),
                         Component.text(commandName),
-                        Component.text(String.join(" ", args))
+                        Component.text(String.join(
+                            " ",
+                            args
+                        ))
                     ));
                 String message = ComponentUtil.componentToAnsi(component);
 

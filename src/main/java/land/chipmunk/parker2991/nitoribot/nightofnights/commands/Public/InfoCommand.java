@@ -126,7 +126,9 @@ public final class InfoCommand implements CommandInfo {
                         .empty()
                         .append(Component.translatable(
                             "%s %s - %s",
-                            Component.object(ObjectContents.playerHead(contributors.name)).color(NamedTextColor.WHITE),
+                            Component
+                                .object(ObjectContents.playerHead(contributors.name))
+                                .color(NamedTextColor.WHITE),
                             Component
                                 .text(contributors.name)
                                 .color(convertColorString(bot.config.colors.commands.primary)),
@@ -261,7 +263,9 @@ public final class InfoCommand implements CommandInfo {
                     .text("Chat Parsers")
                     .color(convertColorString(bot.config.colors.commands.primary)),
                 Component
-                    .text(bot.chat.chatParsers().size())
+                    .text(bot.chat
+                        .chatParsers()
+                        .size())
                     .color(convertColorString(bot.config.colors.integer))
             );
 
@@ -270,7 +274,9 @@ public final class InfoCommand implements CommandInfo {
                     .translatable(
                         "%s-%s-%s\n%s: %s\n%s: %s\n%s: %s\n%s: %s",
                         gson.deserialize(info.buildstring.botName.toString()),
-                        Component.text(info.buildstring.version).color(convertColorString(bot.config.colors.commands.secondary)),
+                        Component
+                            .text(info.buildstring.version)
+                            .color(convertColorString(bot.config.colors.commands.secondary)),
                         gson.deserialize(info.buildstring.codename.toString()),
                         Component
                             .text("Build")

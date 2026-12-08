@@ -29,7 +29,12 @@ public final class CloopCommand implements CommandInfo {
 
     @Override
     public List<String> getUsages () {
-        return List.of("add <interval> <command>", "remove <index>", "clear", "list");
+        return List.of(
+            "add <interval> <command>",
+            "remove <index>",
+            "clear",
+            "list"
+        );
     }
 
     @Override
@@ -45,8 +50,13 @@ public final class CloopCommand implements CommandInfo {
 
         switch (args[0]) {
             case "add" -> {
-                String command = String.join(" ",
-                    Arrays.copyOfRange(args, 2, args.length)
+                String command = String.join(
+                    " ",
+                    Arrays.copyOfRange(
+                        args,
+                        2,
+                        args.length
+                    )
                 );
                 bot.cloop.add(
                     command,
@@ -77,27 +87,26 @@ public final class CloopCommand implements CommandInfo {
                 final List<Component> cloopList = new ArrayList<>();
                 int i = 0;
                 for (CloopData cloop : bot.cloop.list()) {
-                    cloopList.add(
-                        Component.translatable(
-                            "%s \u203a %s (%s)",
-                            Component.text(i),
-                            Component.text(cloop.command()),
-                            Component.text(cloop.interval())
-                        )
-                    );
+                    cloopList.add(Component.translatable(
+                        "%s \u203a %s (%s)",
+                        Component.text(i),
+                        Component.text(cloop.command()),
+                        Component.text(cloop.interval())
+                    ));
                     cloopList.add(Component.newline());
                     i++;
                 }
 
-                component = Component.empty()
-                    .append(
-                        Component.translatable(
-                            "Cloops (%s):",
-                            Component.text(bot.cloop.list().size())
-                        )
-                    ).append(
-                        Component.newline()
-                    ).append(cloopList);
+                component = Component
+                    .empty()
+                    .append(Component.translatable(
+                        "Cloops (%s):",
+                        Component.text(bot.cloop
+                            .list()
+                            .size())
+                    ))
+                    .append(Component.newline())
+                    .append(cloopList);
             }
 
             default -> {

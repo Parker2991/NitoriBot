@@ -40,7 +40,7 @@ public final class ChatModule implements Listener {
         bot.listenerManager.addListener(this);
     }
 
-    public List<ParseChatData> chatParsers() {
+    public List<ParseChatData> chatParsers () {
         return Collections.unmodifiableList(chatParsers);
     }
 
@@ -71,13 +71,8 @@ public final class ChatModule implements Listener {
         if (message instanceof final TranslatableComponent translatableComponent) {
             final String key = translatableComponent.key();
 
-            if (
-                key.equals("advMode.setCommand.success")
-                    ||
-                    key.equals("multiplayer.message_not_delivered")
-                    ||
-                    key.equals("advMode.notAllowed")
-            ) return;
+            if (key.equals("advMode.setCommand.success") || key.equals("multiplayer.message_not_delivered") || key.equals("advMode.notAllowed"))
+                return;
         }
 
 
@@ -90,7 +85,11 @@ public final class ChatModule implements Listener {
         for (Listener listener : bot.listenerManager.listeners()) {
             listener.systemChatReceived(message);
 
-            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null) listener.chatMessageReceived(ChatType.SYSTEM, Component.text(message.toString()));
+            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null)
+                listener.chatMessageReceived(
+                    ChatType.SYSTEM,
+                    Component.text(message.toString())
+                );
             listener.chatMessageReceived(
                 ChatType.SYSTEM,
                 message
@@ -127,8 +126,11 @@ public final class ChatModule implements Listener {
         );*/
 
         for (Listener listener : bot.listenerManager.listeners()) {
-            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null) listener.chatMessageReceived(ChatType.DISGUISED,
-                Component.text(message.toString()));
+            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null)
+                listener.chatMessageReceived(
+                    ChatType.DISGUISED,
+                    Component.text(message.toString())
+                );
 
             listener.chatMessageReceived(
                 ChatType.DISGUISED,
@@ -156,7 +158,11 @@ public final class ChatModule implements Listener {
         final Component content = Component.text(packet.getContent());
 
         for (Listener listener : bot.listenerManager.listeners()) {
-            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null) listener.chatMessageReceived(ChatType.PLAYER, Component.text(unsignedContent.toString()));
+            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null)
+                listener.chatMessageReceived(
+                    ChatType.PLAYER,
+                    Component.text(unsignedContent.toString())
+                );
 
             listener.chatMessageReceived(
                 ChatType.PLAYER,
@@ -209,7 +215,11 @@ public final class ChatModule implements Listener {
             }
 
         } catch (Exception e) {
-            LOGGER.error("{}", e.getClass(), e);
+            LOGGER.error(
+                "{}",
+                e.getClass(),
+                e
+            );
         }
     }
 

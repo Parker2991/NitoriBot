@@ -3,6 +3,7 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.data.https;
 public final class WeatherData {
     public final Location location = new Location();
     public final Current current = new Current();
+
     public static final class Location {
         public String name;
         public String region;

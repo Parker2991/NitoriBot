@@ -10,7 +10,7 @@ public enum CommandTrustLevels {
 
     private final int level;
 
-    CommandTrustLevels(int level) {
+    CommandTrustLevels (int level) {
         this.level = level;
     }
 

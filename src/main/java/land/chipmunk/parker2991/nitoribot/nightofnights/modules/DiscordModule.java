@@ -28,7 +28,7 @@ public final class DiscordModule extends ListenerAdapter implements Listener {
     private static final Logger LOGGER = LoggerFactory.getLogger(DiscordModule.class);
     private final List<String> discordQueue = new ArrayList<>();
     public TextChannel channel;
-    public JDA client = Main.discordClient;
+    public JDA client;
 
     private Component chatTypes (
         ChatType chatType,
@@ -96,13 +96,24 @@ public final class DiscordModule extends ListenerAdapter implements Listener {
                 command
             );
 
-            source.sendFeedback(bot, output);
+            source.sendFeedback(
+                bot,
+                output
+            );
             return;
         }
 
         String globalName;
-        if (event.getAuthor().getGlobalName() == null) globalName = event.getAuthor().getName();
-        else globalName = event.getAuthor().getGlobalName();
+        if (event
+            .getAuthor()
+            .getGlobalName() == null)
+            globalName = event
+                .getAuthor()
+                .getName();
+        else
+            globalName = event
+                .getAuthor()
+                .getGlobalName();
 
         Component component = Component
             .translatable(
@@ -139,7 +150,8 @@ public final class DiscordModule extends ListenerAdapter implements Listener {
     @Override
     public void packetReceived (Packet packet) {
         if (packet instanceof ClientboundLoginFinishedPacket) {
-            if (!bot.config.discord.enabled) return;
+            if (!bot.config.discord.enabled)
+                return;
             bot.scheduler.scheduleAtFixedRate(
                 () -> {
                     if (discordQueue.isEmpty())
@@ -149,7 +161,6 @@ public final class DiscordModule extends ListenerAdapter implements Listener {
                             "\n",
                             discordQueue
                         );
-
                         channel
                             .sendMessage("```ansi\n" + message.substring(
                                 0,
@@ -193,7 +204,11 @@ public final class DiscordModule extends ListenerAdapter implements Listener {
 
     public DiscordModule (NitoriBot bot) {
         this.bot = bot;
-        this.channel = client.getTextChannelById(bot.options.discordChannelId);
+
+        if (Main.discordClient != null) {
+            this.client = Main.discordClient;
+            this.channel = client.getTextChannelById(bot.options.discordChannelId);
+        }
         bot.listenerManager.addListener(this);
     }
 }

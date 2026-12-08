@@ -21,7 +21,8 @@ public final class CommandSpyModule implements Listener {
 
     @Override
     public void systemChatReceived (Component data) {
-        @Unmodifiable List<Component> children = data.children();
+        @Unmodifiable
+        List<Component> children = data.children();
 
         if (!(children.get(1) instanceof final TextComponent commandComponent))
             return;

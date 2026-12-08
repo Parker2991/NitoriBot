@@ -33,23 +33,31 @@ public final class FileLogging {
             "latest.log"
         );
         try {
-            if (Main.devModeEnabled) LOGGER.debug("compressing log file");
-            if (!Files.exists(newFilePath)) Files.move(
-                path,
-                newFilePath
-            );
+            if (Main.devModeEnabled)
+                LOGGER.debug("compressing log file");
+            if (!Files.exists(newFilePath))
+                Files.move(
+                    path,
+                    newFilePath
+                );
 
             final byte[] buffer = new byte[1024];
             int counter = 1;
             String name = date + ".log.gz";
-            Path newFileName = Path.of(logFolderPath.toString(), name);
+            Path newFileName = Path.of(
+                logFolderPath.toString(),
+                name
+            );
             while (Files.exists(newFileName)) {
                 name = String.format(
                     "%s-%s.log.gz",
                     date,
                     counter
                 );
-                newFileName = Path.of(logFolderPath.toString(), name);
+                newFileName = Path.of(
+                    logFolderPath.toString(),
+                    name
+                );
                 counter++;
             }
 
@@ -84,7 +92,8 @@ public final class FileLogging {
             );
         }
 
-        if (Main.devModeEnabled) LOGGER.debug("Finished compressing log");
+        if (Main.devModeEnabled)
+            LOGGER.debug("Finished compressing log");
     }
 
     public static void writeLog (String message) {

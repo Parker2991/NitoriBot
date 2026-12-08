@@ -62,11 +62,22 @@ public final class SelfcareModule implements Listener {
                 else if (gamemode.gamemode != 1)
                     bot.session.send(new ServerboundChangeGameModePacket(GameMode.CREATIVE));
 
-                else if (mute.muted) bot.core.run("essentials:unmute " + bot.profile.getIdAsString());
-                else if (!commandSpy.enabled) bot.core.run(String.format("commandspy %s on", bot.profile.getIdAsString()));
-                else if (username.usernameChanged) bot.chat.command("username " + bot.profile.getName());
-                else if (displayName.rankChanged) bot.chat.command("prefix off");
-                else if (displayName.displayNameChanged) bot.core.run(String.format("essentials:nick %s off", bot.profile.getIdAsString()));
+                else if (mute.muted)
+                    bot.core.run("essentials:unmute " + bot.profile.getIdAsString());
+                else if (!commandSpy.enabled)
+                    bot.core.run(String.format(
+                        "commandspy %s on",
+                        bot.profile.getIdAsString()
+                    ));
+                else if (username.usernameChanged)
+                    bot.chat.command("username " + bot.profile.getName());
+                else if (displayName.rankChanged)
+                    bot.chat.command("prefix off");
+                else if (displayName.displayNameChanged)
+                    bot.core.run(String.format(
+                        "essentials:nick %s off",
+                        bot.profile.getIdAsString()
+                    ));
             },
             0,
             bot.options.selfcareInterval,

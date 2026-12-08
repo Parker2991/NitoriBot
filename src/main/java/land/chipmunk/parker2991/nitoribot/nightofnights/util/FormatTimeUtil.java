@@ -9,6 +9,11 @@ public final class FormatTimeUtil {
         final int minutes = (int) Math.floor((time % (60 * 60)) / 60);
         final int seconds = (int) Math.floor(time % 60);
 
-        return String.format("%s Hours %s Minutes %s Seconds", hours, minutes, seconds);
+        return String.format(
+            "%s Hours %s Minutes %s Seconds",
+            hours,
+            minutes,
+            seconds
+        );
     }
 }

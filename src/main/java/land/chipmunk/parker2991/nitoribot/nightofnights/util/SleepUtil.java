@@ -9,11 +9,15 @@ public final class SleepUtil {
     }
 
     public static CompletableFuture<Void> sleep (long ms) {
-        final Executor executor = CompletableFuture.delayedExecutor(ms, TimeUnit.MILLISECONDS);
+        final Executor executor = CompletableFuture.delayedExecutor(
+            ms,
+            TimeUnit.MILLISECONDS
+        );
 
         return CompletableFuture.runAsync(
             () -> {
-            }, executor
+            },
+            executor
         );
     }
 }

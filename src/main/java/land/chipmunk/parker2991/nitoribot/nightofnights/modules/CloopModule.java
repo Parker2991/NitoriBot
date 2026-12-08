@@ -20,19 +20,29 @@ public final class CloopModule {
     private final List<Future<?>> executorList = new ArrayList<>();
     private final List<CloopData> list = new ArrayList<>();
 
-    public void add (String command, long interval) {
-        Future<?> runnable = bot.scheduler.scheduleAtFixedRate(() -> bot.core.run(command), 0, interval,
-            TimeUnit.MILLISECONDS);
-        executorList.add(
-            runnable
+    public void add (
+        String command,
+        long interval
+    ) {
+        Future<?> runnable = bot.scheduler.scheduleAtFixedRate(
+            () -> bot.core.run(command),
+            0,
+            interval,
+            TimeUnit.MILLISECONDS
         );
+        executorList.add(runnable);
 
-        list.add(new CloopData(command, interval));
+        list.add(new CloopData(
+            command,
+            interval
+        ));
     }
 
     public void remove (int index) {
         if (list.get(index) != null) {
-            executorList.get(index).cancel(true);
+            executorList
+                .get(index)
+                .cancel(true);
             list.remove(index);
         }
     }

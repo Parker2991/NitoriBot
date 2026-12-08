@@ -50,7 +50,12 @@ public record CommandSource(
                 final String message = "```ansi\n" + componentToAnsi(component) + "\n```";
                 final MessageEmbed embed = new EmbedBuilder()
                     .setColor(Color.BLUE)
-                    .addField("Output", message, false).build();
+                    .addField(
+                        "Output",
+                        message,
+                        false
+                    )
+                    .build();
 
                 if (discordEvent instanceof MessageReceivedEvent event) {
                     event
@@ -58,7 +63,9 @@ public record CommandSource(
                         .replyEmbeds(embed)
                         .queue();
                 } else if (discordEvent instanceof SlashCommandInteractionEvent event) {
-                    event.replyEmbeds(embed).queue();
+                    event
+                        .replyEmbeds(embed)
+                        .queue();
                 }
             }
             case CommandMessageSource.CONSOLE -> {

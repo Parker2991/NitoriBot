@@ -69,9 +69,11 @@ public final class HelpCommand implements CommandInfo {
                         .getAliases()
                         .getFirst() + " ")
                     .color(convertColorString(bot.config.colors.help.trusted)));
-                case CommandTrustLevels.ADMIN -> Admin.add(Component.text(commands
-                    .getAliases()
-                    .getFirst() + " ").color(convertColorString(bot.config.colors.help.admin)));
+                case CommandTrustLevels.ADMIN -> Admin.add(Component
+                    .text(commands
+                        .getAliases()
+                        .getFirst() + " ")
+                    .color(convertColorString(bot.config.colors.help.admin)));
                 case CommandTrustLevels.OWNER -> Owner.add(Component
                     .text(commands
                         .getAliases()
@@ -208,7 +210,8 @@ public final class HelpCommand implements CommandInfo {
                 .color(convertColorString(bot.config.colors.help.owner))
         );
 
-        return Component.empty()
+        return Component
+            .empty()
             .append(helpLayout)
             .append(Component.join(
                 JoinConfiguration.separator(Component.space()),

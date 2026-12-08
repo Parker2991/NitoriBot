@@ -69,7 +69,8 @@ public final class CommandCoreModule implements Listener {
         switch (packet) {
             case ClientboundSectionBlocksUpdatePacket p -> multiBlockChange(p);
             case ClientboundBlockUpdatePacket p -> blockChange(p);
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -79,14 +80,12 @@ public final class CommandCoreModule implements Listener {
 
         for (Vector3i blocks : commandBlocks) {
             if (pos.equals(blocks)) {
-                run(
-                    String.format(
-                        "minecraft:setblock %s %s %s command_block",
-                        blocks.getX(),
-                        blocks.getY(),
-                        blocks.getZ()
-                    )
-                );
+                run(String.format(
+                    "minecraft:setblock %s %s %s command_block",
+                    blocks.getX(),
+                    blocks.getY(),
+                    blocks.getZ()
+                ));
             }
         }
     }
@@ -418,7 +417,8 @@ public final class CommandCoreModule implements Listener {
 
         try {
             Thread.sleep(100);
-        } catch (Exception ignore) {}
+        } catch (Exception ignore) {
+        }
 
         return bot.world.getBlock(location);
     }

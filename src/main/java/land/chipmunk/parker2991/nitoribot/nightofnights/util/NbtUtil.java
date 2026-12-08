@@ -11,7 +11,14 @@ public final class NbtUtil {
         JsonObject json = new JsonObject();
         for (Map.Entry<String, Object> entry : map.entrySet()) {
             // ifEmpty to fix cloudburstmc NbtMap having empty key for literal strings in text components (e.g. "text" -> {"":"text"})
-            json.add(entry.getKey().isEmpty() ? "text" : entry.getKey(), convertValue(entry.getValue()));
+            json.add(
+                entry
+                    .getKey()
+                    .isEmpty() ?
+                    "text" :
+                    entry.getKey(),
+                convertValue(entry.getValue())
+            );
         }
         return json;
     }

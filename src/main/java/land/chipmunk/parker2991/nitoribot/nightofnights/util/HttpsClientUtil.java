@@ -12,18 +12,26 @@ public final class HttpsClientUtil {
     }
 
     public static String getRequest (String url) throws IOException, InterruptedException {
-        final HttpClient client = HttpClient.newBuilder()
+        final HttpClient client = HttpClient
+            .newBuilder()
             .followRedirects(HttpClient.Redirect.NORMAL)
             .connectTimeout(Duration.ofSeconds(20))
             .build();
 
-        final HttpRequest request = HttpRequest.newBuilder()
+        final HttpRequest request = HttpRequest
+            .newBuilder()
             .uri(URI.create(url))
             .timeout(Duration.ofSeconds(20))
-            .header("accept", "application/json")
+            .header(
+                "accept",
+                "application/json"
+            )
             .build();
 
-        final HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        final HttpResponse<String> response = client.send(
+            request,
+            HttpResponse.BodyHandlers.ofString()
+        );
 
         return response.body();
     }

@@ -48,11 +48,16 @@ public final class WorldModule implements Listener {
     }
 
     public void removeChunk (ClientboundForgetLevelChunkPacket packet) {
-        this.chunks.remove(new ChunkPosData(packet.getX(), packet.getZ()));
+        this.chunks.remove(new ChunkPosData(
+            packet.getX(),
+            packet.getZ()
+        ));
     }
 
     private void respawn (ClientboundRespawnPacket packet) {
-        currentDimension = String.valueOf(packet.getCommonPlayerSpawnInfo().getWorldName());
+        currentDimension = String.valueOf(packet
+            .getCommonPlayerSpawnInfo()
+            .getWorldName());
     }
 
     private void addChunks (ClientboundLevelChunkWithLightPacket packet) {
@@ -62,17 +67,39 @@ public final class WorldModule implements Listener {
         );
 
         DimensionData dimension = bot.registry.dimensions.get(bot.world.currentDimension);
-        ChunkColumn column = new ChunkColumn(pos, packet.getChunkData(), dimension.height, dimension.min_y);
-        this.chunks.put(pos, column);
+        ChunkColumn column = new ChunkColumn(
+            pos,
+            packet.getChunkData(),
+            dimension.height,
+            dimension.min_y
+        );
+        this.chunks.put(
+            pos,
+            column
+        );
     }
 
-    public void setBlock(int x, int y, int z, int id) {
-        ChunkPosData chunkPos = new ChunkPosData(Math.floorDiv(x, 16), Math.floorDiv(z, 16));
+    public void setBlock (
+        int x,
+        int y,
+        int z,
+        int id
+    ) {
+        ChunkPosData chunkPos = new ChunkPosData(
+            Math.floorDiv(
+                x,
+                16
+            ),
+            Math.floorDiv(
+                z,
+                16
+            )
+        );
         if (!this.chunks.containsKey(chunkPos)) {
             return;
         }
         this.chunks.get(chunkPos);
-       // this.chunks.get(chunkPos).setBlock(x & 0xF, y, z & 0xF, id);
+        // this.chunks.get(chunkPos).setBlock(x & 0xF, y, z & 0xF, id);
     }
 
     /*
@@ -118,7 +145,7 @@ public final class WorldModule implements Listener {
             .complete(nbtOutput);
     }
 
-    public CompletableFuture<Component> getBlock (Vector3i pos)  {
+    public CompletableFuture<Component> getBlock (Vector3i pos) {
         bot.session.send(new ServerboundBlockEntityTagQueryPacket(
             transactionId,
             pos

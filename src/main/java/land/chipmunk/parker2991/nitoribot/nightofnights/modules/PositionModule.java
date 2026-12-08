@@ -46,7 +46,8 @@ public final class PositionModule implements Listener {
 
         positionData = Vector3d.from(packet.getPosition());
 
-        if (Main.devModeEnabled) LOGGER.info(positionData.toString());
+        if (Main.devModeEnabled)
+            LOGGER.info(positionData.toString());
 
         if (bot.options.mode.equals("totalfreedom")) {
             if (i < 5)

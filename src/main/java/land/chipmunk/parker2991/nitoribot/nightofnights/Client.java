@@ -21,8 +21,7 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.concurrent.*;
 
-@NullMarked
-public final class Client extends NitoriBot {
+@NullMarked public final class Client extends NitoriBot {
     private static final Logger LOGGER = LoggerFactory.getLogger(Client.class);
 
     public Client (
@@ -44,6 +43,7 @@ public final class Client extends NitoriBot {
             new LoggingModule(this),
             new ChatCommandHandlerModule(this),
             this.commandManager = new CommandManagerModule(this),
+            this.fluxer = new FluxerModule(this),
             new TextDisplayModule(this),
             this.mcServer = new MCServerModule(),
             new CommandSpyModule(this),

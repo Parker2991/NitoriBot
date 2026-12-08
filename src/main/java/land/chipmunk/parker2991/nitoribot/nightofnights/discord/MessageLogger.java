@@ -19,7 +19,10 @@ public final class MessageLogger extends ListenerAdapter {
 
     private Guild getServer (String id) {
         for (Guild servers : client.getGuilds()) {
-            if (servers.getId().equals(id)) return servers;
+            if (servers
+                .getId()
+                .equals(id))
+                return servers;
         }
 
         return null;
@@ -39,11 +42,15 @@ public final class MessageLogger extends ListenerAdapter {
 
         final NitoriBot bot = Main.Bots.getFirst();
 
-        final String message = event.getMessage().getContentRaw();
+        final String message = event
+            .getMessage()
+            .getContentRaw();
 
         if (message.startsWith(Main.config.prefixes.getFirst())) {
             System.out.println(message);
-            final String args = message.substring(Main.config.prefixes.getFirst().length());
+            final String args = message.substring(Main.config.prefixes
+                .getFirst()
+                .length());
             final CommandSource source = new CommandSource(
                 null,
                 event,
@@ -57,7 +64,10 @@ public final class MessageLogger extends ListenerAdapter {
                 args
             );
 
-            source.sendFeedback(bot, output);
+            source.sendFeedback(
+                bot,
+                output
+            );
 
             return;
         }

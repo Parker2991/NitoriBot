@@ -14,10 +14,20 @@ public final class DisplayNameSelfcare implements Listener {
 
     @Override
     public void botDisplayUpdated (Component displayName) {
-        String prefix = LegacyComponentSerializer.legacySection().serialize(displayName.children().getFirst()).trim();
+        String prefix = LegacyComponentSerializer
+            .legacySection()
+            .serialize(displayName
+                .children()
+                .getFirst())
+            .trim();
         String nickName = LegacyComponentSerializer
-            .legacySection().serialize(displayName.children().getLast()).trim();
-        if (prefix.equals(DEFAULT_DEOP_PREFIX) || nickName.equals(bot.profile.getName())) return;
+            .legacySection()
+            .serialize(displayName
+                .children()
+                .getLast())
+            .trim();
+        if (prefix.equals(DEFAULT_DEOP_PREFIX) || nickName.equals(bot.profile.getName()))
+            return;
         rankChanged = !prefix.equals(DEFAULT_OP_PREFIX);
 
         displayNameChanged = !nickName.equals("§c" + bot.profile.getName());
