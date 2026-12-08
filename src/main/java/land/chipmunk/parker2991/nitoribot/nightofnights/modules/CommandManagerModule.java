@@ -125,6 +125,19 @@ public final class CommandManagerModule {
         return trustLevel;
     }
 
+    private int convertHashToTrustLevel (CommandSource source, String[] args) {
+        //final int playerTrustLevel = source.sender().trustLevel.level();
+        if (!source.sender().alreadyValidated) {
+            if (args[0].equals(bot.validation.trustedHash))
+                source.sender().trustLevel = CommandTrustLevels.TRUSTED;
+            else if (args[0].equals(bot.validation.adminHash))
+                source.sender().trustLevel = CommandTrustLevels.ADMIN;
+            else if (args[0].equals(bot.validation.ownerHash))
+                source.sender().trustLevel = CommandTrustLevels.OWNER;
+        }
+        return source.sender().trustLevel.level();
+    }
+
     public Component execute (
         CommandSource source,
         String commandName,
@@ -208,61 +221,36 @@ public final class CommandManagerModule {
                 .level();
 
             if (cmdTrustLevel != 0 && cmdTrustLevel < 4 && source.source() != CommandMessageSource.CONSOLE) {
-                if (source
-                    .source()
-                    .equals(CommandMessageSource.FLUXER)) {
-                    final MessageGatewayData event = source.fluxerEvent();
-                    final int userTrustLevel = getFluxerRoleTrustLevelAsInteger(event.getMember().getRoles());
-                    if (userTrustLevel < cmdTrustLevel) {
-                        final Component playerTrustLevelComponent = convertTrustLevelIdToComponent(userTrustLevel);
-                        final Component cmdTrustLevelComponent = convertTrustLevelIdToComponent(cmdTrustLevel);
-                        throw new CommandError(Component.translatable(
-                            "Your Trust Level (%s) does not meet the required Trust Level (%s) for the command: %s",
-                            playerTrustLevelComponent,
-                            cmdTrustLevelComponent,
-                            Component.text(commandName)
-                        ));
-                    }
+                int userTrustLevel = 0;
 
-                } else if (source
-                    .source()
-                    .equals(CommandMessageSource.DISCORD)) {
-                    final GenericEvent discordEvent = source.discordEvent();
-                    if (discordEvent instanceof MessageReceivedEvent event) {
-                        final int userTrustLevel = getDiscordRoleTrustLevelAsInteger(event
-                            .getMember()
-                            .getRoles());
-
-                        if (userTrustLevel < cmdTrustLevel) {
-                            final Component playerTrustLevelComponent = convertTrustLevelIdToComponent(userTrustLevel);
-                            final Component cmdTrustLevelComponent = convertTrustLevelIdToComponent(cmdTrustLevel);
-                            //System.out.println(cmdTrustLevel);
-                            throw new CommandError(Component.translatable(
-                                "Your Trust Level (%s) does not meet the required Trust Level (%s) for the command: %s",
-                                playerTrustLevelComponent,
-                                cmdTrustLevelComponent,
-                                Component.text(commandName)
-                            ));
-                        } else
+                switch (source.source()) {
+                    case CommandMessageSource.FLUXER -> userTrustLevel =
+                        getFluxerRoleTrustLevelAsInteger(source.fluxerEvent().getMember().getRoles());
+                    case CommandMessageSource.DISCORD -> {
+                        if (source.discordEvent() instanceof MessageReceivedEvent event) {
+                            userTrustLevel = getDiscordRoleTrustLevelAsInteger(event.getMember().getRoles());
+                        } else {
                             throw new CommandError(Component.text("this command can only be ran in the bots discord channels!"));
-                    }
-                } else {
-                    final int playerTrustLevel = source.sender().trustLevel.level();
-                    if (!source.sender().alreadyValidated) {
-                        if (args.length == 0)
-                            throw new CommandError(Component.text("Please provide a hash"));
-                        else {
-                            if (args[0].equals(bot.validation.trustedHash))
-                                source.sender().trustLevel = CommandTrustLevels.TRUSTED;
-                            else if (args[0].equals(bot.validation.adminHash))
-                                source.sender().trustLevel = CommandTrustLevels.ADMIN;
-                            else if (args[0].equals(bot.validation.ownerHash))
-                                source.sender().trustLevel = CommandTrustLevels.OWNER;
                         }
-
-                        if (playerTrustLevel < cmdTrustLevel)
-                            throw new CommandError(Component.text("Invalid Hash"));
                     }
+                    case CommandMessageSource.INGAME -> {
+                        if (source.sender().alreadyValidated) userTrustLevel = source.sender().trustLevel.level();
+                        else {
+                            if (args.length == 0) throw new CommandError(Component.text("Please provide a hash"));
+                            userTrustLevel = convertHashToTrustLevel(source, args);
+                        }
+                    }
+                }
+
+                if (userTrustLevel < cmdTrustLevel) {
+                    final Component playerTrustLevelComponent = convertTrustLevelIdToComponent(userTrustLevel);
+                    final Component cmdTrustLevelComponent = convertTrustLevelIdToComponent(cmdTrustLevel);
+                    throw new CommandError(Component.translatable(
+                        "Your Trust Level (%s) does not meet the required Trust Level (%s) for the command: %s",
+                        playerTrustLevelComponent,
+                        cmdTrustLevelComponent,
+                        Component.text(commandName)
+                    ));
                 }
             }
 
