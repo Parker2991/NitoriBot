@@ -86,6 +86,7 @@ public final class DiscordModule extends ListenerAdapter implements Listener {
             final CommandSource source = new CommandSource(
                 null,
                 event,
+                null,
                 CommandMessageSource.DISCORD,
                 null,
                 null
@@ -96,7 +97,7 @@ public final class DiscordModule extends ListenerAdapter implements Listener {
                 command
             );
 
-            source.sendFeedback(
+            if (output != null) source.sendFeedback(
                 bot,
                 output
             );

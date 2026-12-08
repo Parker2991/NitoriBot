@@ -1,5 +1,6 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
+import fluxer4j.gateway.data.MessageGatewayData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.*;
@@ -15,7 +16,6 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted.Validat
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
-import land.chipmunk.parker2991.nitoribot.nightofnights.discord.SlashCommandEvent;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.dv8tion.jda.api.entities.Role;
 import net.dv8tion.jda.api.events.GenericEvent;
@@ -92,9 +92,26 @@ public final class CommandManagerModule {
         };
     }
 
+    public int getFluxerRoleTrustLevelAsInteger (List<Long> roles) {
+        int trustLevel = 0;
+        final var configRoles = bot.config.fluxer.roles;
+
+        for (Long role : roles) {
+            if (role.equals(configRoles.trusted))
+                trustLevel = CommandTrustLevels.TRUSTED.level();
+            if (role.equals(configRoles.admin))
+                trustLevel = CommandTrustLevels.ADMIN.level();
+            if (role.equals(configRoles.owner))
+                trustLevel = CommandTrustLevels.OWNER.level();
+        }
+
+        return trustLevel;
+    }
+
     private int getDiscordRoleTrustLevelAsInteger (List<Role> role) {
         int trustLevel = 0;
         final var configRoles = bot.config.discord.roles;
+
         for (Role roles : role) {
             final String roleName = roles.getName();
             if (roleName.equals(configRoles.trusted))
@@ -154,6 +171,13 @@ public final class CommandManagerModule {
                             .getUser()
                             .getAsTag();
                     }
+                } else if (source
+                    .source()
+                    .equals(CommandMessageSource.FLUXER)) {
+                    user = source
+                        .fluxerEvent()
+                        .getAuthor()
+                        .getUsername();
                 } else {
                     user = source.sender().profile.getName();
                 }
@@ -186,6 +210,22 @@ public final class CommandManagerModule {
             if (cmdTrustLevel != 0 && cmdTrustLevel < 4 && source.source() != CommandMessageSource.CONSOLE) {
                 if (source
                     .source()
+                    .equals(CommandMessageSource.FLUXER)) {
+                    final MessageGatewayData event = source.fluxerEvent();
+                    final int userTrustLevel = getFluxerRoleTrustLevelAsInteger(event.getMember().getRoles());
+                    if (userTrustLevel < cmdTrustLevel) {
+                        final Component playerTrustLevelComponent = convertTrustLevelIdToComponent(userTrustLevel);
+                        final Component cmdTrustLevelComponent = convertTrustLevelIdToComponent(cmdTrustLevel);
+                        throw new CommandError(Component.translatable(
+                            "Your Trust Level (%s) does not meet the required Trust Level (%s) for the command: %s",
+                            playerTrustLevelComponent,
+                            cmdTrustLevelComponent,
+                            Component.text(commandName)
+                        ));
+                    }
+
+                } else if (source
+                    .source()
                     .equals(CommandMessageSource.DISCORD)) {
                     final GenericEvent discordEvent = source.discordEvent();
                     if (discordEvent instanceof MessageReceivedEvent event) {
@@ -196,7 +236,7 @@ public final class CommandManagerModule {
                         if (userTrustLevel < cmdTrustLevel) {
                             final Component playerTrustLevelComponent = convertTrustLevelIdToComponent(userTrustLevel);
                             final Component cmdTrustLevelComponent = convertTrustLevelIdToComponent(cmdTrustLevel);
-
+                            //System.out.println(cmdTrustLevel);
                             throw new CommandError(Component.translatable(
                                 "Your Trust Level (%s) does not meet the required Trust Level (%s) for the command: %s",
                                 playerTrustLevelComponent,

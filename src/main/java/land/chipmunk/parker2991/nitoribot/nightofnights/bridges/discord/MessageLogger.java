@@ -1,4 +1,4 @@
-package land.chipmunk.parker2991.nitoribot.nightofnights.discord;
+package land.chipmunk.parker2991.nitoribot.nightofnights.bridges.discord;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
@@ -47,13 +47,13 @@ public final class MessageLogger extends ListenerAdapter {
             .getContentRaw();
 
         if (message.startsWith(Main.config.prefixes.getFirst())) {
-            System.out.println(message);
             final String args = message.substring(Main.config.prefixes
                 .getFirst()
                 .length());
             final CommandSource source = new CommandSource(
                 null,
                 event,
+                null,
                 CommandMessageSource.DISCORD,
                 null,
                 null
@@ -64,7 +64,7 @@ public final class MessageLogger extends ListenerAdapter {
                 args
             );
 
-            source.sendFeedback(
+            if (output != null) source.sendFeedback(
                 bot,
                 output
             );

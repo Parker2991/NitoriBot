@@ -10,9 +10,9 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.console.CreateConsole;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.blocks.BlockRegistries;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.BotBuildInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.RepoCommitInfo;
-import land.chipmunk.parker2991.nitoribot.nightofnights.discord.MessageLogger;
-import land.chipmunk.parker2991.nitoribot.nightofnights.discord.SlashCommandEvent;
-import land.chipmunk.parker2991.nitoribot.nightofnights.fluxer.Messages;
+import land.chipmunk.parker2991.nitoribot.nightofnights.bridges.discord.MessageLogger;
+import land.chipmunk.parker2991.nitoribot.nightofnights.bridges.discord.SlashCommandEvent;
+import land.chipmunk.parker2991.nitoribot.nightofnights.bridges.fluxer.Messages;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
@@ -158,7 +158,6 @@ public final class Main implements EventListener {
                 fluxerClient = Fluxer4JBot
                     .builder("Bot " + config.fluxer.token)
                     .config(fluxerConfig)
-                    .commandPrefix(config.fluxer.prefix)
                     .build();
 
                 fluxerClient.onMessageCreate(Messages::listener);

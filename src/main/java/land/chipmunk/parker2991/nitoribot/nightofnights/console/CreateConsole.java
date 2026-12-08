@@ -34,6 +34,7 @@ public final class CreateConsole implements Completer {
             final CommandSource source = new CommandSource(
                 null,
                 null,
+                null,
                 CommandMessageSource.CONSOLE,
                 ChatType.PLAYER,
                 ParsedChatType.NORMAL

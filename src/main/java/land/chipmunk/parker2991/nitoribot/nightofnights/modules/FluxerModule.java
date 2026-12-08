@@ -6,8 +6,11 @@ import fluxer4j.data.models.Message;
 import fluxer4j.gateway.data.MessageGatewayData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandMessageSource;
+import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
+import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.geysermc.mcprotocollib.network.packet.Packet;
@@ -75,6 +78,33 @@ public class FluxerModule implements Listener {
             .getAuthor()
             .isBot())
             return;
+
+        if (event
+            .getContent()
+            .startsWith(String.valueOf(bot.config.fluxer.prefix))) {
+            final String command = event
+                .getContent()
+                .substring(bot.config.fluxer.prefix.length());
+            final CommandSource source = new CommandSource(
+                null,
+                null,
+                event,
+                CommandMessageSource.FLUXER,
+                null,
+                null
+            );
+            final Component output = bot.commandManager.executeString(
+                source,
+                command
+            );
+
+
+            if (output != null) source.sendFeedback(
+                bot,
+                output
+            );
+            return;
+        }
 
         Component component = Component
             .translatable(

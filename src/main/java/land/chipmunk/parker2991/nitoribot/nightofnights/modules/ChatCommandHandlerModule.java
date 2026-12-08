@@ -41,24 +41,21 @@ public final class ChatCommandHandlerModule implements Listener {
             CommandSource source = new CommandSource(
                 data.sender(),
                 null,
+                null,
                 CommandMessageSource.INGAME,
                 data.chatType(),
                 ParsedChatType.NORMAL
             );
-
 
             final Component cmdOutput = bot.commandManager.executeString(
                 source,
                 command
             );
 
-            if (cmdOutput == null)
-                return;
-            else
-                source.sendFeedback(
-                    bot,
-                    cmdOutput
-                );
+            if (cmdOutput != null) source.sendFeedback(
+                bot,
+                cmdOutput
+            );
         }
     }
 
@@ -78,6 +75,7 @@ public final class ChatCommandHandlerModule implements Listener {
             CommandSource source = new CommandSource(
                 player,
                 null,
+                null,
                 CommandMessageSource.INGAME,
                 ChatType.SYSTEM,
                 ParsedChatType.COMMANDSPY
@@ -88,13 +86,11 @@ public final class ChatCommandHandlerModule implements Listener {
                 command
             );
 
-            if (cmdOutput == null)
-                return;
-            else
-                source.sendFeedback(
-                    bot,
-                    cmdOutput
-                );
+
+            if (cmdOutput != null) source.sendFeedback(
+                bot,
+                cmdOutput
+            );
         }
     }
 }

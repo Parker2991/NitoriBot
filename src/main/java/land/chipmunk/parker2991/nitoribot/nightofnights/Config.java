@@ -16,11 +16,17 @@ public final class Config {
     public static class Fluxer {
         public String token;
         public boolean enabled;
-        public char prefix;
+        public String prefix;
         public int reconnectDelay;
         public boolean rateLimitEnabled;
         public String invite;
-        public final DiscordRoles roles = new DiscordRoles(); // role configuration here is the exact same as discord
+        public final FluxerRoles roles = new FluxerRoles();
+    }
+
+    public static class FluxerRoles {
+        public long trusted;
+        public long admin;
+        public long owner;
     }
 
     public static class DiscordRoles {

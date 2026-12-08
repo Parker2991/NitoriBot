@@ -1,4 +1,4 @@
-package land.chipmunk.parker2991.nitoribot.nightofnights.fluxer;
+package land.chipmunk.parker2991.nitoribot.nightofnights.bridges.fluxer;
 
 import fluxer4j.gateway.data.MessageGatewayData;
 import fluxer4j.gateway.data.UserPartialResponse;

@@ -1,4 +1,4 @@
-package land.chipmunk.parker2991.nitoribot.nightofnights.discord;
+package land.chipmunk.parker2991.nitoribot.nightofnights.bridges.discord;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
@@ -35,6 +35,7 @@ public final class SlashCommandEvent extends ListenerAdapter {
                 final CommandSource source = new CommandSource(
                     null,
                     event,
+                    null,
                     CommandMessageSource.DISCORD,
                     null,
                     null
@@ -44,7 +45,7 @@ public final class SlashCommandEvent extends ListenerAdapter {
                     command
                 );
 
-                source.sendFeedback(
+                if (output != null) source.sendFeedback(
                     bot,
                     output
                 );

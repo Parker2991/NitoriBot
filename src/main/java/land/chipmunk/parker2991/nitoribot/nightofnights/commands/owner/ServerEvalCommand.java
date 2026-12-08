@@ -77,10 +77,6 @@ public final class ServerEvalCommand implements CommandInfo {
         }
 
         var shell = bot.evalStorage.get("servereval");
-        bot.discord.client
-            .getPresence()
-            .setActivity(Activity.customStatus("meow"));
-
         if (args.equalsIgnoreCase("reset")) {
             bot.evalStorage.clear();
             component = Component
@@ -103,30 +99,30 @@ public final class ServerEvalCommand implements CommandInfo {
 
                                 try {
                                     if (eval.getCause() != null) {
-                                        component = Component
+                                        source.sendFeedback(bot, Component
                                             .text(exception
                                                 .getCause()
                                                 .getLocalizedMessage())
-                                            .color(NamedTextColor.RED);
+                                            .color(NamedTextColor.RED));
                                     } else {
-                                        component = Component
+                                        source.sendFeedback(bot, Component
                                             .text(exception.getMessage())
-                                            .color(NamedTextColor.RED);
+                                            .color(NamedTextColor.RED));
                                     }
                                 } catch (Exception e) {
-                                    component = Component
+                                    source.sendFeedback(bot, Component
                                         .text(eval.toString())
-                                        .color(convertColorString(bot.config.colors.commands.primary));
+                                        .color(convertColorString(bot.config.colors.commands.primary)));
                                 }
                             }
                         } else if (value == null) {
-                            component = Component
+                            source.sendFeedback(bot, Component
                                 .text("Ran successfully")
-                                .color(convertColorString(bot.config.colors.commands.primary));
+                                .color(convertColorString(bot.config.colors.commands.primary)));
                         } else {
-                            component = Component
+                            source.sendFeedback(bot, Component
                                 .text(value)
-                                .color(convertColorString(bot.config.colors.commands.primary));
+                                .color(convertColorString(bot.config.colors.commands.primary)));
 
                         }
                         bot.evalStorage.put(
@@ -151,28 +147,29 @@ public final class ServerEvalCommand implements CommandInfo {
                             });
                     }
                     case OVERWRITTEN -> {
-                        component = Component
+                        source.sendFeedback(bot, Component
                             .translatable(
                                 "Value %s overridden",
                                 Component.text(event
                                     .snippet()
                                     .source())
                             )
-                            .color(convertColorString(bot.config.colors.commands.primary));
+                            .color(convertColorString(bot.config.colors.commands.primary)));
                     }
                     case DROPPED -> {
-                        component = Component
+                        source.sendFeedback(bot, Component
                             .text("Explicitly dropped")
-                            .color(convertColorString(bot.config.colors.commands.primary));
+                            .color(convertColorString(bot.config.colors.commands.primary)));
                     }
                     default -> {
-                        component = Component
-                            .translatable("Status %s",
+                        source.sendFeedback(bot, Component
+                            .translatable(
+                                "Status %s",
                                 Component.text(event
                                     .status()
                                     .toString())
                             )
-                            .color(convertColorString(bot.config.colors.commands.primary));
+                            .color(convertColorString(bot.config.colors.commands.primary)));
                     }
                 }
             }

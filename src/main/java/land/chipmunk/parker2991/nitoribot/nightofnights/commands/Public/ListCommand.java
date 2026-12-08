@@ -9,8 +9,6 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.object.ObjectContents;
-import net.kyori.adventure.text.object.PlayerHeadObjectContents;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,9 +50,8 @@ public final class ListCommand implements CommandInfo {
     @Override
     public Component execute (CommandContext context) {
         NitoriBot bot = context.bot();
-        CommandSource source = context.source();
-        Component component = null;
-        Component playerComponent = null;
+        Component component;
+        Component playerComponent;
         List<Component> playersComponent = new ArrayList<>();
 
         playerComponent = Component
@@ -71,13 +68,9 @@ public final class ListCommand implements CommandInfo {
 
 
         for (PlayerProfileData player : bot.players.list) {
-            //TranslatableComponent displayName = (TranslatableComponent) player.displayName();
             playersComponent.add(Component
                 .translatable(
-                    "%s %s › %s",
-                    Component
-                        .object(ObjectContents.playerHead(player.profile.getName()))
-                        .color(NamedTextColor.WHITE),
+                    "%s › %s",
                     player.displayName.color(NamedTextColor.WHITE),
                     Component
                         .text(player.uuid.toString())
