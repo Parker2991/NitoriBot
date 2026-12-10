@@ -6,9 +6,9 @@ import ch.qos.logback.core.UnsynchronizedAppenderBase;
 import org.jline.reader.LineReader;
 import org.jspecify.annotations.Nullable;
 
-import static land.chipmunk.parker2991.nitoribot.nightofnights.console.FileLogging.writeLog;
-
 import java.nio.charset.StandardCharsets;
+
+import static land.chipmunk.parker2991.nitoribot.nightofnights.console.FileLogging.writeLog;
 
 public final class JlineAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
     private static LineReader reader;

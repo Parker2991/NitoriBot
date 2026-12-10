@@ -1,8 +1,8 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom;
 
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
-import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
+import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ParseChatData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.PlayerMessageData;
 import net.kyori.adventure.text.Component;

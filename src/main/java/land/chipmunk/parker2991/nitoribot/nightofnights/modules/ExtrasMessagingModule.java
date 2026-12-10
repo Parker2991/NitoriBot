@@ -10,6 +10,7 @@ public final class ExtrasMessagingModule {
     private final NitoriBot bot;
     public final List<String> channels = new ArrayList<>();
 
+
     public ExtrasMessagingModule (NitoriBot bot) {
         this.bot = bot;
     }

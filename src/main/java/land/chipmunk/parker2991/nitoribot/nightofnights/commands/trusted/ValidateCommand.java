@@ -3,13 +3,12 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.*;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
-
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
-
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.util.List;
+
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
 public final class ValidateCommand implements CommandInfo {
     @Override
@@ -54,31 +53,20 @@ public final class ValidateCommand implements CommandInfo {
             throw new CommandError(Component
                 .text("this command is meant to be ran in game!")
                 .color(NamedTextColor.RED));
-        else {
-            if (!player.alreadyValidated) {
-                switch (player.trustLevel) {
-                    case CommandTrustLevels.TRUSTED -> component = Component
-                        .text("Validated as Trusted")
-                        .color(convertColorString(bot.config.colors.help.trusted));
 
-                    case CommandTrustLevels.ADMIN -> component = Component
-                        .text("Validated as Admin")
-                        .color(convertColorString(bot.config.colors.help.admin));
-                    case CommandTrustLevels.OWNER -> component = Component
-                        .text("Validated as Owner")
-                        .color(convertColorString(bot.config.colors.help.owner));
-                }
+        switch (player.trustLevel) {
+            case CommandTrustLevels.TRUSTED -> component = Component
+                .text("Validated as Trusted")
+                .color(convertColorString(bot.config.colors.help.trusted));
 
-                player.alreadyValidated = true;
-            } else {
-                component = Component
-                    .translatable(
-                        "Already validated as %s",
-                        Component.text(player.trustLevel.toString())
-                    )
-                    .color(convertColorString(bot.config.colors.commands.primary));
-            }
+            case CommandTrustLevels.ADMIN -> component = Component
+                .text("Validated as Admin")
+                .color(convertColorString(bot.config.colors.help.admin));
+            case CommandTrustLevels.OWNER -> component = Component
+                .text("Validated as Owner")
+                .color(convertColorString(bot.config.colors.help.owner));
         }
+
 
         return component;
     }

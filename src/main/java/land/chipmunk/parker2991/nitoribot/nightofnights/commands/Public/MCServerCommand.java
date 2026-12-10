@@ -4,13 +4,11 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandContext;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.PingServerData;
-
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
-
 import net.kyori.adventure.text.Component;
 
-import java.util.ArrayList;
 import java.util.List;
+
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
 public final class MCServerCommand implements CommandInfo {
     public MCServerCommand () {

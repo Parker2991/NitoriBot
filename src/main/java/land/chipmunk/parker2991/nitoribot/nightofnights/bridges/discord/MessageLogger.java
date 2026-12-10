@@ -12,8 +12,6 @@ import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import net.kyori.adventure.text.Component;
 
-import java.util.List;
-
 public final class MessageLogger extends ListenerAdapter {
     private final JDA client;
 
@@ -61,13 +59,15 @@ public final class MessageLogger extends ListenerAdapter {
 
             final Component output = bot.commandManager.executeString(
                 source,
-                args
+                args,
+                null
             );
 
-            if (output != null) source.sendFeedback(
-                bot,
-                output
-            );
+            if (output != null)
+                source.sendFeedback(
+                    bot,
+                    output
+                );
 
             return;
         }

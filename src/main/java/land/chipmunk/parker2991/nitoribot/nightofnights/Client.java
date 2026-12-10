@@ -19,7 +19,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
-import java.util.concurrent.*;
+import java.util.concurrent.TimeUnit;
 
 @NullMarked public final class Client extends NitoriBot {
     private static final Logger LOGGER = LoggerFactory.getLogger(Client.class);

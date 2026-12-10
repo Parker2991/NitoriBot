@@ -6,7 +6,6 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandContext;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
-import net.dv8tion.jda.api.entities.Activity;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
@@ -99,30 +98,45 @@ public final class ServerEvalCommand implements CommandInfo {
 
                                 try {
                                     if (eval.getCause() != null) {
-                                        source.sendFeedback(bot, Component
-                                            .text(exception
-                                                .getCause()
-                                                .getLocalizedMessage())
-                                            .color(NamedTextColor.RED));
+                                        source.sendFeedback(
+                                            bot,
+                                            Component
+                                                .text(exception
+                                                    .getCause()
+                                                    .getLocalizedMessage())
+                                                .color(NamedTextColor.RED)
+                                        );
                                     } else {
-                                        source.sendFeedback(bot, Component
-                                            .text(exception.getMessage())
-                                            .color(NamedTextColor.RED));
+                                        source.sendFeedback(
+                                            bot,
+                                            Component
+                                                .text(exception.getMessage())
+                                                .color(NamedTextColor.RED)
+                                        );
                                     }
                                 } catch (Exception e) {
-                                    source.sendFeedback(bot, Component
-                                        .text(eval.toString())
-                                        .color(convertColorString(bot.config.colors.commands.primary)));
+                                    source.sendFeedback(
+                                        bot,
+                                        Component
+                                            .text(eval.toString())
+                                            .color(convertColorString(bot.config.colors.commands.primary))
+                                    );
                                 }
                             }
                         } else if (value == null) {
-                            source.sendFeedback(bot, Component
-                                .text("Ran successfully")
-                                .color(convertColorString(bot.config.colors.commands.primary)));
+                            source.sendFeedback(
+                                bot,
+                                Component
+                                    .text("Ran successfully")
+                                    .color(convertColorString(bot.config.colors.commands.primary))
+                            );
                         } else {
-                            source.sendFeedback(bot, Component
-                                .text(value)
-                                .color(convertColorString(bot.config.colors.commands.primary)));
+                            source.sendFeedback(
+                                bot,
+                                Component
+                                    .text(value)
+                                    .color(convertColorString(bot.config.colors.commands.primary))
+                            );
 
                         }
                         bot.evalStorage.put(
@@ -147,29 +161,38 @@ public final class ServerEvalCommand implements CommandInfo {
                             });
                     }
                     case OVERWRITTEN -> {
-                        source.sendFeedback(bot, Component
-                            .translatable(
-                                "Value %s overridden",
-                                Component.text(event
-                                    .snippet()
-                                    .source())
-                            )
-                            .color(convertColorString(bot.config.colors.commands.primary)));
+                        source.sendFeedback(
+                            bot,
+                            Component
+                                .translatable(
+                                    "Value %s overridden",
+                                    Component.text(event
+                                        .snippet()
+                                        .source())
+                                )
+                                .color(convertColorString(bot.config.colors.commands.primary))
+                        );
                     }
                     case DROPPED -> {
-                        source.sendFeedback(bot, Component
-                            .text("Explicitly dropped")
-                            .color(convertColorString(bot.config.colors.commands.primary)));
+                        source.sendFeedback(
+                            bot,
+                            Component
+                                .text("Explicitly dropped")
+                                .color(convertColorString(bot.config.colors.commands.primary))
+                        );
                     }
                     default -> {
-                        source.sendFeedback(bot, Component
-                            .translatable(
-                                "Status %s",
-                                Component.text(event
-                                    .status()
-                                    .toString())
-                            )
-                            .color(convertColorString(bot.config.colors.commands.primary)));
+                        source.sendFeedback(
+                            bot,
+                            Component
+                                .translatable(
+                                    "Status %s",
+                                    Component.text(event
+                                        .status()
+                                        .toString())
+                                )
+                                .color(convertColorString(bot.config.colors.commands.primary))
+                        );
                     }
                 }
             }

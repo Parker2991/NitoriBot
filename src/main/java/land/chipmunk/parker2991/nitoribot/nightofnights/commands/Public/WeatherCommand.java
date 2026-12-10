@@ -8,9 +8,6 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandError;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.https.WeatherData;
-
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
-
 import net.kyori.adventure.text.Component;
 
 import java.time.ZoneId;
@@ -18,6 +15,7 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.HttpsClientUtil.getRequest;
 
 public final class WeatherCommand implements CommandInfo {

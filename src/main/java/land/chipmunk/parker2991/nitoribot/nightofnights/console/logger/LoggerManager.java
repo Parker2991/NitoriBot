@@ -3,7 +3,9 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.console.logger;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.slf4j.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 
 public final class LoggerManager {
     private static final Logger LOGGER = LoggerFactory.getLogger(LoggerManager.class);

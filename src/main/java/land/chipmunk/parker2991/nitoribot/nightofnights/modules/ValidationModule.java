@@ -2,13 +2,8 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
 import com.google.common.hash.Hashing;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
-import org.geysermc.mcprotocollib.protocol.data.game.entity.player.GameMode;
-import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.ServerboundChangeGameModePacket;
 
 import java.nio.charset.StandardCharsets;
-import java.util.Timer;
-import java.util.TimerTask;
-import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 public final class ValidationModule {
@@ -40,9 +35,9 @@ public final class ValidationModule {
     public ValidationModule (NitoriBot bot) {
         bot.scheduler.scheduleAtFixedRate(
             () -> {
-                trustedHash = generateHash(bot.config.keys.trusted);
-                adminHash = generateHash(bot.config.keys.admin);
-                ownerHash = generateHash(bot.config.keys.owner);
+                trustedHash = generateHash(bot.config.validation.keys.trusted);
+                adminHash = generateHash(bot.config.validation.keys.admin);
+                ownerHash = generateHash(bot.config.validation.keys.owner);
             },
             0,
             100,

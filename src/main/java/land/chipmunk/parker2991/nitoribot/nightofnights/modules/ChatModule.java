@@ -1,7 +1,9 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
-import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
+import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.ChatAttestation;
+import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.enums.SigningStatus;
+import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.SigningResult;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom.ChipmunkModChatParser;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatparsers.kaboom.KaboomChatParser;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatTranslationsData;
@@ -12,6 +14,7 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TranslatableComponent;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import org.geysermc.mcprotocollib.network.packet.Packet;
@@ -38,6 +41,46 @@ public final class ChatModule implements Listener {
         chatParsers.add(new ChipmunkModChatParser(bot));
 
         bot.listenerManager.addListener(this);
+    }
+
+    private Component getChatTypeWithCA (
+        ChatType chatType,
+        SigningResult signingResult
+    ) {
+        String chatTypeAsString = null;
+        if (chatType.equals(ChatType.PLAYER))
+            chatTypeAsString = "P";
+        else if (chatType.equals(ChatType.DISGUISED))
+            chatTypeAsString = "D";
+        else if (chatType.equals(ChatType.SYSTEM))
+            chatTypeAsString = "S";
+
+        Component component = null;
+        switch (signingResult.status()) {
+            case SigningStatus.INVALID_SIGNATURE -> component = Component
+                .text(chatTypeAsString)
+                .color(NamedTextColor.RED);
+            case SigningStatus.NO_PAYLOAD -> component = Component
+                .text(chatTypeAsString)
+                .color(NamedTextColor.RED);
+            case SigningStatus.NO_SUCH_KEY -> component = Component
+                .text(chatTypeAsString)
+                .color(NamedTextColor.RED);
+            case SigningStatus.NEEDS_SIGNATURE -> component = Component
+                .text(chatTypeAsString)
+                .color(NamedTextColor.RED);
+            case SigningStatus.REUSED_SIGNATURE -> component = Component
+                .text(chatTypeAsString)
+                .color(NamedTextColor.LIGHT_PURPLE);
+            case SigningStatus.VALID_UNVERIFIED -> component = Component
+                .text(chatTypeAsString)
+                .color(NamedTextColor.YELLOW);
+            case SigningStatus.VERIFIED -> component = Component
+                .text(chatTypeAsString)
+                .color(NamedTextColor.GREEN);
+        }
+
+        return component;
     }
 
     public List<ParseChatData> chatParsers () {
@@ -75,8 +118,7 @@ public final class ChatModule implements Listener {
                 return;
         }
 
-
-        parseMessage(
+        final SigningResult signingResult = parseMessage(
             ChatType.SYSTEM,
             message,
             null
@@ -85,15 +127,30 @@ public final class ChatModule implements Listener {
         for (Listener listener : bot.listenerManager.listeners()) {
             listener.systemChatReceived(message);
 
-            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null)
+            if (signingResult != null) {
                 listener.chatMessageReceived(
-                    ChatType.SYSTEM,
-                    Component.text(message.toString())
+                    Component
+                        .translatable(
+                            "[%s]",
+                            getChatTypeWithCA(
+                                ChatType.SYSTEM,
+                                signingResult
+                            )
+                        )
+                        .color(NamedTextColor.GRAY),
+                    message
                 );
-            listener.chatMessageReceived(
-                ChatType.SYSTEM,
-                message
-            );
+            } else {
+                listener.chatMessageReceived(
+                    Component
+                        .translatable(
+                            "[%s]",
+                            Component.text("S")
+                        )
+                        .color(NamedTextColor.GRAY),
+                    message
+                );
+            }
         }
     }
 
@@ -119,26 +176,8 @@ public final class ChatModule implements Listener {
             );
         }
 
-        /*SigningStatus result = ChatAttestation.getSigningStatus(
-            ComponentUtil.componentToString(message),
-            bot.players.getDisplayName(targetUsername).profile.getId(),
 
-        );*/
-
-        for (Listener listener : bot.listenerManager.listeners()) {
-            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null)
-                listener.chatMessageReceived(
-                    ChatType.DISGUISED,
-                    Component.text(message.toString())
-                );
-
-            listener.chatMessageReceived(
-                ChatType.DISGUISED,
-                message
-            );
-        }
-
-        parseMessage(
+        SigningResult signingResult = parseMessage(
             ChatType.DISGUISED,
             message,
             new PlayerMessageData(
@@ -149,6 +188,32 @@ public final class ChatModule implements Listener {
             )
         );
 
+        for (Listener listener : bot.listenerManager.listeners()) {
+            if (signingResult != null) {
+                listener.chatMessageReceived(
+                    Component
+                        .translatable(
+                            "[%s]",
+                            getChatTypeWithCA(
+                                ChatType.DISGUISED,
+                                signingResult
+                            )
+                        )
+                        .color(NamedTextColor.GRAY),
+                    message
+                );
+            } else {
+                listener.chatMessageReceived(
+                    Component
+                        .translatable(
+                            "[%s]",
+                            Component.text("D")
+                        )
+                        .color(NamedTextColor.GRAY),
+                    message
+                );
+            }
+        }
     }
 
     public void playerChat (
@@ -157,20 +222,7 @@ public final class ChatModule implements Listener {
         final Component unsignedContent = packet.getUnsignedContent();
         final Component content = Component.text(packet.getContent());
 
-        for (Listener listener : bot.listenerManager.listeners()) {
-            if (Main.devModeEnabled && Main.getAttribute("Debug-Chat") != null)
-                listener.chatMessageReceived(
-                    ChatType.PLAYER,
-                    Component.text(unsignedContent.toString())
-                );
-
-            listener.chatMessageReceived(
-                ChatType.PLAYER,
-                unsignedContent
-            );
-        }
-
-        parseMessage(
+        SigningResult signingResult = parseMessage(
             ChatType.PLAYER,
             unsignedContent,
             new PlayerMessageData(
@@ -180,13 +232,40 @@ public final class ChatModule implements Listener {
                 Objects.requireNonNull(bot.players.getPlayerUUID(packet.getSender())).displayName
             )
         );
+
+        for (Listener listener : bot.listenerManager.listeners()) {
+
+            if (signingResult != null) {
+                listener.chatMessageReceived(
+                    Component.translatable(
+                        "[%s]",
+                        getChatTypeWithCA(
+                            ChatType.PLAYER,
+                            signingResult
+                        )
+                    ),
+                    unsignedContent
+                );
+            } else {
+                listener.chatMessageReceived(
+                    Component
+                        .translatable(
+                            "[%s]",
+                            Component.text("P")
+                        )
+                        .color(NamedTextColor.GRAY),
+                    unsignedContent
+                );
+            }
+        }
     }
 
-    public void parseMessage (
+    public SigningResult parseMessage (
         ChatType chatType,
         Component message,
         PlayerMessageData data
     ) {
+        SigningResult result = null;
         try {
             PlayerMessageData parsed = null;
             for (ParseChatData parser : chatParsers) {
@@ -199,7 +278,13 @@ public final class ChatModule implements Listener {
             }
 
             if (parsed == null)
-                return;
+                return null;
+
+            result = ChatAttestation.getSigningStatus(
+                ComponentUtil.componentToString(parsed.contents()),
+                parsed.sender().uuid,
+                parsed.sender().profile.getName()
+            );
 
             for (Listener listener : bot.listenerManager.listeners()) {
                 if (parsed.chatType() == ChatType.DISGUISED) {
@@ -209,9 +294,15 @@ public final class ChatModule implements Listener {
                         ChatType.DISGUISED,
                         data.senderName()
                     );
-                    listener.parsedMessage(playerMessageData);
+                    listener.parsedMessage(
+                        playerMessageData,
+                        result
+                    );
                 } else
-                    listener.parsedMessage(parsed);
+                    listener.parsedMessage(
+                        parsed,
+                        result
+                    );
             }
 
         } catch (Exception e) {
@@ -221,6 +312,8 @@ public final class ChatModule implements Listener {
                 e
             );
         }
+
+        return result;
     }
 
     public void message (String message) {

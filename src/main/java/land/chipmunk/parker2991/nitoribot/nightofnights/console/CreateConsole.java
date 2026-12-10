@@ -42,7 +42,8 @@ public final class CreateConsole implements Completer {
 
             Component output = bot.commandManager.executeString(
                 source,
-                line.substring(bot.config.console.prefix.length())
+                line.substring(bot.config.console.prefix.length()),
+                null
             );
 
             source.sendFeedback(

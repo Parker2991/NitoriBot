@@ -1,8 +1,7 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.listeners;
 
 import fluxer4j.gateway.data.MessageGatewayData;
-import fluxer4j.gateway.data.UserPartialResponse;
-import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
+import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.SigningResult;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.PlayerMessageData;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
@@ -27,7 +26,7 @@ public interface Listener {
     }
 
     default void chatMessageReceived (
-        ChatType chatType,
+        Component chatType,
         Component message
     ) {
     }
@@ -38,7 +37,10 @@ public interface Listener {
     default void botDisplayUpdated (Component displayName) {
     }
 
-    default void parsedMessage (PlayerMessageData data) {
+    default void parsedMessage (
+        PlayerMessageData data,
+        SigningResult signingResult
+    ) {
     }
 
     default void fluxerMessageReceived (MessageGatewayData event) {

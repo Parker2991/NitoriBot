@@ -70,12 +70,6 @@ public final class PlayerInfoCommand implements CommandInfo {
                             .text(player.uuid.toString())
                             .color(convertColorString(bot.config.colors.commands.secondary)),
                         Component
-                            .text("Position")
-                            .color(convertColorString(bot.config.colors.commands.primary)),
-                        Component
-                            .text(player.position.toString())
-                            .color(convertColorString(bot.config.colors.commands.secondary)),
-                        Component
                             .text("Latency")
                             .color(convertColorString(bot.config.colors.commands.primary)),
                         Component
@@ -86,6 +80,12 @@ public final class PlayerInfoCommand implements CommandInfo {
                             .color(convertColorString(bot.config.colors.commands.primary)),
                         Component
                             .text(player.gameMode.toString())
+                            .color(convertColorString(bot.config.colors.commands.secondary)),
+                        Component
+                            .text("Trust Level")
+                            .color(convertColorString(bot.config.colors.commands.primary)),
+                        Component
+                            .text(player.trustLevel.name())
                             .color(convertColorString(bot.config.colors.commands.secondary))
                     )
                     .color(convertColorString(bot.config.colors.commands.tertiary));

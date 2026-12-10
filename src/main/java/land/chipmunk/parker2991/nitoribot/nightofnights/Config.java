@@ -1,5 +1,6 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class Config {
@@ -8,10 +9,21 @@ public final class Config {
     public final Console console = new Console();
     public final Options[] bots = new Options[]{};
     public List<String> prefixes;
-    public final Keys keys = new Keys();
+    public final Validation validation = new Validation();
     public final Discord discord = new Discord();
     public final Fluxer fluxer = new Fluxer();
     public String weatherApiToken;
+
+    public static class Validation {
+        public final Keys keys = new Keys();
+        public final ChatAttestation chatAttestation = new ChatAttestation();
+    }
+
+    public static class ChatAttestation {
+        public final List<String> trusted = new ArrayList<>();
+        public final List<String> admin = new ArrayList<>();
+        public String owner; // this should be finnne right..?
+    }
 
     public static class Fluxer {
         public String token;

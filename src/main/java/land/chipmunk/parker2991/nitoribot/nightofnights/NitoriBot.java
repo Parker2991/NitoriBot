@@ -13,9 +13,6 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.RepoCom
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.ListenerManager;
 import land.chipmunk.parker2991.nitoribot.nightofnights.modules.*;
-
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.UsernameGenUtil.generateUsername;
-
 import org.geysermc.mcprotocollib.auth.GameProfile;
 import org.geysermc.mcprotocollib.network.event.session.SessionAdapter;
 import org.geysermc.mcprotocollib.network.factory.ClientNetworkSessionFactory;
@@ -33,6 +30,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ScheduledExecutorService;
+
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.UsernameGenUtil.generateUsername;
 
 public sealed class NitoriBot extends SessionAdapter implements MCProtocolLibMessagingEntrypoint permits Client {
     public final LoggerManager logger = new LoggerManager();

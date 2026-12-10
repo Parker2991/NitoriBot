@@ -5,18 +5,15 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ParseChatData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.PlayerMessageData;
-
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.componentToString;
-
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.TranslationArgument;
 import net.kyori.adventure.text.event.HoverEvent;
-import net.kyori.adventure.text.event.HoverEventSource;
 
 import java.util.List;
 import java.util.UUID;
+
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.componentToString;
 
 public final class ChipmunkModChatParser implements ParseChatData {
     private final NitoriBot bot;

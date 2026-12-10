@@ -57,7 +57,8 @@ public final class NetcmdCommand implements CommandInfo {
                             1,
                             args.length
                         )
-                    )
+                    ),
+                    null
                 );
                 if (cmdOutput == null)
                     return null;
@@ -84,7 +85,8 @@ public final class NetcmdCommand implements CommandInfo {
                     String.join(
                         " ",
                         args
-                    )
+                    ),
+                    null
                 );
                 if (cmdOutput == null)
                     return null;

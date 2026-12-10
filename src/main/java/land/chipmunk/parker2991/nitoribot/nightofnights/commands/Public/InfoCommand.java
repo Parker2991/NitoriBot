@@ -6,9 +6,6 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandError;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandTrustLevels;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.BotBuildInfo;
-
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.FormatTimeUtil.format;
-
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
@@ -23,14 +20,11 @@ import oshi.spi.SystemInfoProvider;
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
 import java.net.InetAddress;
-import java.net.URL;
 import java.util.ArrayList;
-import java.util.Enumeration;
 import java.util.List;
-import java.util.jar.Attributes;
-import java.util.jar.Manifest;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.FormatTimeUtil.format;
 
 public final class InfoCommand implements CommandInfo {
     private final String buildTime = Main.getAttribute("Build-Time");

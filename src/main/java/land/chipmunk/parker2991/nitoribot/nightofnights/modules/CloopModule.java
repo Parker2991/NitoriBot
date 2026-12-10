@@ -47,6 +47,13 @@ public final class CloopModule {
         }
     }
 
+    public CloopData getCloop (int index) {
+        if (index >= list.size() || index < 0)
+            return null;
+
+        return list.get(index);
+    }
+
     public Collection<CloopData> list () {
         return Collections.unmodifiableCollection(list);
     }
@@ -58,5 +65,4 @@ public final class CloopModule {
 
         list.clear();
     }
-
 }

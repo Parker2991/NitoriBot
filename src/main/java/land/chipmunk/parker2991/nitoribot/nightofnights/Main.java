@@ -5,14 +5,14 @@ import fluxer4j.FluxerConfig;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.GetBotBuildInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.LoadConfig;
 import land.chipmunk.parker2991.nitoribot.nightofnights.boot.LoadRegistries;
+import land.chipmunk.parker2991.nitoribot.nightofnights.bridges.discord.MessageLogger;
+import land.chipmunk.parker2991.nitoribot.nightofnights.bridges.discord.SlashCommandEvent;
+import land.chipmunk.parker2991.nitoribot.nightofnights.bridges.fluxer.Messages;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.console.CreateConsole;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.blocks.BlockRegistries;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.BotBuildInfo;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.buildstring.RepoCommitInfo;
-import land.chipmunk.parker2991.nitoribot.nightofnights.bridges.discord.MessageLogger;
-import land.chipmunk.parker2991.nitoribot.nightofnights.bridges.discord.SlashCommandEvent;
-import land.chipmunk.parker2991.nitoribot.nightofnights.bridges.fluxer.Messages;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
@@ -120,9 +120,6 @@ public final class Main implements EventListener {
                 );
 
                 LOGGER.info(devMessage);
-
-                LOGGER.warn("Developer mode is enabled! there will be a LOT of verbose output in the console");
-                Thread.sleep(4000);
             } else {
                 System.out.println("Starting NitoriBot");
             }

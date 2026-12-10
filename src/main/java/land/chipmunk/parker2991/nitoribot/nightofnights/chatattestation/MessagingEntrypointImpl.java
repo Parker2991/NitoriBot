@@ -1,12 +1,10 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation;
 
-import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.crypto.SigningManager;
-import land.chipmunk.code.kaboomstandardsorganization.messaginglib.mcprotocollib.*;
-/*import dev.pthepro777.messaging_lib.MCProtocolLibMessagingEntrypoint;
-import dev.pthepro777.messaging_lib.MCProtocolLibMessenger;
-import dev.pthepro777.messaging_lib.MCProtocolLibPayloadReceiver;*/
-
 import io.netty.buffer.ByteBuf;
+import land.chipmunk.code.kaboomstandardsorganization.messaginglib.mcprotocollib.MCProtocolLibMessagingEntrypoint;
+import land.chipmunk.code.kaboomstandardsorganization.messaginglib.mcprotocollib.MCProtocolLibMessenger;
+import land.chipmunk.code.kaboomstandardsorganization.messaginglib.mcprotocollib.MCProtocolLibPayloadReceiver;
+import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.crypto.SigningManager;
 import net.jodah.expiringmap.ExpirationPolicy;
 import net.jodah.expiringmap.ExpiringMap;
 import org.jetbrains.annotations.NotNull;
@@ -14,6 +12,10 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
+
+/*import dev.pthepro777.messaging_lib.MCProtocolLibMessagingEntrypoint;
+import dev.pthepro777.messaging_lib.MCProtocolLibMessenger;
+import dev.pthepro777.messaging_lib.MCProtocolLibPayloadReceiver;*/
 
 public final class MessagingEntrypointImpl implements MCProtocolLibMessagingEntrypoint, MCProtocolLibPayloadReceiver {
     public static final String CHANNEL_NAME = "chat-attestation/v1:stream";

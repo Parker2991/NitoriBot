@@ -1,8 +1,7 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
-import fluxer4j.gateway.data.MessageGatewayData;
-import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
+import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.SigningResult;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.*;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.Public.*;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.admin.NetcmdCommand;
@@ -12,14 +11,8 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.commands.owner.ServerEva
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted.CloopCommand;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted.ReconnectCommand;
 import land.chipmunk.parker2991.nitoribot.nightofnights.commands.trusted.ValidateCommand;
-
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
-
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
-import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.dv8tion.jda.api.entities.Role;
-import net.dv8tion.jda.api.events.GenericEvent;
-import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -27,7 +20,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
+import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.convertColorString;
 
 public final class CommandManagerModule {
     public final List<CommandInfo> commands = new ArrayList<>();
@@ -125,23 +123,23 @@ public final class CommandManagerModule {
         return trustLevel;
     }
 
-    private int convertHashToTrustLevel (CommandSource source, String[] args) {
-        //final int playerTrustLevel = source.sender().trustLevel.level();
-        if (!source.sender().alreadyValidated) {
-            if (args[0].equals(bot.validation.trustedHash))
-                source.sender().trustLevel = CommandTrustLevels.TRUSTED;
-            else if (args[0].equals(bot.validation.adminHash))
-                source.sender().trustLevel = CommandTrustLevels.ADMIN;
-            else if (args[0].equals(bot.validation.ownerHash))
-                source.sender().trustLevel = CommandTrustLevels.OWNER;
-        }
-        return source.sender().trustLevel.level();
+    private CommandTrustLevels convertHashToTrustLevel (String[] args) {
+        CommandTrustLevels trustLevel = CommandTrustLevels.PUBLIC;
+
+        if (args[0].equals(bot.validation.trustedHash))
+            trustLevel = CommandTrustLevels.TRUSTED;
+        else if (args[0].equals(bot.validation.adminHash))
+            trustLevel = CommandTrustLevels.ADMIN;
+        else if (args[0].equals(bot.validation.ownerHash))
+            trustLevel = CommandTrustLevels.OWNER;
+        return trustLevel;
     }
 
     public Component execute (
         CommandSource source,
         String commandName,
-        String[] args
+        String[] args,
+        SigningResult signingResult
     ) {
         Component commandOutput = null;
         try {
@@ -158,63 +156,8 @@ public final class CommandManagerModule {
                     Component.translatable("command.context.here")
                 ));
 
-            CommandContext context = new CommandContext(
-                bot,
-                args,
-                source
-            );
 
-            if (Main.devModeEnabled) {
-                String user = null;
-
-                if (source
-                    .source()
-                    .equals(CommandMessageSource.CONSOLE))
-                    user = "CONSOLE";
-
-                else if (source.discordEvent() != null) {
-                    final GenericEvent discordEvent = source.discordEvent();
-                    if (discordEvent instanceof MessageReceivedEvent event) {
-                        user = event
-                            .getMember()
-                            .getUser()
-                            .getAsTag();
-                    } else if (discordEvent instanceof SlashCommandInteractionEvent event) {
-                        user = event
-                            .getUser()
-                            .getAsTag();
-                    }
-                } else if (source
-                    .source()
-                    .equals(CommandMessageSource.FLUXER)) {
-                    user = source
-                        .fluxerEvent()
-                        .getAuthor()
-                        .getUsername();
-                } else {
-                    user = source.sender().profile.getName();
-                }
-
-                final Component component = Component
-                    .empty()
-
-                    .append(Component.translatable(
-                        "Username: %s | Server %s | Source: %s | Command: %s | Arguments: %s",
-                        Component.text(user),
-                        Component.text(bot.options.host + ":" + bot.options.port),
-                        Component.text(source
-                            .source()
-                            .toString()),
-                        Component.text(commandName),
-                        Component.text(String.join(
-                            " ",
-                            args
-                        ))
-                    ));
-                String message = ComponentUtil.componentToAnsi(component);
-
-                LOGGER.info(message);
-            }
+            String[] arguments = args;
 
             final int cmdTrustLevel = command
                 .getTrustLevel()
@@ -224,20 +167,41 @@ public final class CommandManagerModule {
                 int userTrustLevel = 0;
 
                 switch (source.source()) {
-                    case CommandMessageSource.FLUXER -> userTrustLevel =
-                        getFluxerRoleTrustLevelAsInteger(source.fluxerEvent().getMember().getRoles());
+                    case CommandMessageSource.FLUXER -> userTrustLevel = getFluxerRoleTrustLevelAsInteger(source
+                        .fluxerEvent()
+                        .getMember()
+                        .getRoles());
                     case CommandMessageSource.DISCORD -> {
                         if (source.discordEvent() instanceof MessageReceivedEvent event) {
-                            userTrustLevel = getDiscordRoleTrustLevelAsInteger(event.getMember().getRoles());
+                            userTrustLevel = getDiscordRoleTrustLevelAsInteger(event
+                                .getMember()
+                                .getRoles());
                         } else {
                             throw new CommandError(Component.text("this command can only be ran in the bots discord channels!"));
                         }
+
                     }
                     case CommandMessageSource.INGAME -> {
-                        if (source.sender().alreadyValidated) userTrustLevel = source.sender().trustLevel.level();
+                        if (args.length == 0)
+                            throw new CommandError(Component.text("Please provide a hash"));
                         else {
-                            if (args.length == 0) throw new CommandError(Component.text("Please provide a hash"));
-                            userTrustLevel = convertHashToTrustLevel(source, args);
+                            source.sender().trustLevel = convertHashToTrustLevel(args);
+
+                            if (source.sender().trustLevel.level() > 0) {
+                                userTrustLevel = source.sender().trustLevel.level();
+                                final String joinedArguments = String
+                                    .join(
+                                        " ",
+                                        args
+                                    )
+                                    .substring(16);
+                                String[] splitArguments = joinedArguments.split(" ");
+                                arguments = Arrays.copyOfRange(
+                                    splitArguments,
+                                    1,
+                                    splitArguments.length
+                                );
+                            }
                         }
                     }
                 }
@@ -254,6 +218,12 @@ public final class CommandManagerModule {
                 }
             }
 
+            CommandContext context = new CommandContext(
+                bot,
+                arguments,
+                source
+            );
+
             if (command.getPlayerChatOnly() == true && source.chatType() != ChatType.PLAYER)
                 return null;
 
@@ -263,6 +233,11 @@ public final class CommandManagerModule {
                 throw new CommandError(Component.text("This command can only be ran via console!"));
 
             commandOutput = command.execute(context);
+
+            if (source
+                .source()
+                .equals(CommandMessageSource.INGAME))
+                source.sender().trustLevel = CommandTrustLevels.PUBLIC;
         } catch (CommandError error) {
             source.sendError(
                 bot,
@@ -286,7 +261,8 @@ public final class CommandManagerModule {
 
     public Component executeString (
         CommandSource source,
-        String command
+        String command,
+        SigningResult signingResult
     ) {
         String[] splitArguments = command.split(" ");
         String commandName = splitArguments[0];
@@ -299,7 +275,8 @@ public final class CommandManagerModule {
         return this.execute(
             source,
             commandName,
-            args
+            args,
+            signingResult
         );
     }
 }

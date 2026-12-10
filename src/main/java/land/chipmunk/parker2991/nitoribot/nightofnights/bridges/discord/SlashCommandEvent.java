@@ -10,8 +10,6 @@ import net.dv8tion.jda.api.interactions.commands.OptionMapping;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
 
-import static land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil.componentToAnsi;
-
 public final class SlashCommandEvent extends ListenerAdapter {
     private final NitoriBot bot;
 
@@ -42,13 +40,15 @@ public final class SlashCommandEvent extends ListenerAdapter {
                 );
                 final Component output = bot.commandManager.executeString(
                     source,
-                    command
+                    command,
+                    null
                 );
 
-                if (output != null) source.sendFeedback(
-                    bot,
-                    output
-                );
+                if (output != null)
+                    source.sendFeedback(
+                        bot,
+                        output
+                    );
             }
         }
     }

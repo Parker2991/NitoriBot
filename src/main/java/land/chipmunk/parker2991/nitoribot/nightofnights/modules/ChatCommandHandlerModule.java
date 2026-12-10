@@ -1,12 +1,13 @@
 package land.chipmunk.parker2991.nitoribot.nightofnights.modules;
 
-import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.Config;
+import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
+import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.SigningResult;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandMessageSource;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
+import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ParsedChatType;
-import land.chipmunk.parker2991.nitoribot.nightofnights.data.PlayerProfileData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.PlayerMessageData;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
 import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
@@ -27,7 +28,10 @@ public final class ChatCommandHandlerModule implements Listener {
     }
 
     @Override
-    public void parsedMessage (PlayerMessageData data) {
+    public void parsedMessage (
+        PlayerMessageData data,
+        SigningResult signingResult
+    ) {
         List<String> prefixes = config.prefixes;
 
         for (String prefix : prefixes) {
@@ -49,13 +53,15 @@ public final class ChatCommandHandlerModule implements Listener {
 
             final Component cmdOutput = bot.commandManager.executeString(
                 source,
-                command
+                command,
+                signingResult
             );
 
-            if (cmdOutput != null) source.sendFeedback(
-                bot,
-                cmdOutput
-            );
+            if (cmdOutput != null)
+                source.sendFeedback(
+                    bot,
+                    cmdOutput
+                );
         }
     }
 
@@ -81,16 +87,19 @@ public final class ChatCommandHandlerModule implements Listener {
                 ParsedChatType.COMMANDSPY
             );
 
+
             final Component cmdOutput = bot.commandManager.executeString(
                 source,
-                command
+                command,
+                null
             );
 
 
-            if (cmdOutput != null) source.sendFeedback(
-                bot,
-                cmdOutput
-            );
+            if (cmdOutput != null)
+                source.sendFeedback(
+                    bot,
+                    cmdOutput
+                );
         }
     }
 }

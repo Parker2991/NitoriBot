@@ -11,8 +11,8 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.selfcare.extras.Username
 import org.geysermc.mcprotocollib.network.packet.Packet;
 import org.geysermc.mcprotocollib.protocol.data.game.entity.player.GameMode;
 import org.geysermc.mcprotocollib.protocol.packet.common.clientbound.ClientboundDisconnectPacket;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundLoginPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.ServerboundChangeGameModePacket;
-import org.geysermc.mcprotocollib.protocol.packet.login.clientbound.ClientboundLoginFinishedPacket;
 
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -45,14 +45,14 @@ public final class SelfcareModule implements Listener {
     @Override
     public void packetReceived (Packet packet) {
         switch (packet) {
-            case ClientboundLoginFinishedPacket p -> login(p);
+            case ClientboundLoginPacket p -> login(p);
             case ClientboundDisconnectPacket p -> disconnect();
             default -> {
             }
         }
     }
 
-    public void login (ClientboundLoginFinishedPacket packet) {
+    public void login (ClientboundLoginPacket packet) {
         if (bot.options.mode.equals("totalfreedom"))
             return;
         timer = bot.scheduler.scheduleAtFixedRate(

@@ -24,6 +24,7 @@ public final class PlayerProfileData {
     public int entityId;
     public CommandTrustLevels trustLevel = CommandTrustLevels.PUBLIC;
     public boolean alreadyValidated = false;
+    public boolean validatedWithCa; // ca = chat attestation
 
     public PlayerProfileData (
         final UUID uuid,
@@ -51,5 +52,6 @@ public final class PlayerProfileData {
         this.position = position;
         this.dimension = dimension;
         this.entityId = entityId;
+
     }
 }

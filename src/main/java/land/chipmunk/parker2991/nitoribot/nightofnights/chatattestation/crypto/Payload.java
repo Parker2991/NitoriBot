@@ -10,7 +10,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.crypto.SigningManager.PERIOD;
-import static land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.Constants.LOGGER;
 import static land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.Constants.MESSAGE_LIMIT;
 
 public record Payload(

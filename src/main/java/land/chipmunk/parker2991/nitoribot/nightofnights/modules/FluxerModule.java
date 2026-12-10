@@ -8,9 +8,7 @@ import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.NitoriBot;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandMessageSource;
 import land.chipmunk.parker2991.nitoribot.nightofnights.command.CommandSource;
-import land.chipmunk.parker2991.nitoribot.nightofnights.data.chat.ChatType;
 import land.chipmunk.parker2991.nitoribot.nightofnights.listeners.Listener;
-import land.chipmunk.parker2991.nitoribot.nightofnights.util.ComponentUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.geysermc.mcprotocollib.network.packet.Packet;
@@ -32,35 +30,16 @@ public class FluxerModule implements Listener {
     public Channel channel;
     public Fluxer4JBot client;
 
-    private Component chatTypes (
-        ChatType chatType,
-        Component component
-    ) {
-        return switch (chatType) {
-            case ChatType.PLAYER -> Component.translatable(
-                "[P] %s",
-                component
-            );
-            case ChatType.DISGUISED -> Component.translatable(
-                "[D] %s",
-                component
-            );
-            case ChatType.SYSTEM -> Component.translatable(
-                "[S] %s",
-                component
-            );
-        };
-    }
-
     @Override
     public void chatMessageReceived (
-        ChatType chatType,
+        Component chatType,
         Component component
     ) {
-        final Component message = chatTypes(
-            chatType,
-            component
-        );
+        final Component message = Component
+            .empty()
+            .append(chatType)
+            .appendSpace()
+            .append(component);
 
         sendComponent(message);
     }
@@ -95,14 +74,16 @@ public class FluxerModule implements Listener {
             );
             final Component output = bot.commandManager.executeString(
                 source,
-                command
+                command,
+                null
             );
 
 
-            if (output != null) source.sendFeedback(
-                bot,
-                output
-            );
+            if (output != null)
+                source.sendFeedback(
+                    bot,
+                    output
+                );
             return;
         }
 

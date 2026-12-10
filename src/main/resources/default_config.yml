@@ -1,6 +1,18 @@
 prefixes:
   - "!"
 
+fluxer:
+  token: "1575941496375345152.XB4s-yH4nNtrj_qyTXwpwIDevSSGlHf1XhTY5ot5Gvk"
+  prefix: "!"
+  enabled: true
+  reconnectDelay: 2
+  rateLimitEnabled: false
+  invite: "https://fluxer.optmstc.dev/invite/f9PSZZbS"
+  roles:
+    trusted: "<trusted role id>"
+    admin: "<admin role id>"
+    owner: "<owner role id>"
+    
 discord:
   token: "<discord token>"
   enabled: false
@@ -24,11 +36,18 @@ core:
       z: 15
   coreName: "[{text:\"Nitori\",color:\"blue\"},{text:\"Bot \",color:\"green\"},{text:\"Core\"}]"
 
-keys:
-  trusted: "<key>"
-  admin: "<key>"
-  owner: "<key>"
-
+validation:
+  keys:
+    trusted: "<key>"
+    admin: "<key>"
+    owner: "<key>"
+  chatAttestation:
+    trusted:
+      -
+    admin:
+      -
+    owner:
+      -
 
 colors:
   integer: "gold"
@@ -54,6 +73,7 @@ bots:
     serverName: "kaboom"
     username: "NitoriBotJava"
     discordChannelId: "<discord channel id>"
+    fluxerChannelId: "<fluxer channel id>"
     reconnectDelay: 6000
     selfcareInterval: 1000
     mode: "kaboom"

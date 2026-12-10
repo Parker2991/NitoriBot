@@ -2,14 +2,11 @@ package land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation;
 
 import io.netty.buffer.ByteBuf;
 import land.chipmunk.code.kaboomstandardsorganization.messaginglib.mcprotocollib.Injector;
-import land.chipmunk.parker2991.nitoribot.nightofnights.Main;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.crypto.SigningManager;
 import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.SigningResult;
-import land.chipmunk.parker2991.nitoribot.nightofnights.chatattestation.util.Util;
 import org.geysermc.mcprotocollib.network.ClientSession;
 
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.UUID;
 
@@ -23,7 +20,7 @@ public class ChatAttestation {
         UUID senderUuid,
         String senderNick
     ) {
-        final byte[] pyl;
+        byte[] pyl = null;
         final var wrapped = new SigningManager.WrappedByteArray(createHash(message.getBytes(StandardCharsets.UTF_8)));
         final ByteBuf payload;
         payload = senderUuid == NIL_UUID ?
@@ -47,12 +44,17 @@ public class ChatAttestation {
                 payload.release();
             }
         }
+
+        if (pyl == null) {
+            if (!SigningManager.INSTANCE.doesNickRequireSignature(senderNick))
+                return null;
+        }
+
         return Signing.getSigningStatus(
             senderNick,
             message,
             pyl
         );
-
     }
 
     public static MessagingEntrypointImpl inject (ClientSession clientNetworkSession) {
